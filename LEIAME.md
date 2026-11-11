@@ -85,6 +85,7 @@ depois do gancho e o encerramento no fim. O código Remotion deles está em `rem
 | `referencias/fixas/` | imagens e componentes de referência |
 | `perfis/eleva/` | identidade e estilo (aula, cortes, câmera, cor, som) |
 | `modelos/` | detector de rosto (YuNet, OpenCV) |
+| `apresentacao/` | apresentação do projeto em PDF (`Eleva-YouTube-Aula.pdf`, 18 slides: tutorial, etapas, kit) e a fonte editável (`fonte/build.js` → HTML → PDF) |
 
 ## Licenças e créditos
 Ver `CREDITOS.md`. Remotion: licença gratuita para pessoa física e empresas pequenas; acima de 3 pessoas, licença de empresa.

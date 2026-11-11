@@ -1,0 +1,391 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Edição YouTube formato aula — Eleva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Unbounded:wght@500;600;700&display=block" rel="stylesheet">
+<style>@page { size: 1920px 1080px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --lar: #e77c20; --lar2: #c35d25; --vinho: #b9254e; --rosa: #cf496b; --txt: #ffffff; --txt2: #b9b4ae; --vidro: rgba(30, 27, 25, 0.72); --borda: rgba(255, 255, 255, 0.08); }
+html, body { background: #100f0f; }
+body { font-family: "Manrope", sans-serif; color: var(--txt); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; padding: 96px 120px 0; page-break-after: always; break-after: page;
+  background:
+    radial-gradient(ellipse 900px 520px at 50% 115%, rgba(200, 95, 30, 0.42), transparent 70%),
+    radial-gradient(ellipse 520px 520px at -4% 100%, rgba(150, 30, 60, 0.30), transparent 70%),
+    radial-gradient(ellipse 520px 520px at 104% 100%, rgba(150, 30, 60, 0.30), transparent 70%),
+    #100f0f; }
+.slide.capa { background: url("img/bg.png") center / cover no-repeat; padding: 0; }
+h1, h2, h3, .cmd, .num, .big, .enome, .mega { font-family: "Unbounded", sans-serif; }
+.kicker { color: var(--lar); font-weight: 700; font-size: 22px; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 18px; }
+h2 { font-size: 58px; font-weight: 600; line-height: 1.12; letter-spacing: -0.01em; margin-bottom: 56px; }
+h3 { font-size: 30px; font-weight: 600; line-height: 1.2; margin-bottom: 14px; display: flex; align-items: center; gap: 14px; }
+p, li { font-size: 26px; line-height: 1.45; color: var(--txt2); }
+b { color: var(--txt); font-weight: 700; }
+.lar { color: var(--lar); }
+code { font-family: "Consolas", "Courier New", monospace; color: #ffd2a8; font-size: 0.92em; }
+ul { list-style: none; }
+li { position: relative; padding-left: 30px; margin-bottom: 8px; }
+li::before { content: ""; position: absolute; left: 0; top: 15px; width: 12px; height: 12px; border-radius: 50%; background: var(--lar); }
+.card { background: var(--vidro); border: 1px solid var(--borda); border-radius: 32px; padding: 40px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35); }
+.rodape { position: absolute; left: 120px; right: 120px; bottom: 44px; display: flex; align-items: center; justify-content: space-between; color: #6f6a65; font-size: 18px; letter-spacing: 0.06em; }
+.rodape img { height: 30px; opacity: 0.85; }
+.tel { border-radius: 28px; overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.10); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55); background: #000; }
+.tel img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* capa e fim */
+.logo { position: absolute; left: 120px; top: 96px; height: 64px; }
+.capa-txt { position: absolute; left: 120px; top: 300px; width: 1020px; }
+.mega { font-size: 104px; font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; margin: 6px 0 40px; }
+.sub { font-size: 32px; line-height: 1.45; color: #e6dfd8; }
+.capa-tels { position: absolute; right: 120px; top: 120px; width: 640px; height: 860px; }
+.capa-tels .t1 { position: absolute; left: 0; top: 90px; width: 380px; height: 676px; opacity: 0.9; transform: rotate(-4deg); }
+.capa-tels .t2 { position: absolute; right: 0; top: 0; width: 420px; height: 747px; transform: rotate(3deg); }
+.pilulas { display: flex; gap: 24px; margin-bottom: 40px; }
+.pilulas span { font-family: "Consolas", monospace; font-size: 34px; color: #fff; padding: 18px 34px; border-radius: 999px; background: linear-gradient(135deg, #e77c20, #c35d25); box-shadow: 0 16px 40px rgba(231, 124, 32, 0.35); }
+
+/* dois fluxos */
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.fluxo { display: flex; gap: 40px; align-items: center; padding: 36px; }
+.tel.mini { width: 220px; height: 391px; flex: none; border-radius: 22px; }
+.cmd { font-size: 46px; font-weight: 700; color: var(--lar); margin-bottom: 8px; }
+.base { margin-top: 44px; display: flex; gap: 20px; align-items: center; font-size: 26px; color: var(--txt2); }
+.base svg, .nota svg, .caminho svg { flex: none; }
+
+/* loop e trilhas */
+.loop { display: flex; align-items: flex-start; justify-content: space-between; margin: 20px 0 70px; }
+.seta { padding-top: 46px; }
+.etapa { display: flex; flex-direction: column; align-items: center; text-align: center; width: 300px; }
+.bola { width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #e77c20, #b9254e); box-shadow: 0 18px 40px rgba(231, 124, 32, 0.30); margin-bottom: 26px; }
+.enome { font-size: 30px; font-weight: 600; margin-bottom: 10px; }
+.etxt { font-size: 23px; line-height: 1.4; color: var(--txt2); }
+.trilha { display: grid; gap: 18px; margin: 10px 0 64px; position: relative; }
+.trilha::before { content: ""; position: absolute; top: 66px; left: 6%; right: 6%; height: 3px; background: linear-gradient(90deg, rgba(231,124,32,0.1), rgba(231,124,32,0.7), rgba(231,124,32,0.1)); }
+.trilha .etapa { width: auto; position: relative; }
+.t6 { grid-template-columns: repeat(6, 1fr); }
+.t7 { grid-template-columns: repeat(7, 1fr); }
+.t7 .etxt { font-size: 21px; }
+.nota { display: flex; gap: 22px; align-items: center; background: var(--vidro); border: 1px solid var(--borda); border-radius: 24px; padding: 28px 36px; font-size: 25px; line-height: 1.45; color: var(--txt2); }
+
+/* quadros */
+.quadros { display: grid; grid-template-columns: 340px 340px 1fr; gap: 48px; align-items: start; }
+.quadros figure { text-align: center; }
+.tel.q { width: 340px; height: 604px; }
+figcaption { margin-top: 18px; font-family: "Unbounded", sans-serif; font-size: 22px; color: var(--lar); }
+.qtxt h3 { margin-top: 6px; }
+.qtxt ul { margin-bottom: 34px; }
+.pequeno { font-size: 22px; color: #8d8781; }
+
+/* kit */
+.kit { display: grid; grid-template-columns: 560px 1fr; gap: 64px; align-items: start; }
+.kittxt p { margin-bottom: 26px; }
+.caminho { display: flex; gap: 16px; align-items: center; margin-top: 18px; font-size: 28px; }
+.grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.grade figure { text-align: center; }
+.tel.k { width: 100%; aspect-ratio: 9 / 16; border-radius: 20px; }
+.grade figcaption { font-size: 18px; font-family: "Consolas", monospace; color: var(--txt2); }
+
+/* três cards */
+.tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 52px; }
+.num { font-size: 72px; font-weight: 700; color: var(--lar); line-height: 1; margin-bottom: 24px; }
+
+/* regras */
+.regras { display: grid; grid-template-columns: 340px 1fr; gap: 56px; align-items: start; }
+.tel.r { width: 340px; height: 604px; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.g2 .card { padding: 34px 38px; }
+.g2 p { font-size: 24px; }
+
+/* som */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 56px; }
+.stat { background: var(--vidro); border: 1px solid var(--borda); border-radius: 32px; padding: 44px; }
+.big { font-size: 112px; font-weight: 700; line-height: 1; color: #fff; margin-bottom: 18px; }
+.big small { font-size: 34px; color: var(--lar); margin-left: 12px; font-weight: 600; }
+.finas { gap: 40px; }
+
+/* passos */
+.passos { display: flex; flex-direction: column; gap: 30px; margin-bottom: 44px; }
+.passo { display: flex; gap: 34px; align-items: center; }
+.passo .num { font-size: 40px; width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; margin: 0; flex: none; background: linear-gradient(135deg, #e77c20, #b9254e); color: #fff; }
+.passo h3 { margin-bottom: 10px; }
+.blk { display: inline-block; background: rgba(0, 0, 0, 0.45); border: 1px solid var(--borda); border-radius: 14px; padding: 12px 22px; font-size: 25px; }
+
+/* pastas */
+.pastas { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 48px; }
+.pasta { display: flex; gap: 26px; align-items: flex-start; background: var(--vidro); border: 1px solid var(--borda); border-radius: 26px; padding: 30px 36px; }
+.pasta svg { flex: none; margin-top: 4px; }
+.pasta h3 { font-family: "Consolas", monospace; font-size: 30px; margin-bottom: 6px; }
+.pasta p { font-size: 23px; }
+
+/* ajuste: conteúdo centrado na vertical entre o título e o rodapé */
+.slide:not(.capa) { display: flex; flex-direction: column; padding-bottom: 150px; }
+.slide:not(.capa) > h2 { margin-bottom: 0; }
+.slide:not(.capa) > h2 + * { margin-top: auto; }
+.slide:not(.capa) > :nth-last-child(2) { margin-bottom: auto; }
+.slide:not(.capa) > h2 ~ * + * { margin-top: 48px; }
+.slide:not(.capa) > .loop, .slide:not(.capa) > .trilha { margin-bottom: 0; }
+p, li { font-size: 28px; }
+.etxt { font-size: 26px; }
+.t7 .etxt { font-size: 23px; }
+.nota { font-size: 27px; }
+.g2 p { font-size: 26px; }
+.pasta p { font-size: 25px; }
+.stat p { font-size: 28px; }
+.bola { width: 150px; height: 150px; }
+.trilha::before { top: 75px; }
+
+.t8 { grid-template-columns: repeat(8, 1fr); }
+.t8 .etxt { font-size: 21px; }
+.t8 .enome { font-size: 26px; }
+.t7 .enome { font-size: 28px; }
+.camera { display: grid; grid-template-columns: 1fr 560px; gap: 56px; align-items: center; }
+.camtels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.camtels figure { text-align: center; }
+.tel.c { width: 100%; aspect-ratio: 9 / 16; border-radius: 20px; }
+.camtxt p { margin-bottom: 24px; }
+.camtxt ul { margin-bottom: 24px; }
+
+/* ===== eleva-youtube-aula: quadros 16:9 ===== */
+.tv { border-radius: 22px; overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.10); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55); background: #000; aspect-ratio: 16 / 9; }
+.tv img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.capa-tvs { position: absolute; right: 110px; top: 200px; width: 760px; height: 700px; }
+.capa-tvs .v1 { position: absolute; left: 0; top: 0; width: 640px; transform: rotate(-3deg); opacity: 0.92; }
+.capa-tvs .v2 { position: absolute; right: 0; bottom: 40px; width: 640px; transform: rotate(2.5deg); }
+.lado { display: grid; grid-template-columns: 1fr 900px; gap: 64px; align-items: center; }
+.lado.inv { grid-template-columns: 900px 1fr; }
+.lado .tv { width: 900px; }
+.t10 { grid-template-columns: repeat(5, 1fr); row-gap: 54px; }
+.t10::before { display: none; }
+.t10 .etxt { font-size: 22px; }
+.t10 .enome { font-size: 26px; }
+.t10 .bola { width: 120px; height: 120px; margin-bottom: 18px; }
+.estrutura { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.estrutura figure { text-align: center; }
+.estrutura .tv { width: 100%; }
+.estrutura figcaption { font-size: 24px; }
+.estrutura p { font-size: 22px; margin-top: 10px; }
+.refs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.refs .tv { width: 100%; border-radius: 16px; }
+.codigo { background: rgba(0, 0, 0, 0.5); border: 1px solid var(--borda); border-radius: 22px; padding: 30px 36px; font-family: "Consolas", monospace; font-size: 28px; line-height: 1.6; color: #ffd2a8; white-space: pre; }
+.codigo .c { color: #8d8781; }
+.codigo .k { color: #ffffff; font-weight: 700; }
+.arvore { font-family: "Consolas", monospace; font-size: 27px; line-height: 1.55; color: var(--txt2); background: rgba(0, 0, 0, 0.45); border: 1px solid var(--borda); border-radius: 22px; padding: 30px 38px; white-space: pre; }
+.arvore b { color: #ffd2a8; font-weight: 700; }
+.g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.g3 .card { padding: 32px 36px; }
+.g3 p { font-size: 24px; }
+.g2 .card h3 svg, .g3 .card h3 svg { flex: none; }
+.lado .card p, .lado li { font-size: 26px; }
+/* ajustes de layout */
+.arvore { font-size: 24px; }
+.lado.inv:has(.arvore) { grid-template-columns: 860px 1fr; }
+.refs { width: 1240px; margin-left: auto; margin-right: auto; gap: 20px; }
+.stat .big.medio { font-size: 88px; }
+.slide.capa .capa-txt { width: 980px !important; }
+.slide.capa .mega { font-size: 96px; }
+</style></head><body><section class="slide capa">
+    <img class="logo" src="img/logo.png" alt="Grupo Eleva">
+    <div class="capa-txt" style="width:900px">
+      <div class="kicker">Skills do Claude Code · Grupo Eleva</div>
+      <h1 class="mega">Edição YouTube<br><span class="lar">formato aula</span></h1>
+      <p class="sub">Vídeos longos em 16:9, etapa por etapa, com <b>/editar</b>:<br>da decupagem ao vídeo final, tudo no Claude.</p>
+    </div>
+    <div class="capa-tvs"><div class="tv v1"><img src="img/ref01.webp" alt=""></div><div class="tv v2"><img src="img/abertura.jpg" alt=""></div></div></section>
+<section class="slide ">
+    <div class="kicker">Visão geral</div>
+    <h2>A pessoa no centro, os componentes ao redor</h2>
+    <div class="lado">
+      <div>
+        <ul>
+          <li><b>Formato aula:</b> o Drebes falando para a câmera, centralizado</li>
+          <li>Componentes só nos momentos importantes: <b>2 a 3 por minuto</b></li>
+          <li>Vídeo final de <b>9 a 15 minutos</b>, em 1920×1080</li>
+          <li>Também <b>calls</b> (Meet/Zoom) e <b>podcasts</b></li>
+          <li>Revisão por <b>prévia e quadros no chat</b>; o final sai pronto do fluxo, <b>sem Premiere</b></li>
+        </ul>
+      </div>
+      <div class="tv "><img src="img/ref01.webp" alt=""></div>
+    </div>
+    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg><span>Metodologia do <b>fluxo-de-edicao</b> (LeiteZ) + a base do <b>eleva-reels-motion</b> + a identidade do <b>Radar Eleva</b>. Repositório privado: <code>Junior-Cardoso/eleva-youtube-aula</code>.</span></div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>02</span></div></section>
+<section class="slide ">
+    <div class="kicker">Como se trabalha</div>
+    <h2>Uma etapa por vez, sem perder nada</h2>
+    <div class="loop">
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-save" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg></div><div class="enome">Ponto salvo</div><div class="etxt">A etapa termina e grava tudo no estado do vídeo</div></div>
+      <div class="seta"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-refresh-cw" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg></div><div class="enome">/clear</div><div class="etxt">Você limpa a conversa</div></div>
+      <div class="seta"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-terminal" aria-hidden="true"><path d="M12 19h8"></path><path d="m4 17 6-6-6-6"></path></svg></div><div class="enome">/editar</div><div class="etxt">Ele mostra onde o vídeo parou</div></div>
+      <div class="seta"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></div><div class="enome">Próxima etapa</div><div class="etxt">Você diz "sim" e ele segue</div></div>
+    </div>
+    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg><span><b>Por quê?</b> Cada etapa começa com a conversa limpa: gasta bem menos limite. A memória fica em <code>_CLAUDE\projeto.json</code>. Você aprova cada etapa e pede ajustes por id: <code>s012</code>, <code>mo04</code>, <code>cam07</code>, <code>sfx12</code>.</span></div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>03</span></div></section>
+<section class="slide ">
+    <div class="kicker">Tutorial · 1</div>
+    <h2>Instalar em outro computador</h2>
+    <div class="passos">
+      <div class="passo"><div class="num">1</div><div><h3>Escolher a pasta base e clonar dentro dela</h3><code class="blk">git clone https://github.com/Junior-Cardoso/eleva-youtube-aula "D:\EDICAO-ELEVA\_sistema"</code></div></div>
+      <div class="passo"><div class="num">2</div><div><h3>Rodar o instalador (dentro de _sistema)</h3><code class="blk">powershell -ExecutionPolicy Bypass -File .\instalar.ps1</code></div></div>
+      <div class="passo"><div class="num">3</div><div><h3>Abrir o Claude Code e digitar</h3><code class="blk">/editar</code></div></div>
+    </div>
+    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Repositório privado: a pessoa aceita o convite no GitHub. Precisa de Windows, Claude Code, Python 3.12, FFmpeg, Node 20+ e Git (o <code>/editar</code> confere e explica o que falta).</span></div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>04</span></div></section>
+<section class="slide ">
+    <div class="kicker">Tutorial · 2</div>
+    <h2>O primeiro <span class="lar">/editar</span> prepara a máquina</h2>
+    <div class="g3">
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search-check" aria-hidden="true"><path d="m8 11 2 2 4-4"></path><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg> Confere</h3><p>Sistema, placa de vídeo, Python, FFmpeg, Node, Git e o espaço livre. Não instala nada sem perguntar.</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder-tree" aria-hidden="true"><path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"></path><path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"></path><path d="M3 5a2 2 0 0 0 2 2h3"></path><path d="M3 3v13a2 2 0 0 0 2 2h3"></path></svg> Pasta base</h3><p>Uma pasta por marca. Ferramentas e kit são reaproveitados; cada vídeo ganha a sua pasta.</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg> Instala com o seu "sim"</h3><p>Ambiente Python, Remotion, WhisperX (placa NVIDIA ou só processador) e ~30 efeitos do Mixkit, um de cada vez.</p></div>
+    </div>
+    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span>Outra marca ou cliente no futuro? Outra pasta base, com o próprio kit. O sistema é o mesmo.</span></div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>05</span></div></section>
+<section class="slide ">
+    <div class="kicker">Tutorial · 3</div>
+    <h2>Tudo numa pasta só</h2>
+    <div class="lado inv">
+      <div class="arvore"><b>D:\EDICAO-ELEVA\</b>
+  <b>_sistema\</b>       o repositório
+  <b>_ferramentas\</b>   Python, Remotion, sons
+  <b>kit\</b>            assets aprovados, marca
+  <b>videos\</b>
+    <b>2026-11-11_Nome\</b>
+      Brutos\  Docs\  Apoio\
+      Referencias\  Renders\  _CLAUDE\</div>
+      <div>
+        <ul>
+          <li><b>Brutos:</b> o vídeo gravado (você copia para cá)</li>
+          <li><b>Docs:</b> roteiro, orientações, pesquisas</li>
+          <li><b>Apoio:</b> vídeos e imagens para inserir</li>
+          <li><b>Referencias:</b> estilo só deste vídeo</li>
+          <li><b>Renders e _CLAUDE:</b> o que o Claude gera</li>
+        </ul>
+        <p class="pequeno">Atualizar o sistema: <code>git pull</code> em _sistema. Vídeos, kit e sons não mudam.</p>
+      </div>
+    </div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>06</span></div></section>
+<section class="slide ">
+    <div class="kicker">O fluxo</div>
+    <h2>10 etapas, do bruto ao vídeo final</h2>
+    <div class="trilha t10">
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder-plus" aria-hidden="true"><path d="M12 10v6"></path><path d="M9 13h6"></path><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg></div><div class="enome">iniciar</div><div class="etxt">Pasta, estado e as perguntas do vídeo</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-audio-lines" aria-hidden="true"><path d="M2 10v3"></path><path d="M6 6v11"></path><path d="M10 3v18"></path><path d="M14 8v7"></path><path d="M18 5v13"></path><path d="M22 10v3"></path></svg></div><div class="enome">preparar</div><div class="etxt">Decupagem e transcrição palavra por palavra</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scissors" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><path d="M8.12 8.12 12 12"></path><path d="M20 4 8.12 15.88"></path><circle cx="6" cy="18" r="3"></circle><path d="M14.8 14.8 20 20"></path></svg></div><div class="enome">cortes</div><div class="etxt">Takes, erros, pausas; gancho e vinhetas</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></div><div class="enome">motion-mapa</div><div class="etxt">Onde entra cada componente, com que dado</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></div><div class="enome">assets</div><div class="etxt">Logos, notícias reais, apoio</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clapperboard" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956"></path><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="m6.18 5.276 3.1 3.899"></path></svg></div><div class="enome">motion-render</div><div class="etxt">Componentes no Remotion, por trecho</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-video" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg></div><div class="enome">câmera</div><div class="etxt">Troca de plano, punch, transição</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle></svg></div><div class="enome">cor</div><div class="etxt">LUT leve, aplicada na hora</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-audio-waveform" aria-hidden="true"><path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2"></path></svg></div><div class="enome">sfx</div><div class="etxt">Efeitos alinhados às animações</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flag" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"></path></svg></div><div class="enome">final</div><div class="etxt">Render 16:9, legenda, kit, limpeza</div></div>
+    </div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>07</span></div></section>
+<section class="slide ">
+    <div class="kicker">Etapa 1 · iniciar</div>
+    <h2>Começa perguntando o que importa</h2>
+    <div class="g2">
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg> Formato e quem fala</h3><p>Aula, call ou podcast. Nome de cada pessoa. Rodapé com o nome só quando há uma pessoa falando.</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks" aria-hidden="true"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path></svg> Decupagem e transcrição</h3><p>Já tem a lista do que fica e do que sai? Tem transcrição pronta? Economiza tempo e limite.</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-images" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"></path><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"></path><circle cx="13" cy="7" r="1" fill="currentColor"></circle><rect x="8" y="2" width="14" height="14" rx="2"></rect></svg> Apoio e referências</h3><p>Vídeos e imagens para inserir (<code>Apoio</code>) e referências só deste vídeo.</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg> Briefing</h3><p>O roteiro vem como orientação: ele organiza pontos-chave, pesquisas citadas e inserções, sem inventar.</p></div>
+    </div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>08</span></div></section>
+<section class="slide ">
+    <div class="kicker">Etapa 2 · preparar</div>
+    <h2>Decupagem antes da transcrição</h2>
+    <div class="lado">
+      <div class="codigo"><span class="k">MANTER</span> 00:02:10 - 00:14:35 <span class="c">| abertura e bloco 1</span>
+<span class="k">CORTAR</span> 00:05:02 - 00:05:40 <span class="c">| erro, regravou</span>
+<span class="k">MANTER</span> 00:16:00 - 00:31:20
+<span class="k">GANCHO</span> 00:41:12 - 00:41:38 <span class="c">| frase que resume</span></div>
+      <div>
+        <ul>
+          <li>Tudo fora de <b>MANTER/GANCHO</b> sai e <b>nem é transcrito</b></li>
+          <li><b>CORTAR</b> tira um pedaço de dentro de um MANTER</li>
+          <li>Pode escrever solto ("de 2:10 até 14:35 fica"): ele converte e mostra a tabela</li>
+          <li>Depois, o <b>WhisperX</b> dá o tempo de cada palavra; quem fala é opcional (podcasts)</li>
+        </ul>
+      </div>
+    </div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>09</span></div></section>
+<section class="slide ">
+    <div class="kicker">Etapa 3 · cortes</div>
+    <h2>Gancho → abertura → aula → encerramento</h2>
+    <div class="estrutura">
+      <figure><div class="tv "><img src="img/ref03.webp" alt=""></div><figcaption>gancho</figcaption><p>15–40 s que resumem o vídeo: do bruto, da decupagem ou de 2–3 sugestões</p></figure>
+      <figure><div class="tv "><img src="img/abertura.jpg" alt=""></div><figcaption>abertura</figcaption><p>5 s, logo Eleva com trilha e efeitos</p></figure>
+      <figure><div class="tv "><img src="img/aula.jpg" alt=""></div><figcaption>aula</figcaption><p>Takes escolhidos, erros e pausas fora, troca de plano nos cortes</p></figure>
+      <figure><div class="tv "><img src="img/encerramento.jpg" alt=""></div><figcaption>encerramento</figcaption><p>6,2 s, card de seguir @eleva_grupo</p></figure>
+    </div>
+    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-music" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg><span>Sem trilha de música no resto do vídeo: só a da abertura e a do encerramento.</span></div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>10</span></div></section>
+<section class="slide ">
+    <div class="kicker">Etapas 4 a 6 · componentes</div>
+    <h2>Só nos momentos importantes</h2>
+    <div class="refs">
+      <div class="tv "><img src="img/ref02.webp" alt=""></div><div class="tv "><img src="img/ref07.webp" alt=""></div><div class="tv "><img src="img/ref05.webp" alt=""></div>
+      <div class="tv "><img src="img/ref08.webp" alt=""></div><div class="tv "><img src="img/ref09.webp" alt=""></div><div class="tv "><img src="img/ref06.webp" alt=""></div>
+    </div>
+    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-ordered" aria-hidden="true"><path d="M11 5h10"></path><path d="M11 12h10"></path><path d="M11 19h10"></path><path d="M4 4h1v5"></path><path d="M4 9h2"></path><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"></path></svg><span>Prioridade: <b>citação de notícia/pesquisa</b> · <b>gráficos</b> · <b>citações</b> · <b>apoio</b> (card ou tela cheia) · <b>tema do bloco</b> e do vídeo (direto, sem "Neste bloco") · CTA. Fixos: só o <b>logo</b> e o <b>rodapé</b>.</span></div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>11</span></div></section>
+<section class="slide ">
+    <div class="kicker">O mais usado</div>
+    <h2>Citação com grifo e fonte</h2>
+    <div class="lado inv">
+      <div class="tv "><img src="img/citacao.jpg" alt=""></div>
+      <div>
+        <ul>
+          <li>O <b>texto importante transcrito</b> da notícia ou pesquisa</li>
+          <li>O grifo varre a palavra-chave <b>na hora em que ela é dita</b></li>
+          <li>Fonte embaixo, <b>só o domínio</b> (<code>sebrae.com.br</code>)</li>
+          <li>Sem fonte no roteiro? O Claude <b>pesquisa</b> a matéria real e mostra para você aprovar</li>
+          <li>Nunca dado, número ou citação inventados</li>
+        </ul>
+      </div>
+    </div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>12</span></div></section>
+<section class="slide ">
+    <div class="kicker">Assets</div>
+    <h2>Kit e referências: inspirar, criar, promover</h2>
+    <div class="tres">
+      <div class="card"><div class="num">01</div><h3>Procurar</h3><p>Primeiro no <b>kit</b> (aprovados), depois nas <b>referências fixas</b> (as 9 imagens + o Radar), depois nas do vídeo.</p></div>
+      <div class="card"><div class="num">02</div><h3>Criar do zero</h3><p>Referência é inspiração: o Claude reaproveita a ideia e cria o componente nativo no Remotion. Nada de colar o Radar.</p></div>
+      <div class="card"><div class="num">03</div><h3>Promover</h3><p>No fim, o que entrou no final aprovado vira asset, com amostra e ficha. Com o seu "sim".</p></div>
+    </div>
+    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><path d="m7.5 4.27 9 5.15"></path></svg><span>Peça a qualquer hora: "o que tem no kit?", "quanto pesa?", "tira o kit-xyz". A <b>base</b> (peças, marca, vinhetas, LUTs) nunca é apagada.</span></div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>13</span></div></section>
+<section class="slide ">
+    <div class="kicker">Etapas 6 a 8 · render, câmera e cor</div>
+    <h2>Por trecho, com prévia no chat</h2>
+    <div class="estrutura" style="grid-template-columns: 1fr 1fr 1fr">
+      <figure><div class="tv "><img src="img/previa.jpg" alt=""></div><figcaption>prévia com ids</figcaption><p>Baixa qualidade, rápida; os ids no canto para pedir ajustes</p></figure>
+      <figure><div class="tv "><img src="img/vidro.jpg" alt=""></div><figcaption>vidro de verdade</figcaption><p>O fundo atrás do componente é desfocado na montagem</p></figure>
+      <figure><div class="tv "><img src="img/cor_antes_depois.jpg" alt=""></div><figcaption>cor na hora</figcaption><p>Uma LUT de kilobytes, sem cópia do bruto: 0 GB a mais</p></figure>
+    </div>
+    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-video" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg><span>Câmera: troca de plano a cada corte, punch na frase forte, abre antes de um componente lateral, mais suave em calls e podcasts.</span></div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>14</span></div></section>
+<section class="slide ">
+    <div class="kicker">Etapas 9 e 10 · som e final</div>
+    <h2>Pronto para o YouTube</h2>
+    <div class="stats">
+      <div class="stat"><div class="big">−14<small>LUFS</small></div><p>Volume final do vídeo (padrão do YouTube)</p></div>
+      <div class="stat"><div class="big medio">12–18<small>dB</small></div><p>Efeitos abaixo da voz, discretos</p></div>
+      <div class="stat"><div class="big">.srt</div><p>Legenda sempre gerada e guardada</p></div>
+    </div>
+    <div class="duas finas">
+      <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clapperboard" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956"></path><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="m6.18 5.276 3.1 3.899"></path></svg><span>Render final só com <b>FFmpeg</b>: corte, cor, câmera, componentes, logo, vinhetas e som. Teste curto antes.</span></div>
+      <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></svg><span>Ajuste depois do final? Peça pelo id ou pela minutagem: ele volta só à etapa certa e gera o <code>_v02</code>.</span></div>
+    </div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>15</span></div></section>
+<section class="slide ">
+    <div class="kicker">Espaço em disco</div>
+    <h2>Leve por padrão, limpo quando precisar</h2>
+    <div class="g3">
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hard-drive" aria-hidden="true"><path d="M10 16h.01"></path><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M21.946 12.013H2.054"></path><path d="M6 16h.01"></path></svg> Avisa uma vez</h3><p>Com menos de 20% do disco livre, o <code>/editar</code> sugere a limpeza e mostra o tamanho de cada temporário.</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash2 lucide-trash-2" aria-hidden="true"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> Só com o seu "sim"</h3><p>Prévias antigas, testes, renders substituídos. Nunca o bruto, o apoio, o final aprovado ou o kit.</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg> A qualquer hora</h3><p>"Limpa os temporários" no chat. Depois do final, o áudio extraído e os renders viram opcionais.</p></div>
+    </div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>16</span></div></section>
+<section class="slide ">
+    <div class="kicker">Por dentro</div>
+    <h2>O que tem no repositório</h2>
+    <div class="pastas">
+      <div class="pasta"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cpu" aria-hidden="true"><path d="M12 20v2"></path><path d="M12 2v2"></path><path d="M17 20v2"></path><path d="M17 2v2"></path><path d="M2 12h2"></path><path d="M2 17h2"></path><path d="M2 7h2"></path><path d="M20 12h2"></path><path d="M20 17h2"></path><path d="M20 7h2"></path><path d="M7 20v2"></path><path d="M7 2v2"></path><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="8" y="8" width="8" height="8" rx="1"></rect></svg><div><h3>skills</h3><p>/editar, as regras comuns, o primeiro uso e as 10 etapas</p></div></div>
+      <div class="pasta"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code" aria-hidden="true"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg><div><h3>scripts</h3><p>Decupagem, transcrição, cortes, câmera, cor, som, montagem, final</p></div></div>
+      <div class="pasta"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-film" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 3v18"></path><path d="M3 7.5h4"></path><path d="M3 12h18"></path><path d="M3 16.5h4"></path><path d="M17 3v18"></path><path d="M17 7.5h4"></path><path d="M17 16.5h4"></path></svg><div><h3>remotion-base</h3><p>Peças do formato (palco, vidro, grifo, animação, fixos) e as vinhetas</p></div></div>
+      <div class="pasta"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><path d="m7.5 4.27 9 5.15"></path></svg><div><h3>kit-base</h3><p>Marca Eleva, abertura, encerramento e LUTs: o kit inicial</p></div></div>
+      <div class="pasta"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-images" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"></path><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"></path><circle cx="13" cy="7" r="1" fill="currentColor"></circle><rect x="8" y="2" width="14" height="14" rx="2"></rect></svg><div><h3>referencias/fixas</h3><p>As 9 imagens de repertório e os componentes 16:9 do Radar</p></div></div>
+      <div class="pasta"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-feather" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"></path><path d="M16 8 2 22"></path><path d="M17.5 15H9"></path></svg><div><h3>perfis/eleva</h3><p>Identidade, estilo da aula, cortes, câmera, cor e som</p></div></div>
+    </div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>17</span></div></section>
+<section class="slide capa fim">
+    <img class="logo" src="img/logo.png" alt="Grupo Eleva">
+    <div class="capa-txt" style="width:900px">
+      <div class="kicker">Para começar</div>
+      <h1 class="mega">Um vídeo novo,<br><span class="lar">um comando</span></h1>
+      <div class="pilulas"><span>/editar</span></div>
+      <p class="sub">Depois de cada etapa: <b>/clear</b> e <b>/editar</b> de novo.<br>No fim: <b>/editar aprendizados</b> leva o que você corrigiu para os próximos vídeos.</p>
+    </div>
+    <div class="capa-tvs"><div class="tv v1"><img src="img/encerramento.jpg" alt=""></div><div class="tv v2"><img src="img/citacao.jpg" alt=""></div></div></section></body></html>
