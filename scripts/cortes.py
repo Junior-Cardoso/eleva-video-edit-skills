@@ -7,13 +7,15 @@ Uso:
 decisoes.json (escrito pelo Claude, em _CLAUDE/cortes/):
   {"gancho": [[i_ini, i_fim, "f120-f121 frase que resume"], ...],  # opcional: vai para o começo, antes da vinheta
    "vinheta": true,                                             # padrão true: entra a vinheta do kit (se existir)
+   "fechamento": true,                                          # padrão true: entra o encerramento do kit no fim
    "manter": [[i_ini, i_fim, "f001-f005 obs"], ...],      # a aula, na ordem gravada; índices de palavras, inclusive
    "marcadores": [{"tipo": "hesitação", "i": 89, "texto": "..."},   # "i" = palavra, ou "t" = segundos do bruto
                   ...]}
 
-Estrutura da sequência: [gancho] -> [vinheta] -> aula. Cada segmento tem `parte` (gancho | vinheta | aula).
-A vinheta é um segmento com `arquivo` próprio (kit/marca/<perfil>/vinheta/*.mp4|mov), in_f/out_f no arquivo
-dela; sem arquivo no kit, não entra e fica `vinheta_faltando`.
+Estrutura da sequência: [gancho] -> [vinheta] -> aula -> [encerramento]. Cada segmento tem `parte`
+(gancho | vinheta | aula | fechamento). Vinheta (vin01) e encerramento (fec01) são segmentos com `arquivo` próprio
+(kit/marca/<perfil>/vinheta/ e fechamento/, *.mp4|mov), in_f/out_f no arquivo deles; sem arquivo no kit, não entram
+e o estado marca `vinheta_faltando` / `fechamento_faltando`.
 Decupagem (estado.decupagem): palavras fora de MANTER/GANCHO ou dentro de CORTAR nunca entram (aviso).
 
 Regras (perfil estilo-cortes): pausa > pausa_max sai; respiro ~0,25 s nas pausas cortadas
@@ -139,9 +141,11 @@ def main(pasta, arq_dec):
     for parte in ("gancho", "aula"):
         lista = dec["gancho"] if parte == "gancho" else dec["manter"]
         if parte == "aula":
-            segs += vinheta(dec, fps, avisos)
-        n0 = sum(1 for x in segs if x.get("parte") != "vinheta")
+            segs += marca_seg(dec, fps, avisos, "vinheta")
+        n0 = sum(1 for x in segs if x.get("parte") not in ("vinheta", "fechamento"))
         segs += construir(lista, parte, W, frases, sil, db, dur_bruto, fps, mantidas, n0, auto_marc)
+
+    segs += marca_seg(dec, fps, avisos, "fechamento")
 
     # 3) marcadores (tempo do bruto)
     marcs = []
@@ -160,6 +164,7 @@ def main(pasta, arq_dec):
                    "duracao_corte_s": round(tempo.segundos(dur_corte, fps), 2),
                    "gancho": bool(dec["gancho"]),
                    "vinheta_faltando": bool(dec.get("vinheta", True)) and not any(x.get("parte") == "vinheta" for x in segs),
+                   "fechamento_faltando": bool(dec.get("fechamento", True)) and not any(x.get("parte") == "fechamento" for x in segs),
                    "avisos": avisos,
                    "segmentos": segs}
     d["marcadores"] = {"versao_cortes": versao, "itens": marcs}
@@ -180,13 +185,16 @@ def main(pasta, arq_dec):
     print(rel[0])
     if d["cortes"]["vinheta_faltando"]:
         print("Vinheta: nenhum arquivo em kit/marca/<perfil>/vinheta/ (entra quando existir; rodar cortes de novo)")
+    if d["cortes"]["fechamento_faltando"]:
+        print("Encerramento: nenhum arquivo em kit/marca/<perfil>/fechamento/ (entra quando existir; rodar cortes de novo)")
     print(f"Marcadores: {len(marcs)}  ·  avisos: {len(avisos)}  ·  relatório: {p_rel}")
 
 
-def vinheta(dec, fps, avisos):
-    if not dec.get("vinheta", True):
+def marca_seg(dec, fps, avisos, parte):
+    """Segmento com arquivo próprio da marca: parte = "vinheta" (vin01) ou "fechamento" (fec01)."""
+    if not dec.get(parte, True):
         return []
-    pv = os.path.join(caminhos.marca(), "vinheta")
+    pv = os.path.join(caminhos.marca(), parte)
     arqs = sorted(f for f in os.listdir(pv) if f.lower().endswith((".mp4", ".mov", ".mkv", ".webm"))) if os.path.isdir(pv) else []
     if not arqs:
         return []
@@ -197,9 +205,9 @@ def vinheta(dec, fps, avisos):
     try:
         n = tempo.frame(float(r.stdout.strip()), fps)
     except ValueError:
-        avisos.append(f"vinheta ilegível: {arq}")
+        avisos.append(f"{parte} ilegível: {arq}")
         return []
-    return [{"id": "vin01", "parte": "vinheta", "arquivo": arq.replace("\\", "/"), "in_f": 0, "out_f": n,
+    return [{"id": "vin01" if parte == "vinheta" else "fec01", "parte": parte, "arquivo": arq.replace("\\", "/"), "in_f": 0, "out_f": n,
              "s": 0.0, "e": round(tempo.segundos(n, fps), 3), "frases": [], "texto": ""}]
 
 

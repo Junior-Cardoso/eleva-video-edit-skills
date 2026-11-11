@@ -63,7 +63,7 @@ def main(pasta, nq=5, refazer=False):
     cache = {} if refazer or not os.path.exists(saida) else json.load(open(saida, encoding="utf-8"))
     det = cv2.FaceDetectorYN.create(MODELO, "", (w, h), 0.7)
     for s in c["segmentos"]:
-        if s.get("parte") == "vinheta":  # arquivo da marca, sem rosto: a câmera não age nele
+        if s.get("parte") in ("vinheta", "fechamento"):  # arquivo da marca, sem rosto: a câmera não age nele
             cache[s["id"]] = {"in_f": s["in_f"], "out_f": s["out_f"], "n": 0, "vinheta": True}
             continue
         k = cache.get(s["id"])

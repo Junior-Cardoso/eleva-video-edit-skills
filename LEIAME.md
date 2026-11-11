@@ -43,13 +43,13 @@ A cada etapa terminada: **`/clear` e `/editar`** de novo.
 |---|---|
 | `/edit-iniciar` | cria a pasta do vídeo e o estado; pergunta formato (aula, call, podcast), quem fala, decupagem, transcrição pronta, apoio, legenda; organiza o briefing (roteiro em forma de orientações) |
 | `/edit-preparar` | aplica a decupagem (só o que fica é transcrito), transcreve com WhisperX (tempo por palavra), quem fala (opcional), silêncios, notas faladas |
-| `/edit-cortes` | escolhe takes, tira erros e pausas, monta **gancho → vinheta → aula** |
+| `/edit-cortes` | escolhe takes, tira erros e pausas, monta **gancho → abertura → aula → encerramento** |
 | `/edit-motion-mapa` | planeja os componentes (2–3 por minuto), com os dados reais, o lado e a intenção de câmera |
 | `/edit-assets` | logos, ícones, o texto real das notícias citadas (com o domínio da fonte), o material de apoio |
 | `/edit-motion-render` | cria os componentes no Remotion (inspirados nas referências, do zero), por trecho, com prévia no chat |
 | `/edit-camera` | troca de plano nos cortes, punches, aproximação, transições |
 | `/edit-cor` | LUT leve aplicada na hora (sem cópia do bruto) |
-| `/edit-sfx` | efeitos sonoros alinhados às animações (sem trilha de música; só a da vinheta) |
+| `/edit-sfx` | efeitos sonoros alinhados às animações (sem trilha de música; só a da abertura e do encerramento) |
 | `/edit-final` | render final 16:9 a −14 LUFS, legenda `.srt`, promoção ao kit, limpeza |
 
 Ajustes depois do final: peça pelo id ou pela minutagem ("tira o mo07", "1:32 o som está alto"); o fluxo volta só à etapa necessária.
@@ -61,6 +61,12 @@ CORTAR 00:05:02 - 00:05:40 | erro, regravou
 GANCHO 00:41:12 - 00:41:38 | frase que resume o vídeo
 ```
 Tudo o que não está em MANTER/GANCHO sai e nem é transcrito. Cole no chat ou mande um `.txt`.
+
+## Abertura e encerramento
+Os dois vêm prontos no kit, com trilha e efeitos: `kit-base/marca/eleva/vinheta/Eleva_entrada_horizontal.mp4` (5 s) e
+`kit-base/marca/eleva/fechamento/Eleva_encerramento_horizontal.mp4` (6,2 s, card de seguir @eleva_grupo). O fluxo coloca a abertura
+depois do gancho e o encerramento no fim. O código Remotion deles está em `remotion-base/src/vinhetas/eleva-vinhetas/` (composições
+`eleva-entrada-horizontal` e `eleva-encerramento-horizontal`, e as verticais), para ajustar e renderizar de novo.
 
 ## Kit e referências
 - **Referências fixas** (`referencias/fixas/`): as 9 imagens de repertório e a cópia dos componentes 16:9 do Radar Eleva. São

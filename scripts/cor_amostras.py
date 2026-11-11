@@ -191,7 +191,7 @@ def main():
     qd = os.path.join(out, "quadros")
     os.makedirs(qd, exist_ok=True)
 
-    amostras = escolher([s for s in cortes["segmentos"] if s.get("parte") != "vinheta"],
+    amostras = escolher([s for s in cortes["segmentos"] if s.get("parte") not in ("vinheta", "fechamento")],
                         cam.get("base", []), cam.get("movimentos", []), a.n)
     linhas, med = [], []
     for i, (pos, t, seg, esc) in enumerate(amostras, 1):

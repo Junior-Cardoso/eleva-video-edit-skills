@@ -48,9 +48,11 @@ para outro cliente, outra pasta base. Leia `config.json` uma vez por sessão.
   Depois de mexer num script que já funciona, comparar com o resultado de antes.
 
 ## 4. Estrutura do vídeo
-- **Gancho → vinheta → aula.** Gancho: trecho forte (15–40 s) que resume o vídeo ou o recorte mais chamativo do meio — do bruto,
-  da decupagem (`GANCHO`) ou de 2–3 sugestões do Claude. Vinheta: `kit/marca/<perfil>/vinheta/` (com a música dela).
-  Sem música no resto. Abertura e fechamento próprios entram no kit quando existirem.
+- **Gancho → abertura → aula → encerramento.** Gancho: trecho forte (15–40 s) que resume o vídeo ou o recorte mais chamativo do
+  meio — do bruto, da decupagem (`GANCHO`) ou de 2–3 sugestões do Claude. Abertura (`vin01`, 5 s) e encerramento (`fec01`, 6,2 s,
+  card de seguir @eleva_grupo) são os mp4 da marca em `kit/marca/<perfil>/vinheta/` e `fechamento/`, já com a trilha e os efeitos
+  deles: entram sem cor, sem câmera e sem nada por cima. Sem música no resto do vídeo.
+  O código Remotion deles está em `_sistema/remotion-base/src/vinhetas/` (só para ajustar e renderizar de novo).
 - **Fixos:** só o **logo** (canto superior direito) e, opcional, o **rodapé com o nome** (só com uma pessoa falando).
 
 ## 5. Kit e referências (inspirar, criar do zero, promover)

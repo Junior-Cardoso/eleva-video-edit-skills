@@ -5,3 +5,6 @@
 *.jpg binary
 *.onnx binary
 *.cube text eol=lf
+*.wav binary
+*.mp4 binary
+*.mov binary

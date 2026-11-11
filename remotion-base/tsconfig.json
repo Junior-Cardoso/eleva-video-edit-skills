@@ -9,7 +9,7 @@
     "noEmit": true,
     "lib": ["DOM", "ES2022"],
     "baseUrl": ".",
-    "paths": { "@base/*": ["../../_sistema/remotion-base/src/base/*"], "@kit/*": ["../../kit/componentes/*"] }
+    "paths": { "@base/*": ["../../_sistema/remotion-base/src/base/*"], "@kit/*": ["../../kit/componentes/*"], "@vinhetas/*": ["../../_sistema/remotion-base/src/vinhetas/*"] }
   },
   "include": ["src"]
 }

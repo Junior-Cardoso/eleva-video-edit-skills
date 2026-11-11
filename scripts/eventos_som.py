@@ -35,7 +35,7 @@ def medir_voz(pasta, d):
     arq = os.path.join(pasta, c["fonte"])
     partes, n = [], 0
     for s in c["segmentos"]:
-        if s.get("parte") == "vinheta":  # a vinheta tem som próprio: fora da medida da voz
+        if s.get("parte") in ("vinheta", "fechamento"):  # vinheta/encerramento têm som próprio: fora da medida da voz
             continue
         a, b = tempo.segundos(s["in_f"], fps), tempo.segundos(s["out_f"], fps)
         partes.append(f"[0:a]atrim={a:.4f}:{b:.4f},asetpts=PTS-STARTPTS[a{n}]")
@@ -100,6 +100,8 @@ def main(pasta, medir=True):
             tipo = "corte com troca de plano" if troca else "jump cut"
             if s.get("parte") == "vinheta":
                 tipo = "vinheta (tem som próprio: sem efeito em cima)"
+            elif s.get("parte") == "fechamento":
+                tipo = "encerramento (tem som próprio: sem efeito em cima)"
             elif ant.get("parte") == "vinheta":
                 tipo = "fim da vinheta (começa a aula)"
             ev.append({"id": f"corte.{s['id']}", "frame": pos, "tipo": tipo, "fonte": "corte", "troca_plano": troca})

@@ -55,8 +55,8 @@ def mapear(cortes, fps, palavras, frases):
     cursor_f = 0
     for seg in cortes["segmentos"]:
         a, b = seg["in_f"], seg["out_f"]
-        if seg.get("parte") == "vinheta":  # arquivo da marca: sem fala do bruto
-            saida.append({"id": seg["id"], "parte": "vinheta", "seq_ini_f": cursor_f, "seq_fim_f": cursor_f + b - a,
+        if seg.get("parte") in ("vinheta", "fechamento"):  # arquivo da marca: sem fala do bruto
+            saida.append({"id": seg["id"], "parte": seg["parte"], "seq_ini_f": cursor_f, "seq_fim_f": cursor_f + b - a,
                           "bruto_ini": 0, "bruto_fim": 0, "frases": []})
             cursor_f += b - a
             continue
@@ -105,8 +105,8 @@ def main(a):
     for sg in segs:
         si = tempo.segundos(sg["seq_ini_f"], fps)
         sf = tempo.segundos(sg["seq_fim_f"], fps)
-        if sg.get("parte") == "vinheta":
-            linhas.append(f"== {sg['id']}  VINHETA  seq {tc(si)}–{tc(sf)} ==")
+        if sg.get("parte") in ("vinheta", "fechamento"):
+            linhas.append(f"== {sg['id']}  {'VINHETA' if sg['parte'] == 'vinheta' else 'ENCERRAMENTO'}  seq {tc(si)}–{tc(sf)} ==")
             linhas.append(f"✂ corte em {sf:.3f} s ({tc(sf)}, frame {sg['seq_fim_f']})")
             linhas.append("")
             continue

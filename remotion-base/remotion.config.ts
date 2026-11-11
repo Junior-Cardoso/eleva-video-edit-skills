@@ -7,6 +7,7 @@ import { enableTailwind } from "@remotion/tailwind-v4";
 const cfg = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "caminhos.json"), "utf-8"));
 const BASE = path.join(cfg.sistema, "remotion-base", "src", "base"); // peças do formato (versionadas no GitHub)
 const KIT = path.join(cfg.kit, "componentes"); // componentes aprovados (crescem a cada vídeo)
+const VINHETAS = path.join(cfg.sistema, "remotion-base", "src", "vinhetas"); // abertura e encerramento da marca (código)
 const NM = path.resolve(process.cwd(), "node_modules");
 
 Config.setVideoImageFormat("png");
@@ -22,6 +23,7 @@ Config.overrideWebpackConfig((config) => {
         ...(c.resolve?.alias ?? {}),
         "@base": BASE,
         "@kit": KIT,
+        "@vinhetas": VINHETAS,
         // um React só (singleton)
         react: path.join(NM, "react"),
         "react-dom": path.join(NM, "react-dom"),

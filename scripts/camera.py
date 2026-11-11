@@ -86,7 +86,7 @@ def main(pasta, arq_mov, gravar=False):
         n = s["out_f"] - s["in_f"]
         r = rostos.get(s["id"]) or {}
         segs.append({"id": s["id"], "a": pos, "b": pos + n, "in_f": s["in_f"], "rosto": r,
-                     "vinheta": s.get("parte") == "vinheta"})
+                     "vinheta": s.get("parte") in ("vinheta", "fechamento")})
         pos += n
     # rosto ausente -> vizinho
     for i, s in enumerate(segs):

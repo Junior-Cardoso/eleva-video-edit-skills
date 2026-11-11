@@ -93,7 +93,7 @@ def carregar(pasta):
     segs, pos = [], 0
     for s in c["segmentos"]:
         n = s["out_f"] - s["in_f"]
-        x = {**s, "a": pos, "b": pos + n, "vinheta": s.get("parte") == "vinheta"}
+        x = {**s, "a": pos, "b": pos + n, "vinheta": s.get("parte") in ("vinheta", "fechamento")}
         if x["vinheta"]:
             r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
                                 "-of", "csv=p=0", s["arquivo"]], capture_output=True, text=True)
@@ -250,7 +250,7 @@ def quadros(ctx, f_de, f_ate, w, h, rotulo=None, interp_cv=cv2.INTER_CUBIC, ao_s
                 if x["id"] not in abertos:
                     abertos[x["id"]] = Leitor(x["arq"], w, h, f - x["a"], fps, alfa=not x["opaco"])
                 q = abertos[x["id"]].ler()
-                if q is None:
+                if q is None or s["vinheta"]:  # vinheta e encerramento da marca: nada por cima (lê para não perder o passo)
                     continue
                 if x["opaco"]:
                     out = q.astype(np.float32)

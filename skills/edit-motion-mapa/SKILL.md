@@ -38,7 +38,7 @@ Se `cortes` não estiver `concluido`, pare e sugira terminá-la.
    se há algum material de apoio que ainda não veio.
 5. **Tema do bloco** em cada virada de capítulo: o tema direto ("Como sair do operacional"), nunca "Neste bloco".
 6. **Tema do vídeo** na abertura, logo depois do gancho e da vinheta: o tema direto, nunca "Neste vídeo você vai ver".
-7. **CTA** no fim (próximo passo, redes), quando a fala pedir.
+7. **CTA** no fim (próximo passo, diagnóstico), quando a fala pedir — o "seguir" já está no encerramento.
 
 ### Trechos
 - Proponha: fim do gancho, começo da aula (depois da vinheta), **blocos** (mudanças de assunto) e começo do fechamento. Confirme numa
@@ -61,7 +61,9 @@ Se `cortes` não estiver `concluido`, pare e sugira terminá-la.
 - O componente dura o trecho que ilustra: mínimo ~2 s, típico 4–8 s (citação 6–10 s pelo tempo de leitura). Acima de ~12 s, ele se completa.
 - Com texto: termina ~1–1,5 s depois da última palavra, salvo corte ou outro componente.
 - **Borda no corte:** começando ou terminando junto com um corte, use o **tempo exato do corte** (`fala_sequencia.md`), não o da palavra.
-- Nada sobre a vinheta. No gancho, só o essencial (o gancho já é forte).
+- Nada sobre a abertura nem sobre o encerramento (a montagem nem desenha componente em cima deles). No gancho, só o essencial.
+- **CTA:** o encerramento da marca já faz o "seguir @eleva_grupo". Componente de CTA só para outra chamada (diagnóstico, link),
+  antes do encerramento.
 
 ### Fixos (uma vez por vídeo)
 Logo no canto superior direito o vídeo todo (pode entrar depois da vinheta: `logo_de_s`). Rodapé com o nome (do `inicio`): só com uma

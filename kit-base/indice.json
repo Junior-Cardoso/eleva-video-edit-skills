@@ -7,8 +7,8 @@
   {"id": "peca-anim", "tipo": "peca", "base": true, "para": "Curvas do Radar (EASE_IN/OUT), Entra (fade + 40 px + blur), saida, cascata, conta, pulso", "onde": "@base/anim", "props": "de, em, durIn, ate, durOut"},
   {"id": "fixo-logo-rodape", "tipo": "peca", "base": true, "para": "Fixos do formato: logo no canto superior direito (vídeo todo) e rodapé com o nome (opcional, só com uma pessoa)", "onde": "@base/fixos", "props": "dur, logo, rodape{nome, cargo, arroba, janelas}"},
   {"id": "marca-eleva", "tipo": "marca", "base": true, "para": "Logos (claro para fundo escuro), cores, fontes, @ e site", "onde": "kit/marca/eleva/"},
-  {"id": "marca-eleva-vinheta", "tipo": "marca", "base": true, "para": "Vinheta de abertura (com a música dela). Vazia até a pessoa colocar o arquivo", "onde": "kit/marca/eleva/vinheta/"},
-  {"id": "marca-eleva-fechamento", "tipo": "marca", "base": true, "para": "Fechamento do vídeo. Vazio até a pessoa criar", "onde": "kit/marca/eleva/fechamento/"},
+  {"id": "marca-eleva-vinheta", "tipo": "marca", "base": true, "para": "Abertura 5 s (logo nascendo do desfoque, chip do site), com trilha e efeitos", "onde": "kit/marca/eleva/vinheta/Eleva_entrada_horizontal.mp4", "props": "código: @vinhetas/eleva-vinhetas (eleva-entrada-horizontal)"},
+  {"id": "marca-eleva-fechamento", "tipo": "marca", "base": true, "para": "Encerramento 6,2 s (card de seguir @eleva_grupo, botão Seguir, site), com trilha e efeitos", "onde": "kit/marca/eleva/fechamento/Eleva_encerramento_horizontal.mp4", "props": "código: @vinhetas/eleva-vinhetas (eleva-encerramento-horizontal)"},
   {"id": "lut-eleva-fraca", "tipo": "lut", "base": true, "para": "Look Eleva, intensidade fraca (a escolhida no 1º vídeo)", "onde": "kit/luts/eleva_fraca_v01.cube"},
   {"id": "lut-eleva-media", "tipo": "lut", "base": true, "para": "Look Eleva, intensidade média", "onde": "kit/luts/eleva_media_v01.cube"}
  ]

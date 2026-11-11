@@ -21,8 +21,8 @@ crescimento, contagem, impacto, saída: os eventos anotados no render são os ma
 palavra dita no instante. Mede também a loudness da voz. O Claude lê essa lista, sem abrir quadros nem código.
 
 ### 2. Princípios
-1. **O som segue o que se vê.** Jump cut sem troca de plano: sem som. Corte ou câmera sob tela cheia: sem som. A vinheta já tem som: nada
-   em cima dela. Movimento visível de câmera (chegada rápida, punch, transição de bloco) conta como componente.
+1. **O som segue o que se vê.** Jump cut sem troca de plano: sem som. Corte ou câmera sob tela cheia: sem som. A abertura e o encerramento já têm
+   trilha e efeitos: nada em cima deles. Movimento visível de câmera (chegada rápida, punch, transição de bloco) conta como componente.
 2. **Um protagonista por momento;** no máximo 3 camadas por evento.
 3. **Camadas:** principal (whoosh, pop, clique, impacto); grave (só nos momentos fortes); apoio (riser que termina no evento); doce (agudo curto, baixo).
 4. **Antecipação e resolução:** riser termina no evento; ~0,5 s de respiro antes de um impacto. Às vezes o melhor som é nenhum.

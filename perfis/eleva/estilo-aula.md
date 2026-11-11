@@ -22,13 +22,15 @@ Origem: briefing de 11/11/2026 para o fluxo YouTube 16:9; demo aprovada de 09/11
    (B-roll) quando o plano pedir.
 5. **Tema do bloco** na virada de capítulo: o **tema direto** ("Como sair do operacional"), sem "Neste bloco".
 6. **Tema do vídeo** na abertura (depois do gancho e da vinheta): o tema direto, sem "Neste vídeo você vai ver".
-7. **CTA** no fim (próximo passo, redes), quando a fala pedir.
+7. **CTA** no fim (próximo passo, diagnóstico), quando a fala pedir; o "seguir" já está no encerramento.
 
 ## Estrutura do vídeo
-- **Gancho → vinheta → aula.** O gancho é um trecho forte (15–40 s) que resume o vídeo, ou o recorte mais chamativo do meio.
-  Vem do bruto, da decupagem (GANCHO) ou de 2–3 sugestões do Claude. Sem gancho, o vídeo começa pela vinheta.
-- **Vinheta** de abertura, com a música dela (fade in/out): `kit/marca/eleva/vinheta/`. Sem música no resto do vídeo.
-- A abertura e o fechamento próprios (horizontais) ainda vão ser criados: quando existirem, entram no kit.
+- **Gancho → abertura → aula → encerramento.** O gancho é um trecho forte (15–40 s) que resume o vídeo, ou o recorte mais chamativo
+  do meio. Vem do bruto, da decupagem (GANCHO) ou de 2–3 sugestões do Claude. Sem gancho, o vídeo começa pela abertura.
+- **Abertura** (5 s: logo Grupo Eleva nascendo do desfoque, chip do site) e **encerramento** (6,2 s: card de seguir @eleva_grupo,
+  "+ Seguir" → "Seguindo", site), com a trilha lo-fi e os efeitos deles: `kit/marca/eleva/vinheta/` e `fechamento/`.
+  Sem música no resto do vídeo.
+- O CTA falado do fim vem antes do encerramento; o encerramento já faz o "seguir", então não repetir um card de seguir.
 
 ## Movimento (do Radar)
 - Curva padrão easeOutQuint; entrada com fade + 40 px vindo da borda mais próxima + blur 8→0 (500–700 ms); saída inversa (300–400 ms).

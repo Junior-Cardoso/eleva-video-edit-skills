@@ -5,12 +5,13 @@ description: "Faz o corte do vídeo longo: respeita a decupagem, escolhe os take
 
 # edit-cortes
 
-O corte limpo e a estrutura do vídeo: takes escolhidos; erros, falsas largadas, notas faladas e pausas fora; **gancho → vinheta → aula**.
+O corte limpo e a estrutura do vídeo: takes escolhidos; erros, falsas largadas, notas faladas e pausas fora;
+**gancho → abertura → aula → encerramento**.
 Sem componente, zoom ou efeito.
 
 - **Lê:** `_CLAUDE/preparar/frases.md`, blocos `decupagem`, `notas_edicao`, `silencios`, `inicio` do estado; `palavras.json` só por script;
   `_CLAUDE/briefing.md` (observações de cortes).
-- **Escreve:** blocos `cortes` (segmentos `s001`…, `vin01`, com `parte` = gancho | vinheta | aula) e `marcadores`;
+- **Escreve:** blocos `cortes` (segmentos `s001`…, `vin01`, `fec01`, com `parte` = gancho | vinheta | aula | fechamento) e `marcadores`;
   `_CLAUDE/cortes/decisoes_vNN.json` e `relatorio_vNN.txt`; prévia em `_CLAUDE/previas/`.
 - **Próximo passo:** `/edit-motion-mapa`
 
@@ -27,7 +28,7 @@ Se `preparar` não estiver `concluido`, pare e sugira terminá-la.
 - **Notas faladas:** o trecho inteiro sai.
 - **Calls e podcasts:** corte mais leve (perfil); com falantes identificados, não cortar no meio da troca entre duas pessoas.
 
-## Estrutura: gancho → vinheta → aula
+## Estrutura: gancho → abertura → aula → encerramento
 - **Gancho** = 15–40 s que resumem o vídeo ou o recorte mais chamativo do meio. De onde vem, nesta ordem:
   1. a decupagem marcou `GANCHO` → usar esse trecho (afinar as bordas nas frases);
   2. o bruto já começa com o gancho (a pessoa disse no iniciar, ou a primeira fala é claramente o resumo) → ele fica onde está, como `gancho`;
@@ -39,6 +40,9 @@ Se `preparar` não estiver `concluido`, pare e sugira terminá-la.
   `vinheta_faltando` e o vídeo segue sem ela (avise; quando o arquivo chegar, é só rodar o `cortes.py` de novo com as mesmas decisões).
   `"vinheta": false` nas decisões tira a vinheta deste vídeo.
 - **Aula:** na ordem gravada. Reordenar, só sugerir no resumo, e só se for forte.
+- **Encerramento** (`fec01`): entra sozinho no fim, se houver arquivo em `kit/marca/<perfil>/fechamento/` (o da Eleva já vem no kit).
+  A última fala da aula deve fechar a ideia (o CTA falado, se houver): o encerramento vem logo depois. `"fechamento": false` nas
+  decisões tira ele deste vídeo.
 
 ## Bordas (script)
 O Claude dá as palavras de início e fim; o `cortes.py` ajusta cada borda pela energia do áudio, aplica a folga e o respiro do perfil e
@@ -50,7 +54,7 @@ arredonda para frames. Voz colada na borda (muleta que a transcrição não escr
 ## Scripts
 | Script | Uso | Armadilhas |
 |---|---|---|
-| `cortes.py` | `<pasta> _CLAUDE/cortes/decisoes_vNN.json` | decisões: `{"gancho": [[i_ini, i_fim, "obs"]], "vinheta": true, "manter": [[i_ini, i_fim, "f001-f005 obs"], …], "marcadores": [{"tipo", "i" ou "t", "texto"}]}` com índices de `palavras.json` (`i_ini`/`i_fim` em `frases.json`); pular uma palavra recuperada no começo/fim tira falso começo; nunca comer sílaba |
+| `cortes.py` | `<pasta> _CLAUDE/cortes/decisoes_vNN.json` | decisões: `{"gancho": [[i_ini, i_fim, "obs"]], "vinheta": true, "fechamento": true, "manter": [[i_ini, i_fim, "f001-f005 obs"], …], "marcadores": [{"tipo", "i" ou "t", "texto"}]}` com índices de `palavras.json` (`i_ini`/`i_fim` em `frases.json`); pular uma palavra recuperada no começo/fim tira falso começo; nunca comer sílaba |
 | `previa.py` | `<pasta> --etapa cortes [--de --ate] [--quadros …]` | por trecho; vídeo longo: gancho + primeiros minutos primeiro |
 | `fala_sequencia.py` | `<pasta>` | a fala no tempo da sequência (usado pelas próximas etapas) |
 
@@ -61,7 +65,7 @@ arredonda para frames. Voz colada na borda (muleta que a transcrição não escr
 4. `fala_sequencia.py`. Prévia: o gancho + vinheta + começo da aula primeiro (~2–3 min), depois o resto por trechos se a pessoa quiser ver.
 
 ## Resumo no chat
-Curto: duração do bruto → duração do corte; de onde veio o gancho; vinheta (ok ou faltando); marcadores por tipo; sugestões fortes;
+Curto: duração do bruto → duração do corte; de onde veio o gancho; abertura e encerramento (ok ou faltando); marcadores por tipo; sugestões fortes;
 prévia enviada. Etapa `aguardando_aprovacao`.
 
 ## Revisão

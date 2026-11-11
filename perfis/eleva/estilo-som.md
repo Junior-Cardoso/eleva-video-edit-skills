@@ -3,7 +3,7 @@
 Origem: entrevista de 05/11/2026, 1º vídeo de teste (06/11/2026) e briefing de 11/11/2026. Tendência, não regra.
 
 ## Música
-- **Sem trilha de música.** Só a música da vinheta de abertura (com fade in/out, já no arquivo da vinheta).
+- **Sem trilha de música.** Só a trilha lo-fi da abertura e do encerramento (com fade in/out, já nos arquivos deles).
 
 ## Efeitos (o Claude decide pelas animações)
 - **Discretos.** Som nas entradas de componentes, nos crescimentos de gráfico, nos números contando, no tema de bloco
