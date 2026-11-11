@@ -1,0 +1,84 @@
+# eleva-youtube-aula — edição de vídeos longos do YouTube (16:9) com o Claude Code
+
+Fluxo de edição etapa por etapa para os vídeos horizontais da Eleva no **formato aula**: a pessoa (geralmente o Drebes) falando para
+a câmera, centralizada, e os componentes aparecendo ao redor só nos momentos importantes — citações de notícias e pesquisas com grifo e
+fonte, gráficos, citações, imagens e vídeos de apoio, tema da abertura e de cada bloco. Também serve para calls e podcasts.
+
+Usa a metodologia do [fluxo-de-edicao](https://github.com/LeiteZ/fluxo-de-edicao) (Lucas Leite, MIT): uma skill por etapa, o estado do
+vídeo num arquivo, `/clear` entre as etapas para economizar limite, caderno de aprendizados. **Tudo acontece no Claude:** a revisão é por
+prévia e quadros no chat, e o vídeo final sai renderizado pelo próprio fluxo (FFmpeg + Remotion), sem Premiere.
+
+## Como instalar
+1. Escolha uma **pasta base** (uma por marca; ex.: `D:\EDICAO-ELEVA`) e clone o repositório dentro dela, como `_sistema`:
+   ```
+   git clone https://github.com/Junior-Cardoso/eleva-youtube-aula "D:\EDICAO-ELEVA\_sistema"
+   ```
+2. No PowerShell, dentro de `_sistema`:
+   ```
+   powershell -ExecutionPolicy Bypass -File .\instalar.ps1
+   ```
+   Liga as skills ao Claude Code e cria a estrutura da pasta base.
+3. Abra o Claude Code e digite **`/editar`**. No primeiro uso ele confere o que falta (Python 3.12, FFmpeg, Node, WhisperX, Remotion,
+   sons) e instala **uma coisa de cada vez, com o seu "sim"**. Funciona com placa NVIDIA ou só no processador (mais lento).
+
+Requisitos: Windows 10/11, Claude Code, Python 3.12, FFmpeg, Node 20+, Git. Espaço: ~6 GB de ferramentas + os vídeos.
+
+## Pasta base
+```
+<base>/
+  _sistema/        este repositório (skills, scripts, remotion-base, kit-base, referências fixas, perfis)
+  _ferramentas/    .venv (Python), remotion (projeto de render), sons (biblioteca de efeitos)
+  kit/             assets aprovados: componentes, amostras, marca (logo, vinheta), LUTs  ← cresce a cada vídeo
+  videos/
+    2026-11-11_Nome/   Brutos/ Docs/ Apoio/ Referencias/ Renders/ _CLAUDE/
+```
+Outra marca ou cliente = outra pasta base (com o próprio kit). Atualizar o sistema: `git pull` em `_sistema` (os vídeos, o kit e os sons
+ficam fora do repositório).
+
+## Como usar
+Abra o Claude Code na pasta base (ou na pasta do vídeo) e digite `/editar`. Ele mostra onde o vídeo está e abre a etapa certa.
+A cada etapa terminada: **`/clear` e `/editar`** de novo.
+
+| Etapa | O que faz |
+|---|---|
+| `/edit-iniciar` | cria a pasta do vídeo e o estado; pergunta formato (aula, call, podcast), quem fala, decupagem, transcrição pronta, apoio, legenda; organiza o briefing (roteiro em forma de orientações) |
+| `/edit-preparar` | aplica a decupagem (só o que fica é transcrito), transcreve com WhisperX (tempo por palavra), quem fala (opcional), silêncios, notas faladas |
+| `/edit-cortes` | escolhe takes, tira erros e pausas, monta **gancho → vinheta → aula** |
+| `/edit-motion-mapa` | planeja os componentes (2–3 por minuto), com os dados reais, o lado e a intenção de câmera |
+| `/edit-assets` | logos, ícones, o texto real das notícias citadas (com o domínio da fonte), o material de apoio |
+| `/edit-motion-render` | cria os componentes no Remotion (inspirados nas referências, do zero), por trecho, com prévia no chat |
+| `/edit-camera` | troca de plano nos cortes, punches, aproximação, transições |
+| `/edit-cor` | LUT leve aplicada na hora (sem cópia do bruto) |
+| `/edit-sfx` | efeitos sonoros alinhados às animações (sem trilha de música; só a da vinheta) |
+| `/edit-final` | render final 16:9 a −14 LUFS, legenda `.srt`, promoção ao kit, limpeza |
+
+Ajustes depois do final: peça pelo id ou pela minutagem ("tira o mo07", "1:32 o som está alto"); o fluxo volta só à etapa necessária.
+
+### Decupagem (opcional, economiza tempo e limite)
+```
+MANTER 00:02:10 - 00:14:35 | abertura e bloco 1
+CORTAR 00:05:02 - 00:05:40 | erro, regravou
+GANCHO 00:41:12 - 00:41:38 | frase que resume o vídeo
+```
+Tudo o que não está em MANTER/GANCHO sai e nem é transcrito. Cole no chat ou mande um `.txt`.
+
+## Kit e referências
+- **Referências fixas** (`referencias/fixas/`): as 9 imagens de repertório e a cópia dos componentes 16:9 do Radar Eleva. São
+  inspiração: o Claude cria cada componente do zero (importar o código do Radar direto quebra).
+- **Referências de um vídeo** ficam na pasta dele; no fim, o fluxo pergunta se alguma vira fixa.
+- **Kit** (`<base>/kit/`): começa só com a base (peças do formato, marca, LUTs). No fim de cada vídeo, com o seu "sim", os componentes que
+  entraram no final aprovado viram assets. Peça "o que tem no kit?", "quanto pesa?", "tira o kit-xyz": a base nunca é apagada.
+
+## O que tem aqui
+| Pasta | O que tem |
+|---|---|
+| `skills/` | `editar` (mestra, regras comuns, primeiro uso, ofício de motion) e as 10 etapas `edit-*` |
+| `scripts/` | as contas: estado, decupagem, transcrição, cortes, câmera, cor, som, montagem, prévia, render final, legenda, kit, limpeza |
+| `remotion-base/` | o projeto Remotion 16:9 (peças `@base/…`: palco, vidro, grifo, animação, logo e rodapé) |
+| `kit-base/` | o kit inicial (marca Eleva, LUTs, índice) |
+| `referencias/fixas/` | imagens e componentes de referência |
+| `perfis/eleva/` | identidade e estilo (aula, cortes, câmera, cor, som) |
+| `modelos/` | detector de rosto (YuNet, OpenCV) |
+
+## Licenças e créditos
+Ver `CREDITOS.md`. Remotion: licença gratuita para pessoa física e empresas pequenas; acima de 3 pessoas, licença de empresa.

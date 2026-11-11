@@ -1,0 +1,17 @@
+# por máquina
+/skills/editar/config.json
+__pycache__/
+*.pyc
+
+# Remotion: o projeto de render de verdade fica em <base>/_ferramentas/remotion (não aqui)
+/remotion-base/node_modules/
+/remotion-base/out/
+/remotion-base/caminhos.json
+
+# nada de vídeo, render ou som baixado no repositório
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+/sons/

@@ -1,0 +1,7 @@
+# Pacotes do fluxo (o WhisperX é instalado à parte: primeiro_uso.py instalar whisperx [--gpu cu128])
+numpy
+scipy
+opencv-python
+pillow
+pyloudnorm
+pypdf

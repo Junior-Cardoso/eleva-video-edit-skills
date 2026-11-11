@@ -1,0 +1,11 @@
+{
+  "nome": "Grupo Eleva",
+  "logo_fundo_escuro": "logo-eleva-claro.png",
+  "logo_fundo_claro": "logo-eleva-escuro.png",
+  "instagram": "@eleva_grupo",
+  "site": "elevamentoria.com.br",
+  "apresentador": {"nome": "Drebes Jr.", "cargo": "Fundador do Grupo Eleva", "iniciais": "DJ"},
+  "cores": {"laranja": "#e77c20", "laranja_escuro": "#c35d25", "rosa": "#cf496b", "vinho": "#b9254e", "texto": "#ffffff"},
+  "fontes": {"titulo": "Unbounded", "texto": "Manrope"},
+  "termos_evitar": ["tribo", "família (para time)"]
+}
