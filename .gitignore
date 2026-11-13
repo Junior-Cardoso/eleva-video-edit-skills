@@ -20,3 +20,8 @@ __pycache__/
 !/kit-base/marca/*/fechamento/*.mp4
 !/kit-base/marca/*/vertical/*.mp4
 !/remotion-base/src/vinhetas/**/*.wav
+/remotion-reels/node_modules/
+/remotion-reels/out/
+/remotion-reels/build/
+/remotion-reels/caminhos.json
+/remotion-reels/public/*/

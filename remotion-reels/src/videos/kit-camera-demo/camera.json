@@ -1,0 +1,12 @@
+{
+  "deriva": { "de": 1, "para": 1.02 },
+  "inicio": { "s": 1.14 },
+  "movimentos": [
+    { "id": "cam01", "tipo": "revela", "f": 2, "dur": 45, "s": 1 },
+    { "id": "cam03", "tipo": "punch", "f": 52, "dur": 24, "forca": 0.06 },
+    { "id": "cam04", "tipo": "chicote", "f": 84, "dur": 20, "dir": "esq", "forca": 560 },
+    { "id": "cam05", "tipo": "desliza", "f": 132, "dur": 22, "alvo": [700, 1055], "s": 1.12 },
+    { "id": "cam06", "tipo": "vai", "f": 160, "dur": 20, "alvo": [540, 960], "s": 1 },
+    { "id": "cam07", "tipo": "atravessa", "f": 190, "dur": 18, "forca": 1.6 }
+  ]
+}

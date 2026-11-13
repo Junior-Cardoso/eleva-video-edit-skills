@@ -1,0 +1,1160 @@
+{
+ "projeto": "2026-11-10_Atrair-e-reter-pessoas",
+ "fps": 30,
+ "largura": 1080,
+ "altura": 1920,
+ "frames": 1584,
+ "voz": {
+  "versao": 4,
+  "arquivo": "2026-11-10_Atrair-e-reter-pessoas/voz_v04.wav",
+  "frames": 1509
+ },
+ "base_cenas_versao": 2,
+ "frases": [
+  {
+   "id": "f01",
+   "f0": 2,
+   "f1": 94,
+   "palavras": [
+    {
+     "w": "Você",
+     "f0": 2,
+     "f1": 10,
+     "chave": false
+    },
+    {
+     "w": "ainda",
+     "f0": 10,
+     "f1": 19,
+     "chave": false
+    },
+    {
+     "w": "contrata",
+     "f0": 20,
+     "f1": 35,
+     "chave": false
+    },
+    {
+     "w": "unicamente",
+     "f0": 36,
+     "f1": 55,
+     "chave": false
+    },
+    {
+     "w": "pelo",
+     "f0": 55,
+     "f1": 62,
+     "chave": false
+    },
+    {
+     "w": "que",
+     "f0": 62,
+     "f1": 64,
+     "chave": false
+    },
+    {
+     "w": "está",
+     "f0": 65,
+     "f1": 72,
+     "chave": false
+    },
+    {
+     "w": "no",
+     "f0": 72,
+     "f1": 76,
+     "chave": false
+    },
+    {
+     "w": "currículo?",
+     "f0": 76,
+     "f1": 94,
+     "chave": true
+    }
+   ]
+  },
+  {
+   "id": "f02",
+   "f0": 109,
+   "f1": 206,
+   "palavras": [
+    {
+     "w": "O",
+     "f0": 109,
+     "f1": 112,
+     "chave": false
+    },
+    {
+     "w": "primeiro",
+     "f0": 112,
+     "f1": 124,
+     "chave": false
+    },
+    {
+     "w": "passo",
+     "f0": 124,
+     "f1": 135,
+     "chave": false
+    },
+    {
+     "w": "da",
+     "f0": 135,
+     "f1": 138,
+     "chave": false
+    },
+    {
+     "w": "gestão",
+     "f0": 139,
+     "f1": 150,
+     "chave": false
+    },
+    {
+     "w": "de",
+     "f0": 151,
+     "f1": 154,
+     "chave": false
+    },
+    {
+     "w": "sucesso",
+     "f0": 154,
+     "f1": 169,
+     "chave": false
+    },
+    {
+     "w": "inverte",
+     "f0": 170,
+     "f1": 183,
+     "chave": true
+    },
+    {
+     "w": "essa",
+     "f0": 183,
+     "f1": 188,
+     "chave": false
+    },
+    {
+     "w": "lógica.",
+     "f0": 188,
+     "f1": 206,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": "f03",
+   "f0": 222,
+   "f1": 348,
+   "palavras": [
+    {
+     "w": "Contrate",
+     "f0": 222,
+     "f1": 237,
+     "chave": false
+    },
+    {
+     "w": "por",
+     "f0": 238,
+     "f1": 242,
+     "chave": false
+    },
+    {
+     "w": "soft",
+     "f0": 242,
+     "f1": 252,
+     "chave": true
+    },
+    {
+     "w": "skills,",
+     "f0": 252,
+     "f1": 265,
+     "chave": true
+    },
+    {
+     "w": "e",
+     "f0": 273,
+     "f1": 275,
+     "chave": false
+    },
+    {
+     "w": "só",
+     "f0": 275,
+     "f1": 281,
+     "chave": false
+    },
+    {
+     "w": "depois",
+     "f0": 281,
+     "f1": 293,
+     "chave": false
+    },
+    {
+     "w": "você",
+     "f0": 293,
+     "f1": 302,
+     "chave": false
+    },
+    {
+     "w": "desenvolve",
+     "f0": 302,
+     "f1": 320,
+     "chave": false
+    },
+    {
+     "w": "as",
+     "f0": 321,
+     "f1": 324,
+     "chave": false
+    },
+    {
+     "w": "hard",
+     "f0": 324,
+     "f1": 334,
+     "chave": false
+    },
+    {
+     "w": "skills.",
+     "f0": 334,
+     "f1": 348,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": "f04",
+   "f0": 364,
+   "f1": 457,
+   "palavras": [
+    {
+     "w": "Hard",
+     "f0": 364,
+     "f1": 372,
+     "chave": false
+    },
+    {
+     "w": "skill",
+     "f0": 372,
+     "f1": 383,
+     "chave": false
+    },
+    {
+     "w": "é",
+     "f0": 383,
+     "f1": 386,
+     "chave": false
+    },
+    {
+     "w": "o",
+     "f0": 386,
+     "f1": 388,
+     "chave": false
+    },
+    {
+     "w": "que",
+     "f0": 388,
+     "f1": 391,
+     "chave": false
+    },
+    {
+     "w": "a",
+     "f0": 391,
+     "f1": 393,
+     "chave": false
+    },
+    {
+     "w": "pessoa",
+     "f0": 393,
+     "f1": 404,
+     "chave": false
+    },
+    {
+     "w": "sabe",
+     "f0": 405,
+     "f1": 414,
+     "chave": false
+    },
+    {
+     "w": "fazer:",
+     "f0": 415,
+     "f1": 427,
+     "chave": false
+    },
+    {
+     "w": "a",
+     "f0": 436,
+     "f1": 438,
+     "chave": false
+    },
+    {
+     "w": "técnica.",
+     "f0": 440,
+     "f1": 457,
+     "chave": true
+    }
+   ]
+  },
+  {
+   "id": "f05",
+   "f0": 473,
+   "f1": 533,
+   "palavras": [
+    {
+     "w": "Isso",
+     "f0": 473,
+     "f1": 480,
+     "chave": false
+    },
+    {
+     "w": "a",
+     "f0": 480,
+     "f1": 481,
+     "chave": false
+    },
+    {
+     "w": "empresa",
+     "f0": 482,
+     "f1": 494,
+     "chave": false
+    },
+    {
+     "w": "ensina,",
+     "f0": 494,
+     "f1": 508,
+     "chave": true
+    },
+    {
+     "w": "do",
+     "f0": 509,
+     "f1": 512,
+     "chave": false
+    },
+    {
+     "w": "seu",
+     "f0": 513,
+     "f1": 519,
+     "chave": false
+    },
+    {
+     "w": "jeito.",
+     "f0": 519,
+     "f1": 533,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": "f06",
+   "f0": 549,
+   "f1": 614,
+   "palavras": [
+    {
+     "w": "Soft",
+     "f0": 549,
+     "f1": 562,
+     "chave": false
+    },
+    {
+     "w": "skill",
+     "f0": 562,
+     "f1": 569,
+     "chave": false
+    },
+    {
+     "w": "é",
+     "f0": 570,
+     "f1": 572,
+     "chave": false
+    },
+    {
+     "w": "como",
+     "f0": 572,
+     "f1": 579,
+     "chave": false
+    },
+    {
+     "w": "a",
+     "f0": 580,
+     "f1": 581,
+     "chave": false
+    },
+    {
+     "w": "pessoa",
+     "f0": 581,
+     "f1": 592,
+     "chave": false
+    },
+    {
+     "w": "se",
+     "f0": 592,
+     "f1": 595,
+     "chave": true
+    },
+    {
+     "w": "comporta.",
+     "f0": 596,
+     "f1": 614,
+     "chave": true
+    }
+   ]
+  },
+  {
+   "id": "f07",
+   "f0": 630,
+   "f1": 729,
+   "palavras": [
+    {
+     "w": "Como",
+     "f0": 630,
+     "f1": 638,
+     "chave": false
+    },
+    {
+     "w": "ela",
+     "f0": 639,
+     "f1": 644,
+     "chave": false
+    },
+    {
+     "w": "se",
+     "f0": 644,
+     "f1": 648,
+     "chave": false
+    },
+    {
+     "w": "comunica,",
+     "f0": 648,
+     "f1": 666,
+     "chave": false
+    },
+    {
+     "w": "trabalha",
+     "f0": 667,
+     "f1": 680,
+     "chave": false
+    },
+    {
+     "w": "em",
+     "f0": 680,
+     "f1": 683,
+     "chave": false
+    },
+    {
+     "w": "equipe",
+     "f0": 683,
+     "f1": 696,
+     "chave": true
+    },
+    {
+     "w": "e",
+     "f0": 696,
+     "f1": 697,
+     "chave": false
+    },
+    {
+     "w": "lida",
+     "f0": 698,
+     "f1": 708,
+     "chave": false
+    },
+    {
+     "w": "com",
+     "f0": 708,
+     "f1": 712,
+     "chave": false
+    },
+    {
+     "w": "a",
+     "f0": 712,
+     "f1": 714,
+     "chave": false
+    },
+    {
+     "w": "pressão.",
+     "f0": 714,
+     "f1": 729,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": "f08",
+   "f0": 744,
+   "f1": 836,
+   "palavras": [
+    {
+     "w": "Então,",
+     "f0": 744,
+     "f1": 757,
+     "chave": false
+    },
+    {
+     "w": "na",
+     "f0": 758,
+     "f1": 761,
+     "chave": false
+    },
+    {
+     "w": "entrevista,",
+     "f0": 761,
+     "f1": 781,
+     "chave": false
+    },
+    {
+     "w": "olhe",
+     "f0": 785,
+     "f1": 791,
+     "chave": false
+    },
+    {
+     "w": "primeiro",
+     "f0": 791,
+     "f1": 804,
+     "chave": true
+    },
+    {
+     "w": "para",
+     "f0": 804,
+     "f1": 809,
+     "chave": false
+    },
+    {
+     "w": "o",
+     "f0": 810,
+     "f1": 810,
+     "chave": false
+    },
+    {
+     "w": "comportamento.",
+     "f0": 811,
+     "f1": 836,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": "f09",
+   "f0": 852,
+   "f1": 934,
+   "palavras": [
+    {
+     "w": "Depois,",
+     "f0": 852,
+     "f1": 870,
+     "chave": false
+    },
+    {
+     "w": "mescle",
+     "f0": 873,
+     "f1": 886,
+     "chave": true
+    },
+    {
+     "w": "novos",
+     "f0": 886,
+     "f1": 897,
+     "chave": false
+    },
+    {
+     "w": "e",
+     "f0": 897,
+     "f1": 901,
+     "chave": false
+    },
+    {
+     "w": "antigos",
+     "f0": 902,
+     "f1": 915,
+     "chave": false
+    },
+    {
+     "w": "da",
+     "f0": 916,
+     "f1": 920,
+     "chave": false
+    },
+    {
+     "w": "casa.",
+     "f0": 920,
+     "f1": 934,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": "f10",
+   "f0": 950,
+   "f1": 1038,
+   "palavras": [
+    {
+     "w": "Assim,",
+     "f0": 950,
+     "f1": 963,
+     "chave": false
+    },
+    {
+     "w": "quem",
+     "f0": 965,
+     "f1": 969,
+     "chave": false
+    },
+    {
+     "w": "chega",
+     "f0": 970,
+     "f1": 979,
+     "chave": false
+    },
+    {
+     "w": "aprende",
+     "f0": 979,
+     "f1": 990,
+     "chave": true
+    },
+    {
+     "w": "a",
+     "f0": 990,
+     "f1": 992,
+     "chave": false
+    },
+    {
+     "w": "técnica",
+     "f0": 993,
+     "f1": 1009,
+     "chave": false
+    },
+    {
+     "w": "com",
+     "f0": 1010,
+     "f1": 1014,
+     "chave": false
+    },
+    {
+     "w": "quem",
+     "f0": 1015,
+     "f1": 1019,
+     "chave": false
+    },
+    {
+     "w": "já",
+     "f0": 1020,
+     "f1": 1024,
+     "chave": false
+    },
+    {
+     "w": "sabe.",
+     "f0": 1024,
+     "f1": 1038,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": "f13",
+   "f0": 1054,
+   "f1": 1279,
+   "palavras": [
+    {
+     "w": "E",
+     "f0": 1054,
+     "f1": 1057,
+     "chave": false
+    },
+    {
+     "w": "a",
+     "f0": 1057,
+     "f1": 1060,
+     "chave": false
+    },
+    {
+     "w": "Boston",
+     "f0": 1060,
+     "f1": 1073,
+     "chave": false
+    },
+    {
+     "w": "Consulting",
+     "f0": 1074,
+     "f1": 1092,
+     "chave": false
+    },
+    {
+     "w": "Group",
+     "f0": 1092,
+     "f1": 1102,
+     "chave": false
+    },
+    {
+     "w": "comprova:",
+     "f0": 1102,
+     "f1": 1121,
+     "chave": false
+    },
+    {
+     "w": "empresas",
+     "f0": 1128,
+     "f1": 1143,
+     "chave": false
+    },
+    {
+     "w": "com",
+     "f0": 1143,
+     "f1": 1147,
+     "chave": false
+    },
+    {
+     "w": "liderança",
+     "f0": 1148,
+     "f1": 1165,
+     "chave": false
+    },
+    {
+     "w": "mais",
+     "f0": 1165,
+     "f1": 1173,
+     "chave": false
+    },
+    {
+     "w": "diversa",
+     "f0": 1173,
+     "f1": 1188,
+     "chave": false
+    },
+    {
+     "w": "tiveram",
+     "f0": 1189,
+     "f1": 1199,
+     "chave": false
+    },
+    {
+     "w": "receita",
+     "f0": 1200,
+     "f1": 1214,
+     "chave": false
+    },
+    {
+     "w": "19",
+     "f0": 1215,
+     "f1": 1232,
+     "chave": true
+    },
+    {
+     "w": "pontos",
+     "f0": 1232,
+     "f1": 1265,
+     "chave": true
+    },
+    {
+     "w": "maior.",
+     "f0": 1265,
+     "f1": 1279,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": "f11",
+   "f0": 1295,
+   "f1": 1389,
+   "palavras": [
+    {
+     "w": "E",
+     "f0": 1295,
+     "f1": 1298,
+     "chave": false
+    },
+    {
+     "w": "o",
+     "f0": 1298,
+     "f1": 1300,
+     "chave": false
+    },
+    {
+     "w": "time",
+     "f0": 1300,
+     "f1": 1308,
+     "chave": false
+    },
+    {
+     "w": "ganha",
+     "f0": 1308,
+     "f1": 1316,
+     "chave": false
+    },
+    {
+     "w": "companheirismo,",
+     "f0": 1317,
+     "f1": 1341,
+     "chave": true
+    },
+    {
+     "w": "pertencimento",
+     "f0": 1342,
+     "f1": 1366,
+     "chave": false
+    },
+    {
+     "w": "e",
+     "f0": 1366,
+     "f1": 1368,
+     "chave": false
+    },
+    {
+     "w": "lealdade.",
+     "f0": 1368,
+     "f1": 1389,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": "f12",
+   "f0": 1413,
+   "f1": 1503,
+   "palavras": [
+    {
+     "w": "Quer",
+     "f0": 1413,
+     "f1": 1418,
+     "chave": false
+    },
+    {
+     "w": "o",
+     "f0": 1419,
+     "f1": 1420,
+     "chave": false
+    },
+    {
+     "w": "passo",
+     "f0": 1421,
+     "f1": 1430,
+     "chave": false
+    },
+    {
+     "w": "a",
+     "f0": 1430,
+     "f1": 1432,
+     "chave": false
+    },
+    {
+     "w": "passo?",
+     "f0": 1432,
+     "f1": 1446,
+     "chave": false
+    },
+    {
+     "w": "Segue",
+     "f0": 1454,
+     "f1": 1467,
+     "chave": false
+    },
+    {
+     "w": "a",
+     "f0": 1468,
+     "f1": 1469,
+     "chave": false
+    },
+    {
+     "w": "@eleva_grupo.",
+     "f0": 1469,
+     "f1": 1503,
+     "chave": true
+    }
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "id": "c01",
+   "f0": 0,
+   "f1": 103,
+   "batidas": [
+    {
+     "palavra": "contrata",
+     "f": 20,
+     "acao": "documento entra (escala .92→1, desfoque saindo)"
+    },
+    {
+     "palavra": "unicamente",
+     "f": 36,
+     "acao": "lupa desliza sobre as linhas do currículo"
+    },
+    {
+     "palavra": "currículo",
+     "f": 76,
+     "acao": "selo 'Só isso?' surge com pop discreto ao lado da lupa"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "f0": 103,
+   "f1": 216,
+   "batidas": [
+    {
+     "palavra": "primeiro",
+     "f": 112,
+     "acao": "chip 'Passo 1' entra no topo do card"
+    },
+    {
+     "palavra": "sucesso",
+     "f": 154,
+     "acao": "título 'Construção do time' revela por palavra"
+    },
+    {
+     "palavra": "inverte",
+     "f": 170,
+     "acao": "seta de ordem gira 180° (ArrowDown → para cima) com brilho de borda"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "f0": 216,
+   "f1": 357,
+   "batidas": [
+    {
+     "palavra": "soft",
+     "f": 242,
+     "acao": "card 'Contrate · Soft skills' entra com borda laranja"
+    },
+    {
+     "palavra": "depois",
+     "f": 281,
+     "acao": "seta desenha da esquerda para a direita"
+    },
+    {
+     "palavra": "hard",
+     "f": 324,
+     "acao": "card 'Desenvolva · Hard skills' entra"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "f0": 357,
+   "f1": 467,
+   "batidas": [
+    {
+     "palavra": "hard",
+     "f": 364,
+     "acao": "início do deslize da câmera"
+    },
+    {
+     "palavra": "fazer",
+     "f": 415,
+     "acao": "ícone de ferramenta entra e gira 1/4 de volta"
+    },
+    {
+     "palavra": "técnica",
+     "f": 440,
+     "acao": "tag 'Técnica' surge embaixo do ícone"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "f0": 467,
+   "f1": 543,
+   "batidas": [
+    {
+     "palavra": "ensina",
+     "f": 494,
+     "acao": "segmentos da barra expandem da esquerda"
+    },
+    {
+     "palavra": "jeito",
+     "f": 519,
+     "acao": "check laranja + tag 'Do seu jeito' no fim da barra"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "f0": 543,
+   "f1": 624,
+   "batidas": [
+    {
+     "palavra": "soft",
+     "f": 549,
+     "acao": "início do deslize"
+    },
+    {
+     "palavra": "pessoa",
+     "f": 581,
+     "acao": "silhueta desenha no card"
+    },
+    {
+     "palavra": "comporta",
+     "f": 596,
+     "acao": "brilho laranja passa pela borda do card (uma vez)"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "f0": 624,
+   "f1": 738,
+   "batidas": [
+    {
+     "palavra": "comunica",
+     "f": 648,
+     "acao": "tag 'Comunicação' (ícone balão)"
+    },
+    {
+     "palavra": "equipe",
+     "f": 683,
+     "acao": "tag 'Trabalho em equipe' (ícone Users)"
+    },
+    {
+     "palavra": "pressão",
+     "f": 714,
+     "acao": "tag 'Pressão' (ícone medidor)"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "f0": 738,
+   "f1": 846,
+   "batidas": [
+    {
+     "palavra": "entrevista",
+     "f": 761,
+     "acao": "ficha 'Entrevista' entra subindo"
+    },
+    {
+     "palavra": "primeiro",
+     "f": 791,
+     "acao": "item 1 'Comportamento' acende em laranja"
+    },
+    {
+     "palavra": "comportamento",
+     "f": 811,
+     "acao": "item 2 'Técnica' entra apagado, abaixo"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "f0": 846,
+   "f1": 943,
+   "batidas": [
+    {
+     "palavra": "novos",
+     "f": 886,
+     "acao": "coluna 'Novos' entra"
+    },
+    {
+     "palavra": "antigos",
+     "f": 902,
+     "acao": "coluna 'Da casa' entra"
+    },
+    {
+     "palavra": "casa",
+     "f": 920,
+     "acao": "avatares se misturam numa coluna só, rótulo 'Time'"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "f0": 943,
+   "f1": 1048,
+   "batidas": [
+    {
+     "palavra": "chega",
+     "f": 970,
+     "acao": "avatar novo ganha destaque (borda laranja)"
+    },
+    {
+     "palavra": "aprende",
+     "f": 979,
+     "acao": "chip 'Técnica' desliza do avatar da casa ao novo"
+    },
+    {
+     "palavra": "sabe",
+     "f": 1024,
+     "acao": "check no avatar novo"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "f0": 1048,
+   "f1": 1289,
+   "batidas": [
+    {
+     "palavra": "boston",
+     "f": 1060,
+     "acao": "faixa lateral cresce; card entra pela direita"
+    },
+    {
+     "palavra": "comprova",
+     "f": 1102,
+     "acao": "linha da fonte: 'pesquisa global · +1.700 empresas'"
+    },
+    {
+     "palavra": "diversa",
+     "f": 1173,
+     "acao": "rótulos das duas barras aparecem"
+    },
+    {
+     "palavra": "receita",
+     "f": 1200,
+     "acao": "barras crescem da esquerda, a diversa maior"
+    },
+    {
+     "palavra": "19",
+     "f": 1215,
+     "acao": "número conta até '+19 p.p.'"
+    },
+    {
+     "palavra": "maior",
+     "f": 1265,
+     "acao": "grifo laranja varre o '+19'"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "f0": 1289,
+   "f1": 1403,
+   "batidas": [
+    {
+     "palavra": "companheirismo",
+     "f": 1317,
+     "acao": "avatares se aproximam; brilho de borda laranja; selo 'Companheirismo'"
+    },
+    {
+     "palavra": "pertencimento",
+     "f": 1342,
+     "acao": "selo 'Pertencimento'"
+    },
+    {
+     "palavra": "lealdade",
+     "f": 1368,
+     "acao": "selo 'Lealdade'"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "f0": 1403,
+   "f1": 1584,
+   "batidas": [
+    {
+     "palavra": "quer",
+     "f": 1413,
+     "acao": "logo Eleva entra (fade 600ms)"
+    },
+    {
+     "palavra": "segue",
+     "f": 1454,
+     "acao": "'@eleva_grupo' com ícone do Instagram sobe"
+    },
+    {
+     "palavra": "@eleva_grupo",
+     "f": 1499,
+     "acao": "botão 'elevamentoria.com.br' entra; cursor aproxima uma vez"
+    }
+   ]
+  }
+ ]
+}

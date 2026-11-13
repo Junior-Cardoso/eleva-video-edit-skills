@@ -16,6 +16,8 @@ Não corta nada (isso é da `edit-cortes`).
 Se `iniciar` não estiver `concluido`, pare e sugira terminá-la.
 
 ## Ofício
+- **Transcrição herdada** (`origem.transcricao_herdada`, projeto criado pelo `derivar.py`): não transcreva de novo. Confira os arquivos em
+  `_CLAUDE/preparar/`, rode só o que faltar (notas, frases), mostre a amostra e siga para a aprovação.
 - **Inventário** (`inventario.py`): duração, fps, resolução, codec, áudio. Alertas: ilegível, sem áudio, fps diferente, **VFR**.
   Vídeo principal = o bruto; todos os tempos do corte ficam no tempo dele. Mais de um arquivo (call rara com duas gravações):
   pergunte qual é o principal e se o outro entra como apoio.

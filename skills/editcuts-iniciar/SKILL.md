@@ -10,6 +10,8 @@ description: "Começa os cortes verticais para Reels/Shorts: pergunta de onde v�
 - **Próximo passo:** `/editcuts-preparar` (ou direto `/editcuts-selecao`, se a origem for `projeto` com transcrição pronta)
 
 ## Passo a passo
+0. **Reaproveitar?** Se os cortes vêm de um projeto de outro fluxo (videomotion ou motion com bruto), use
+   `<PY> <S>/derivar.py <origem> cuts` (`~/.claude/skills/editar/reaproveitar.md`); de um vídeo aula, fica na mesma pasta.
 1. **De onde vêm os cortes?** Pergunte sempre (com a sugestão já marcada pelo que a pasta mostra):
    - **Vídeo aula deste fluxo** (`projeto`): a pasta atual tem `_CLAUDE/projeto.json` com transcrição. Reaproveita transcrição, decupagem,
      correções e cor. Os cortes saem do **bruto**, sem componentes, logo nem rodapé. `estado.py <pasta> --cuts-iniciar projeto`.

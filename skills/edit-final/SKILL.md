@@ -33,9 +33,12 @@ Se `sfx` não estiver `concluido` ou `nao_precisa`, pare e sugira terminá-la.
    refazer o vídeo). Apague só o que a pessoa disser (`limpeza.py apagar <ids|todos> <pasta> --confirmado`). Lembre que dá para pedir a
    limpeza depois, a qualquer momento.
 8. Caderno: quantos aprendizados ficaram anotados; sugira `/editar aprendizados`.
-9. **Cortes para Reels:** pergunte se o editor quer gerar cortes verticais deste vídeo (3–6 trechos de 30–60 s, só a pessoa com legenda e o
-   encerramento vertical, sem componentes). Com o "sim": `estado.py <pasta> --cuts-iniciar projeto` e
-   **"Pode dar `/clear` e digitar `/editcuts` para começar os cortes."** (a transcrição e a cor deste vídeo são reaproveitadas).
+9. **Reaproveitar o mesmo bruto** (`~/.claude/skills/editar/reaproveitar.md`): ofereça, uma linha cada, os outros três fluxos —
+   - **cortes 9:16** (`/editcuts`): 3–6 trechos de 30–60 s só com a pessoa, legenda e o encerramento vertical (fica nesta pasta:
+     `derivar.py <pasta> cuts`);
+   - **videomotion** (`/videomotion`): um Reels de 40–55 s com motion em cima e a pessoa embaixo, de um trecho (`derivar.py <pasta> videomotion`);
+   - **motion** (`/motion`): um Reels só de animação, a partir do briefing e das pesquisas deste vídeo (`derivar.py <pasta> motion`).
+   Com o "sim", rode o `derivar.py` e diga a pasta e a mestra: **"Pode dar `/clear` e digitar `/<mestra>` para começar."**
 
 ## Ajuste depois do final
 "Tira o mo07", "1:32 o som está alto", "corta a frase X": ache pelo id ou pela minutagem qual etapa resolve, volte só a ela (marque essa

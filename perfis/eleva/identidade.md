@@ -29,3 +29,10 @@ no Remotion (`@base/…`), nunca importado como está (importar direto do Radar 
 - Mais de 3 componentes de conteúdo ao mesmo tempo.
 - Deixar texto ou número de exemplo no vídeo final (tudo vem por props, com dado real).
 - Trocar o fundo, recortar a pessoa ou aplicar efeito estilizado na imagem dela.
+
+## Reels (fluxos /motion e /videomotion) — aprovado no piloto de 10/11/2026
+- **No Reels, o Radar é inspiração, nunca peça pronta.** Os componentes são refeitos nativos no Remotion (kit `mg-*`, `<base>\kit\reels\`). Injetar o HTML do Radar deixou tudo desalinhado, tremendo e quebrado. (No YouTube vale o mesmo: referência é inspiração.)
+- **CTA padrão:** seguir o Instagram **@eleva_grupo**; o site **elevamentoria.com.br** aparece só na tela. Quadro final = `mg-cta` do kit.
+- **Logo:** `kit\marca\eleva\` (claro para fundo escuro). No motion narrado fica fixo no topo até o fecho; no videomotion não aparece durante o vídeo.
+- **Termos:** evitar "tribo" e "família" para falar de time; preferir companheirismo.
+- **Tom do roteiro:** didático, explicando com exemplo; nada de listas longas nem contagens.

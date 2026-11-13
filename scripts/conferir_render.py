@@ -9,7 +9,7 @@ Confere (ffprobe): 1920x1080, fps do material, nº de frames = fim_f - ini_f do 
 canal alfa presente quando é sobreposição. Recusa o que não bater.
 --quadros: extrai 3 quadros (início+20, meio, fim-12) em PNG para olhar.
 --registrar: grava motions.itens[id].render = {arquivo, versao, trilha, frames, eventos}
-  eventos vêm de remotion-eleva/src/videos/<projeto>/eventos.json:
+  eventos vêm de <base>/_ferramentas/remotion/src/videos/<projeto>/eventos.json:
   {"mo01": [{"f": 0, "tipo": "entrada"}, {"b": 0, "tipo": "cresce"}, ...]}  (b = índice da batida)
   marcadores (pós, asset faltando) vêm de .../marcadores.json: {"mo01": [{"tipo": "pós", "texto": "..."}]}
 """

@@ -6,9 +6,10 @@ Uso (roda com qualquer Python 3.10+; o do sistema serve: `py` no Windows):
   py primeiro_uso.py configurar "<pasta base>" -> grava skills/editar/config.json e cria a estrutura:
         <base>/_ferramentas  <base>/kit (do kit-base)  <base>/videos   (o sistema é este repositório)
   py primeiro_uso.py instalar <item>          -> instala um item: venv | pacotes | whisperx [--gpu cu128] |
-        remotion | sons | tudo-basico (venv + pacotes + remotion)
+        remotion | remotion-reels | sons | tudo-basico (venv + pacotes + os dois Remotion)
   py primeiro_uso.py remotion                  -> (re)monta <base>/_ferramentas/remotion a partir do remotion-base
         (atualiza config e peças; nunca apaga src/videos/* de vídeos)
+  py primeiro_uso.py remotion-reels            -> (re)monta <base>/_ferramentas/remotion-reels (vertical), sem sobrescrever src/
 Pasta base: uma por marca/fluxo. Todos os vídeos dessa marca ficam em <base>/videos/AAAA-MM-DD_Nome/.
 """
 import json
@@ -77,6 +78,7 @@ def verificar():
             out["whisperx"] = t.splitlines()[-1] if c == 0 else None
         rem = os.path.join(b, "_ferramentas", "remotion")
         out["remotion"] = os.path.isdir(os.path.join(rem, "node_modules"))
+        out["remotion_reels"] = os.path.isdir(os.path.join(b, "_ferramentas", "remotion-reels", "node_modules"))
         out["sons"] = os.path.exists(os.path.join(b, "_ferramentas", "sons", "indice.json"))
         out["kit"] = os.path.exists(os.path.join(b, "kit", "indice.json"))
         try:
@@ -103,6 +105,8 @@ def verificar():
             falta.append("instalar whisperx" + (" --gpu" if out["gpu_nvidia"] else " (processador)"))
         if not out.get("remotion"):
             falta.append("instalar remotion")
+        if not out.get("remotion_reels"):
+            falta.append("instalar remotion-reels (só para /motion e /videomotion)")
         if not out.get("sons"):
             falta.append("instalar sons")
     out["falta"] = falta
@@ -156,6 +160,30 @@ def remotion():
     return dst
 
 
+def remotion_reels():
+    """Projeto de render vertical (/motion e /videomotion): copia o que falta; config e pacotes sempre atualizados;
+    nunca sobrescreve src/ que já existe (o kit vertical cresce em src/vertical/mg e os vídeos em src/videos)."""
+    b = base()
+    if not b:
+        sys.exit("Configure a pasta base primeiro.")
+    src = os.path.join(SISTEMA, "remotion-reels")
+    dst = os.path.join(b, "_ferramentas", "remotion-reels")
+    for raiz, _, arqs in os.walk(src):
+        for a in arqs:
+            o = os.path.join(raiz, a)
+            rel = os.path.relpath(o, src)
+            d = os.path.join(dst, rel)
+            sempre = rel in ("package.json", "remotion.config.ts", "tsconfig.json")
+            if sempre or not os.path.exists(d):
+                os.makedirs(os.path.dirname(d), exist_ok=True)
+                shutil.copy2(o, d)
+    os.makedirs(os.path.join(dst, "public"), exist_ok=True)
+    with open(os.path.join(dst, "caminhos.json"), "w", encoding="utf-8") as f:
+        json.dump({"sistema": SISTEMA.replace("\\", "/"), "kit": os.path.join(b, "kit").replace("\\", "/")}, f, indent=1)
+    print(f"remotion vertical montado em {dst}")
+    return dst
+
+
 def instalar(item, extra):
     b = base()
     if not b:
@@ -189,6 +217,11 @@ def instalar(item, extra):
         npm = "npm.cmd" if os.name == "nt" else "npm"
         subprocess.run([npm, "install"], cwd=dst, check=True)
         print("remotion ok")
+    if item in ("remotion-reels", "tudo-basico"):
+        dst = remotion_reels()
+        npm = "npm.cmd" if os.name == "nt" else "npm"
+        subprocess.run([npm, "install"], cwd=dst, check=True)
+        print("remotion vertical ok")
     if item == "sons":
         subprocess.run([vp, os.path.join(AQUI, "baixar_sons.py")], check=True)
 
@@ -203,6 +236,8 @@ if __name__ == "__main__":
         configurar(a[1])
     elif a[0] == "remotion":
         remotion()
+    elif a[0] == "remotion-reels":
+        remotion_reels()
     elif a[0] == "instalar" and len(a) > 1:
         instalar(a[1], a[2:])
     else:

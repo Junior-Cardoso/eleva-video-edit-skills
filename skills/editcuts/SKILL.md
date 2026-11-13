@@ -1,6 +1,6 @@
 ---
 name: editcuts
-description: "Ponto de entrada dos cortes verticais para Reels/Shorts (9:16) do eleva-youtube-aula: trechos de um vídeo bruto, de um vídeo aula do fluxo (em andamento ou pronto) ou de um MP4 já editado, só com a pessoa falando enquadrada, legenda palavra por palavra e o encerramento vertical da Eleva — sem componentes de motion. Mostra onde os cortes estão e abre a etapa certa. Use em /editcuts, ao retomar os cortes depois de um /clear, ou quando a pessoa perguntar em que pé estão os cortes."
+description: "Ponto de entrada dos cortes verticais para Reels/Shorts (9:16) do eleva-video-edit-skills: trechos de um vídeo bruto, de um vídeo aula do fluxo (em andamento ou pronto) ou de um MP4 já editado, só com a pessoa falando enquadrada, legenda palavra por palavra e o encerramento vertical da Eleva — sem componentes de motion. Mostra onde os cortes estão e abre a etapa certa. Use em /editcuts, ao retomar os cortes depois de um /clear, ou quando a pessoa perguntar em que pé estão os cortes."
 ---
 
 # editcuts

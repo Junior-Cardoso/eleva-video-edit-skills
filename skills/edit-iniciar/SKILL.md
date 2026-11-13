@@ -13,6 +13,8 @@ Abre o projeto e junta tudo o que as próximas etapas precisam saber. Não anali
 - **Próximo passo:** `/edit-preparar`
 
 ## Passo a passo
+0. **Reaproveitar?** Pergunte se este bruto já tem um projeto em outro fluxo (cortes, videomotion ou motion). Se sim:
+   `<PY> <S>/derivar.py <origem> aula --nome <Tema>` (`~/.claude/skills/editar/reaproveitar.md`) e siga na pasta criada (transcrição, briefing e referências já vêm).
 1. **Pasta do vídeo.** Pergunte o nome curto do vídeo (ou deduza do assunto) e crie `<base>/videos/AAAA-MM-DD_Nome/` com as subpastas
    (data de hoje). Se já existe `_CLAUDE/projeto.json`: não sobrescreva nada; mostre o status e pergunte se é só para atualizar o briefing.
    Peça para a pessoa **copiar** (não mover) o bruto para `Brutos/`, o roteiro e documentos para `Docs/`, vídeos e imagens de apoio para

@@ -1,0 +1,46 @@
+/* Tema copiado de radar-eleva/src/styles.css (só tokens e utilitários usados pelos componentes de vídeo).
+   Se o Radar mudar as cores, atualizar aqui. */
+@import "tailwindcss" source(none);
+@source "../../../_sistema/referencias/fixas/radar-youtube";
+@source "./";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --font-display: "Unbounded", sans-serif;
+  --font-sans: "Manrope", sans-serif;
+}
+
+:root {
+  --background: oklch(0.1 0 0);
+  --foreground: oklch(0.99 0 0);
+  --card: oklch(0.145 0 0);
+  --brand-coral: #e77c20;
+  --brand-rose: #c35d25;
+  --brand-wine: #b9254e;
+  --brand-platform-pink: #cf496b;
+  --primary: var(--brand-coral);
+  --muted: oklch(0.2 0 0);
+  --muted-foreground: oklch(0.75 0.01 70);
+  --border: oklch(1 0 0 / 8%);
+  --gradient-brand: linear-gradient(110deg, var(--brand-coral) 0%, var(--brand-coral) 55%, var(--brand-rose) 88%, var(--brand-wine) 100%);
+  --gradient-button: linear-gradient(110deg, var(--brand-coral) 0%, var(--brand-coral) 65%, var(--brand-rose) 100%);
+  --gradient-platform: linear-gradient(45deg, var(--brand-coral) 0%, var(--brand-coral) 42%, var(--brand-platform-pink) 76%, var(--brand-wine) 100%);
+  --gradient-platform-button: linear-gradient(45deg, var(--brand-coral) 0%, var(--brand-coral) 62%, var(--brand-platform-pink) 100%);
+  --gradient-glow: radial-gradient(60% 60% at 85% 5%, color-mix(in oklab, var(--primary) 4%, transparent), transparent 70%);
+}
+
+* { border-color: var(--color-border); }
+body { color: var(--color-foreground); font-family: var(--font-sans); }
+
+@utility text-gradient {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility bg-brand { background-image: var(--gradient-brand); }

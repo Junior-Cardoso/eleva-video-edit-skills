@@ -1,0 +1,673 @@
+{
+ "nota": "Eventos visuais para a mg-som (frames globais, 30 fps, frame 0 = início da voz). forca: 1 leve, 2 média, 3 forte. Atualizar a cada cena construída.",
+ "cenas_cobertas": [
+  "c01",
+  "c02",
+  "c03",
+  "c04",
+  "c05",
+  "c06",
+  "c07",
+  "c08",
+  "c09",
+  "c10",
+  "c11",
+  "c12",
+  "c13"
+ ],
+ "eventos": [
+  {
+   "f": 0,
+   "fim": 103,
+   "cena": "c01",
+   "tipo": "camera",
+   "acao": "recuo lento 1,12→1,0",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 0,
+   "fim": 1584,
+   "cena": "todas",
+   "tipo": "fundo",
+   "acao": "fundo começa bem contido e clareia aos poucos até o fim (sem salto no fecho)",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 18,
+   "cena": "c01",
+   "tipo": "entrada",
+   "acao": "card Currículo entra (escala .92→1, desfoque saindo)",
+   "material": "vidro",
+   "forca": 2
+  },
+  {
+   "f": 34,
+   "cena": "c01",
+   "tipo": "entrada",
+   "acao": "lupa entra e começa a descer",
+   "material": "vidro",
+   "forca": 1
+  },
+  {
+   "f": 45,
+   "cena": "c01",
+   "tipo": "micro",
+   "acao": "linha 1 acende em laranja",
+   "material": "clique-suave",
+   "forca": 1
+  },
+  {
+   "f": 54,
+   "cena": "c01",
+   "tipo": "micro",
+   "acao": "linha 2 acende",
+   "material": "clique-suave",
+   "forca": 1
+  },
+  {
+   "f": 62,
+   "cena": "c01",
+   "tipo": "micro",
+   "acao": "linha 3 acende",
+   "material": "clique-suave",
+   "forca": 1
+  },
+  {
+   "f": 74,
+   "cena": "c01",
+   "tipo": "batida",
+   "acao": "selo 'Só isso?' com pop discreto",
+   "material": "pop",
+   "forca": 2
+  },
+  {
+   "f": 87,
+   "fim": 147,
+   "cena": "c02",
+   "tipo": "camera",
+   "acao": "aproxima leve no giro e volta (pico ~f105)",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 89,
+   "cena": "c01",
+   "tipo": "saida",
+   "acao": "lupa e selo desfocam e somem",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 95,
+   "fim": 111,
+   "pico": 103,
+   "cena": "c01→c02",
+   "tipo": "transicao",
+   "acao": "card gira 180° no eixo vertical (desfoque leve no meio)",
+   "material": "whoosh",
+   "forca": 2
+  },
+  {
+   "f": 110,
+   "cena": "c02",
+   "tipo": "entrada",
+   "acao": "chip 'Passo 1'",
+   "material": "pop",
+   "forca": 1
+  },
+  {
+   "f": 116,
+   "cena": "c02",
+   "tipo": "entrada",
+   "acao": "seta de ordem entra apagada",
+   "material": "vidro",
+   "forca": 1
+  },
+  {
+   "f": 152,
+   "fim": 160,
+   "cena": "c02",
+   "tipo": "texto",
+   "acao": "título 'Construção do time' por palavra (152, 156, 160)",
+   "material": "tique",
+   "forca": 1
+  },
+  {
+   "f": 168,
+   "fim": 188,
+   "cena": "c02",
+   "tipo": "batida",
+   "acao": "seta vira 180° e acende; brilho laranja passa pela borda",
+   "material": "swoosh-curto",
+   "forca": 2
+  },
+  {
+   "f": 204,
+   "fim": 216,
+   "cena": "c02→c03",
+   "tipo": "saida",
+   "acao": "card desfoca e se abre (c03 nasce do desfoque)",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 205,
+   "fim": 224,
+   "cena": "c02→c03",
+   "tipo": "transicao",
+   "acao": "desfoque cruzado: card do passo sai, cards soft/hard nascem do desfoque",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 220,
+   "cena": "c03",
+   "tipo": "entrada",
+   "acao": "card 'Soft skills' (1º) entra da esquerda",
+   "material": "vidro",
+   "forca": 2
+  },
+  {
+   "f": 279,
+   "fim": 325,
+   "cena": "c03",
+   "tipo": "entrada",
+   "acao": "barra Contratar→Desenvolver aparece e enche (281–325)",
+   "material": "swoosh-curto",
+   "forca": 1
+  },
+  {
+   "f": 322,
+   "cena": "c03",
+   "tipo": "entrada",
+   "acao": "card 'Hard skills' (2º) entra da direita",
+   "material": "vidro",
+   "forca": 2
+  },
+  {
+   "f": 351,
+   "fim": 366,
+   "cena": "c03→c04",
+   "tipo": "transicao",
+   "acao": "desfoque cruzado para a grade de técnicas",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 362,
+   "cena": "c04",
+   "tipo": "entrada",
+   "acao": "card 'Hard skills · A técnica'",
+   "material": "vidro",
+   "forca": 2
+  },
+  {
+   "f": 381,
+   "fim": 432,
+   "cena": "c04",
+   "tipo": "micro",
+   "acao": "4 técnicas entram em cascata (381, 386, 391, 396) e as barras enchem",
+   "material": "clique-suave",
+   "forca": 1
+  },
+  {
+   "f": 413,
+   "cena": "c04",
+   "tipo": "entrada",
+   "acao": "pílula 'O que a pessoa sabe fazer'",
+   "material": "pop",
+   "forca": 1
+  },
+  {
+   "f": 438,
+   "cena": "c04",
+   "tipo": "micro",
+   "acao": "'A técnica' acende em laranja",
+   "material": "tique",
+   "forca": 1
+  },
+  {
+   "f": 461,
+   "fim": 475,
+   "cena": "c04→c05",
+   "tipo": "transicao",
+   "acao": "desfoque cruzado para a trilha",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 471,
+   "cena": "c05",
+   "tipo": "entrada",
+   "acao": "card 'Trilha de treinamento'",
+   "material": "vidro",
+   "forca": 1
+  },
+  {
+   "f": 492,
+   "fim": 532,
+   "cena": "c05",
+   "tipo": "batida",
+   "acao": "barra enche e contador sobe a 100% (492–532); item 1 entra",
+   "material": "riser-curto",
+   "forca": 2
+  },
+  {
+   "f": 501,
+   "cena": "c05",
+   "tipo": "entrada",
+   "acao": "item 'Processos internos'",
+   "material": "clique-suave",
+   "forca": 1
+  },
+  {
+   "f": 517,
+   "cena": "c05",
+   "tipo": "entrada",
+   "acao": "item 'Do jeito da casa' (destaque)",
+   "material": "pop",
+   "forca": 1
+  },
+  {
+   "f": 537,
+   "fim": 551,
+   "cena": "c05→c06",
+   "tipo": "transicao",
+   "acao": "desfoque cruzado para a órbita",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 543,
+   "fim": 624,
+   "cena": "c06",
+   "tipo": "camera",
+   "acao": "atitudes giram devagar em volta (~16°)",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 547,
+   "cena": "c06",
+   "tipo": "entrada",
+   "acao": "pessoa no centro (pop)",
+   "material": "pop",
+   "forca": 2
+  },
+  {
+   "f": 577,
+   "fim": 592,
+   "cena": "c06",
+   "tipo": "micro",
+   "acao": "6 atitudes entram em cascata (577–592)",
+   "material": "tique",
+   "forca": 1
+  },
+  {
+   "f": 594,
+   "cena": "c06",
+   "tipo": "entrada",
+   "acao": "pílula 'Como a pessoa se comporta'",
+   "material": "pop",
+   "forca": 1
+  },
+  {
+   "f": 618,
+   "fim": 646,
+   "cena": "c06→c07",
+   "tipo": "transicao",
+   "acao": "desfoque cruzado para as soft skills medidas",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 642,
+   "cena": "c07",
+   "tipo": "entrada",
+   "acao": "card 'Comunicação' da esquerda + barra",
+   "material": "vidro",
+   "forca": 1
+  },
+  {
+   "f": 677,
+   "cena": "c07",
+   "tipo": "entrada",
+   "acao": "card 'Trabalho em equipe' + barra",
+   "material": "vidro",
+   "forca": 1
+  },
+  {
+   "f": 706,
+   "fim": 752,
+   "cena": "c07",
+   "tipo": "entrada",
+   "acao": "card 'Lidar com pressão'; ponteiro do medidor sobe (712–752)",
+   "material": "vidro",
+   "forca": 2
+  },
+  {
+   "f": 732,
+   "fim": 754,
+   "cena": "c07→c08",
+   "tipo": "transicao",
+   "acao": "desfoque cruzado para a entrevista",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 750,
+   "cena": "c08",
+   "tipo": "entrada",
+   "acao": "ficha 'Entrevista · O que avaliar'",
+   "material": "vidro",
+   "forca": 2
+  },
+  {
+   "f": 789,
+   "cena": "c08",
+   "tipo": "batida",
+   "acao": "'1º Comportamento' em destaque (pop)",
+   "material": "pop",
+   "forca": 2
+  },
+  {
+   "f": 797,
+   "fim": 819,
+   "cena": "c08",
+   "tipo": "micro",
+   "acao": "5 estrelas acendem (797, 800, 803, 806, 809)",
+   "material": "tique",
+   "forca": 1
+  },
+  {
+   "f": 809,
+   "cena": "c08",
+   "tipo": "entrada",
+   "acao": "'2º Técnica · a empresa ensina'",
+   "material": "clique-suave",
+   "forca": 1
+  },
+  {
+   "f": 840,
+   "fim": 856,
+   "cena": "c08→c09",
+   "tipo": "transicao",
+   "acao": "troca de mundo: desfoque cruzado para o time",
+   "material": "whoosh",
+   "forca": 1
+  },
+  {
+   "f": 850,
+   "cena": "c09",
+   "tipo": "entrada",
+   "acao": "card do time",
+   "material": "vidro",
+   "forca": 1
+  },
+  {
+   "f": 884,
+   "fim": 893,
+   "cena": "c09",
+   "tipo": "micro",
+   "acao": "4 'Novos' entram (884–893)",
+   "material": "pop",
+   "forca": 1
+  },
+  {
+   "f": 900,
+   "fim": 909,
+   "cena": "c09",
+   "tipo": "micro",
+   "acao": "4 'Da casa' entram + linha divisória (900–909)",
+   "material": "pop",
+   "forca": 1
+  },
+  {
+   "f": 918,
+   "fim": 944,
+   "cena": "c09",
+   "tipo": "batida",
+   "acao": "os dois grupos se misturam em tabuleiro; linha some; 'Time integrado'",
+   "material": "swoosh-curto",
+   "forca": 2
+  },
+  {
+   "f": 937,
+   "fim": 951,
+   "cena": "c09→c10",
+   "tipo": "transicao",
+   "acao": "desfoque cruzado para a passagem de conhecimento",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 947,
+   "cena": "c10",
+   "tipo": "entrada",
+   "acao": "card + 'Quem já sabe' (955)",
+   "material": "vidro",
+   "forca": 1
+  },
+  {
+   "f": 968,
+   "cena": "c10",
+   "tipo": "entrada",
+   "acao": "'Quem chega' (pop)",
+   "material": "pop",
+   "forca": 1
+  },
+  {
+   "f": 977,
+   "fim": 1048,
+   "cena": "c10",
+   "tipo": "micro",
+   "acao": "linha tracejada + pacotes de técnica viajando em fila (a cada ~10 f)",
+   "material": "tique",
+   "forca": 1
+  },
+  {
+   "f": 987,
+   "fim": 1036,
+   "cena": "c10",
+   "tipo": "entrada",
+   "acao": "barra 'Técnica aprendida' enche até 85% (991–1036)",
+   "material": "riser-curto",
+   "forca": 1
+  },
+  {
+   "f": 1022,
+   "cena": "c10",
+   "tipo": "entrada",
+   "acao": "pílula 'Conhecimento passa adiante'",
+   "material": "pop",
+   "forca": 1
+  },
+  {
+   "f": 1042,
+   "fim": 1056,
+   "cena": "c10→c11",
+   "tipo": "transicao",
+   "acao": "desfoque cruzado para a pesquisa",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 1052,
+   "cena": "c11",
+   "tipo": "entrada",
+   "acao": "cartão da pesquisa: Boston Consulting Group · 2018",
+   "material": "vidro",
+   "forca": 2
+  },
+  {
+   "f": 1100,
+   "cena": "c11",
+   "tipo": "entrada",
+   "acao": "linha da fonte (fade)",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 1122,
+   "cena": "c11",
+   "tipo": "entrada",
+   "acao": "gráfico 'Receita de inovação' com as duas linhas",
+   "material": "vidro",
+   "forca": 1
+  },
+  {
+   "f": 1198,
+   "fim": 1252,
+   "cena": "c11",
+   "tipo": "batida",
+   "acao": "barras enchem: 26% (1198–1237) e 45% (1207–1252), contadores sobem",
+   "material": "riser-curto",
+   "forca": 2
+  },
+  {
+   "f": 1213,
+   "cena": "c11",
+   "tipo": "batida",
+   "acao": "marca tracejada dos 26% + selo '+19 p.p.' (pop); câmera começa a aproximar",
+   "material": "pop",
+   "forca": 2
+  },
+  {
+   "f": 1263,
+   "fim": 1289,
+   "pico": 1271,
+   "cena": "c11",
+   "tipo": "batida",
+   "acao": "grifo: selo '+19' pulsa com brilho laranja",
+   "material": "swoosh-curto",
+   "forca": 2
+  },
+  {
+   "f": 1283,
+   "fim": 1297,
+   "cena": "c11→c12",
+   "tipo": "transicao",
+   "acao": "desfoque cruzado para 'O time ganha'",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 1293,
+   "cena": "c12",
+   "tipo": "entrada",
+   "acao": "pílula 'O time ganha' (pop)",
+   "material": "pop",
+   "forca": 1
+  },
+  {
+   "f": 1311,
+   "cena": "c12",
+   "tipo": "entrada",
+   "acao": "'Companheirismo' sobe",
+   "material": "vidro",
+   "forca": 1
+  },
+  {
+   "f": 1336,
+   "cena": "c12",
+   "tipo": "entrada",
+   "acao": "'Pertencimento' sobe",
+   "material": "vidro",
+   "forca": 1
+  },
+  {
+   "f": 1362,
+   "cena": "c12",
+   "tipo": "entrada",
+   "acao": "'Lealdade' sobe",
+   "material": "vidro",
+   "forca": 1
+  },
+  {
+   "f": 1397,
+   "fim": 1411,
+   "cena": "c12→c13",
+   "tipo": "transicao",
+   "acao": "desfoque cruzado para o CTA",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 1405,
+   "cena": "c13",
+   "tipo": "entrada",
+   "acao": "card do CTA (logo, @eleva_grupo) com pop",
+   "material": "pop",
+   "forca": 2
+  },
+  {
+   "f": 1411,
+   "cena": "c13",
+   "tipo": "saida",
+   "acao": "logo fixo do topo sai (desfoque + fade)",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 1419,
+   "cena": "c13",
+   "tipo": "entrada",
+   "acao": "pílulas '01 Contratação · 02 Integração'",
+   "material": "tique",
+   "forca": 1
+  },
+  {
+   "f": 1448,
+   "cena": "c13",
+   "tipo": "entrada",
+   "acao": "botão '+ Seguir' (pop)",
+   "material": "pop",
+   "forca": 2
+  },
+  {
+   "f": 1462,
+   "fim": 1495,
+   "cena": "c13",
+   "tipo": "micro",
+   "acao": "cursor entra e vai até o botão",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 1497,
+   "cena": "c13",
+   "tipo": "batida",
+   "acao": "clique: botão afunda e vira 'Seguindo' (check)",
+   "material": "clique",
+   "forca": 3
+  },
+  {
+   "f": 1507,
+   "fim": 1533,
+   "cena": "c13",
+   "tipo": "micro",
+   "acao": "cursor se afasta e some",
+   "material": "ar",
+   "forca": 1
+  },
+  {
+   "f": 1515,
+   "cena": "c13",
+   "tipo": "entrada",
+   "acao": "pílula 'elevamentoria.com.br'",
+   "material": "pop",
+   "forca": 1
+  },
+  {
+   "f": 1575,
+   "fim": 1583,
+   "cena": "c13",
+   "tipo": "saida",
+   "acao": "fade final dos últimos 0,3 s",
+   "material": "ar",
+   "forca": 1
+  }
+ ]
+}

@@ -44,7 +44,7 @@ const slides = [
       </div>
       ${tv("ref01.webp")}
     </div>
-    ${nota("Github", `Metodologia do <b>fluxo-de-edicao</b> (LeiteZ) + a base do <b>eleva-reels-motion</b> + a identidade do <b>Radar Eleva</b>. Repositório privado: <code>Junior-Cardoso/eleva-youtube-aula</code>.`)}`),
+    ${nota("Github", `Metodologia do <b>fluxo-de-edicao</b> (LeiteZ) + a base do <b>eleva-reels-motion</b> + a identidade do <b>Radar Eleva</b>. Repositório privado: <code>Junior-Cardoso/eleva-video-edit-skills</code>.`)}`),
 
   // ritmo
   slide("", `
@@ -66,7 +66,7 @@ const slides = [
     <div class="kicker">Tutorial · 1</div>
     <h2>Instalar em outro computador</h2>
     <div class="passos">
-      <div class="passo"><div class="num">1</div><div><h3>Escolher a pasta base e clonar dentro dela</h3><code class="blk">git clone https://github.com/Junior-Cardoso/eleva-youtube-aula "D:\\EDICAO-ELEVA\\_sistema"</code></div></div>
+      <div class="passo"><div class="num">1</div><div><h3>Escolher a pasta base e clonar dentro dela</h3><code class="blk">git clone https://github.com/Junior-Cardoso/eleva-video-edit-skills "D:\\EDICAO-ELEVA\\_sistema"</code></div></div>
       <div class="passo"><div class="num">2</div><div><h3>Rodar o instalador (dentro de _sistema)</h3><code class="blk">powershell -ExecutionPolicy Bypass -File .\\instalar.ps1</code></div></div>
       <div class="passo"><div class="num">3</div><div><h3>Abrir o Claude Code e digitar</h3><code class="blk">/editar</code></div></div>
     </div>

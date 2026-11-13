@@ -39,11 +39,14 @@ FERRAMENTAS = os.path.join(BASE, "_ferramentas")
 KIT = os.path.join(BASE, "kit")
 VIDEOS = os.path.join(BASE, "videos")
 REMOTION = os.path.join(FERRAMENTAS, "remotion")
+REMOTION_REELS = os.path.join(FERRAMENTAS, "remotion-reels")  # projeto de render vertical (/motion, /videomotion)
 SONS = os.path.join(FERRAMENTAS, "sons")
 PYTHON = os.path.join(FERRAMENTAS, ".venv", "Scripts" if os.name == "nt" else "bin",
                       "python.exe" if os.name == "nt" else "python")
 
 REMOTION_BASE = os.path.join(SISTEMA, "remotion-base")
+REMOTION_REELS_BASE = os.path.join(SISTEMA, "remotion-reels")
+KIT_REELS = os.path.join(KIT, "reels")  # kit vertical (componentes mg-*: índice e amostras)
 KIT_BASE = os.path.join(SISTEMA, "kit-base")
 REFERENCIAS_FIXAS = os.path.join(SISTEMA, "referencias", "fixas")
 PERFIS = os.path.join(SISTEMA, "perfis")
@@ -69,6 +72,6 @@ def ffmpeg_caminho(p):
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    for k in ("SISTEMA", "BASE", "FERRAMENTAS", "KIT", "VIDEOS", "REMOTION", "SONS", "PYTHON", "PERFIL"):
+    for k in ("SISTEMA", "BASE", "FERRAMENTAS", "KIT", "VIDEOS", "REMOTION", "REMOTION_REELS", "SONS", "PYTHON", "PERFIL"):
         print(f"{k:12} {globals()[k]}")
     print(f"{'config':12} {CONFIG if os.path.exists(CONFIG) else '(sem config: base = pasta acima do sistema)'}")

@@ -1,8 +1,16 @@
-# eleva-youtube-aula — edição de vídeos longos do YouTube (16:9) com o Claude Code
+# eleva-video-edit-skills — edição de vídeo da Eleva com o Claude Code (YouTube e Reels)
 
-Fluxo de edição etapa por etapa para os vídeos horizontais da Eleva no **formato aula**: a pessoa (geralmente o Drebes) falando para
-a câmera, centralizada, e os componentes aparecendo ao redor só nos momentos importantes — citações de notícias e pesquisas com grifo e
-fonte, gráficos, citações, imagens e vídeos de apoio, tema da abertura e de cada bloco. Também serve para calls e podcasts.
+Quatro fluxos de edição, etapa por etapa, num repositório só — e o mesmo bruto pode alimentar os quatro, um projeto de cada vez,
+reaproveitando a transcrição, o briefing e as referências:
+
+| Fluxo | Mestra | O que sai |
+|---|---|---|
+| Vídeo aula 16:9 | `/editar` | o vídeo longo do YouTube: a pessoa no centro, componentes ao redor só nos momentos importantes (citações com grifo e fonte, gráficos, apoio, tema dos blocos), gancho → abertura → aula → encerramento |
+| Cortes 9:16 | `/editcuts` | 3–6 Reels/Shorts de 30–60 s, só a pessoa com legenda e o encerramento vertical |
+| Videomotion 9:16 | `/videomotion` | um Reels de 40–55 s com motion em cima e a pessoa embaixo (tela dividida e tela cheia) |
+| Motion 9:16 | `/motion` | um Reels só de animação, narrado (voz gerada, gravada ou um trecho do bruto) |
+
+Junta o antigo `eleva-youtube-aula` (YouTube + cortes) e o `eleva-reels-motion` (motion e videomotion).
 
 Usa a metodologia do [fluxo-de-edicao](https://github.com/LeiteZ/fluxo-de-edicao) (Lucas Leite, MIT): uma skill por etapa, o estado do
 vídeo num arquivo, `/clear` entre as etapas para economizar limite, caderno de aprendizados. **Tudo acontece no Claude:** a revisão é por
@@ -11,15 +19,16 @@ prévia e quadros no chat, e o vídeo final sai renderizado pelo próprio fluxo 
 ## Como instalar
 1. Escolha uma **pasta base** (uma por marca; ex.: `D:\EDICAO-ELEVA`) e clone o repositório dentro dela, como `_sistema`:
    ```
-   git clone https://github.com/Junior-Cardoso/eleva-youtube-aula "D:\EDICAO-ELEVA\_sistema"
+   git clone https://github.com/Junior-Cardoso/eleva-video-edit-skills "D:\EDICAO-ELEVA\_sistema"
    ```
 2. No PowerShell, dentro de `_sistema`:
    ```
    powershell -ExecutionPolicy Bypass -File .\instalar.ps1
    ```
    Liga as skills ao Claude Code e cria a estrutura da pasta base.
-3. Abra o Claude Code e digite **`/editar`**. No primeiro uso ele confere o que falta (Python 3.12, FFmpeg, Node, WhisperX, Remotion,
-   sons) e instala **uma coisa de cada vez, com o seu "sim"**. Funciona com placa NVIDIA ou só no processador (mais lento).
+3. Abra o Claude Code e digite **`/editar`** (ou a mestra do fluxo que quer usar). No primeiro uso ele confere o que falta (Python 3.12,
+   FFmpeg, Node, WhisperX, os dois projetos Remotion — 16:9 e vertical —, sons) e instala **uma coisa de cada vez, com o seu "sim"**.
+   Funciona com placa NVIDIA ou só no processador (mais lento).
 
 Requisitos: Windows 10/11, Claude Code, Python 3.12, FFmpeg, Node 20+, Git. Espaço: ~6 GB de ferramentas + os vídeos.
 
@@ -27,7 +36,7 @@ Requisitos: Windows 10/11, Claude Code, Python 3.12, FFmpeg, Node 20+, Git. Espa
 ```
 <base>/
   _sistema/        este repositório (skills, scripts, remotion-base, kit-base, referências fixas, perfis)
-  _ferramentas/    .venv (Python), remotion (projeto de render), sons (biblioteca de efeitos)
+  _ferramentas/    .venv (Python), remotion (render 16:9), remotion-reels (render vertical), sons (biblioteca de efeitos)
   kit/             assets aprovados: componentes, amostras, marca (logo, vinheta), LUTs  ← cresce a cada vídeo
   videos/
     2026-11-11_Nome/   Brutos/ Docs/ Apoio/ Referencias/ Renders/ _CLAUDE/
@@ -62,6 +71,20 @@ GANCHO 00:41:12 - 00:41:38 | frase que resume o vídeo
 ```
 Tudo o que não está em MANTER/GANCHO sai e nem é transcrito. Cole no chat ou mande um `.txt`.
 
+## Reaproveitar o mesmo bruto entre os fluxos
+No fim de cada fluxo, o Claude oferece os outros três; no começo de cada um, pergunta se o material já tem um projeto. Por baixo:
+```
+python scripts/derivar.py <pasta de origem> <aula|cuts|motion|videomotion> [--nome Tema]
+```
+Cortes de um vídeo aula ficam na mesma pasta; os outros viram `<origem>/derivados/<fluxo>_<data>_<Tema>/`, com o bruto e a transcrição
+ligados por link físico (sem ocupar espaço de novo) e o estado já com a transcrição herdada. Detalhes em `skills/editar/reaproveitar.md`.
+
+## Motion e videomotion (Reels)
+`/motion`: documento → roteiro → voz → mapa de cenas → render → câmera → som (trilha lo-fi original, −16 LUFS).
+`/videomotion`: bruto → transcrição → corte (com escolha do trecho, se o bruto for longo) → imagem → mapa → render → câmera → som.
+Kit vertical em `kit-base/reels/` (índice e amostras dos componentes `mg-*`); código em `remotion-reels/src/vertical/`. Regras em
+`skills/reels-comum/regras-comuns.md`. Apresentação antiga do formato: `apresentacao/reels/Eleva-Reels-Motion.pdf`.
+
 ## Abertura e encerramento
 Os dois vêm prontos no kit, com trilha e efeitos: `kit-base/marca/eleva/vinheta/Eleva_entrada_horizontal.mp4` (5 s) e
 `kit-base/marca/eleva/fechamento/Eleva_encerramento_horizontal.mp4` (6,2 s, card de seguir @eleva_grupo). O fluxo coloca a abertura
@@ -92,9 +115,10 @@ Para retomar: `/clear` e `/editcuts`. No fim do vídeo aula, a `/edit-final` per
 ## O que tem aqui
 | Pasta | O que tem |
 |---|---|
-| `skills/` | `editar` (mestra, regras comuns, primeiro uso, ofício de motion), as 10 etapas `edit-*` e os cortes `editcuts` + 5 etapas `editcuts-*` |
+| `skills/` | `editar` (mestra, regras comuns, primeiro uso, reaproveitar, ofício de motion) + 10 etapas `edit-*`; `editcuts` + 5 etapas; `motion` + 7 etapas; `videomotion` + 8 etapas; `reels-comum` (regras dos Reels) |
 | `scripts/` | as contas: estado, decupagem, transcrição, cortes, câmera, cor, som, montagem, prévia, render final, legenda, kit, limpeza |
-| `remotion-base/` | o projeto Remotion 16:9 (peças `@base/…`: palco, vidro, grifo, animação, logo e rodapé) |
+| `remotion-base/` | o projeto Remotion 16:9 (peças `@base/…`: palco, vidro, grifo, animação, logo e rodapé; vinhetas; legenda vertical dos cortes) |
+| `remotion-reels/` | o projeto Remotion vertical do motion/videomotion (`src/vertical/`, componentes `mg-*`, vídeos de exemplo) |
 | `kit-base/` | o kit inicial (marca Eleva, LUTs, índice) |
 | `referencias/fixas/` | imagens e componentes de referência |
 | `perfis/eleva/` | identidade e estilo (aula, cortes, câmera, cor, som) |

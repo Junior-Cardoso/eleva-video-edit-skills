@@ -21,6 +21,8 @@ Se `cuts.montar` não estiver `concluido`, pare e sugira terminá-la.
 4. **Limpeza:** `limpeza.py relatorio <pasta>` → mostrar prévias e legendas antigas com o tamanho; apagar só com o "sim"
    (`limpeza.py apagar <ids> <pasta> --confirmado`).
 5. Preferências anotadas no caderno → sugerir `/editar aprendizados`.
+6. **Reaproveitar:** ofereça em uma linha cada um dos outros três fluxos com o mesmo bruto — o vídeo aula (`/editar`), um videomotion e um
+   motion (`~/.claude/skills/editar/reaproveitar.md`). Com o "sim", `derivar.py` e diga a pasta e a mestra.
 
 ## Ajuste depois do final
 "c02 termina antes", "c01 legenda errada em 0:20": volte à etapa certa (seleção ou montar), mostre a prévia daquele corte e gere o final novo

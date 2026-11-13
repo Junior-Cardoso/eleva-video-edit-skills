@@ -1,4 +1,4 @@
-﻿# Instalador do eleva-youtube-aula (Windows PowerShell 5.1+)
+﻿# Instalador do eleva-video-edit-skills (Windows PowerShell 5.1+)
 # Uso (dentro da pasta do repositório):  powershell -ExecutionPolicy Bypass -File .\instalar.ps1
 # O que faz: liga as skills ao Claude Code e, se você quiser, já escolhe a pasta base.
 # O resto (Python, WhisperX, Remotion, sons) o /editar confere e instala com o seu "sim", no primeiro uso.

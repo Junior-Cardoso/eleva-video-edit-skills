@@ -1,0 +1,35 @@
+/* CÓPIA de radar-eleva/.../exemplo-soft-skills/soft-skills.css (10/11). Ajustes do Remotion ficam no fim. */
+/* Estilos do vídeo exemplo, escopados em .ss-canvas para não afetar a plataforma. */
+.ss-stage{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:1.25rem;border:1px solid var(--border)}
+.ss-canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;font-family:Manrope,sans-serif;color:#fff;background:radial-gradient(120% 55% at 50% 108%,rgba(231,124,32,.55),rgba(185,37,78,.18) 45%,transparent 70%),#0a0a0a}
+.ss-canvas *{box-sizing:border-box;margin:0;padding:0}
+.ss-canvas .ss-logo{position:absolute;left:50%;top:226px;height:48px;transform:translateX(-50%);opacity:.92}
+.ss-canvas .ss-inner{position:absolute;inset:0}
+.ss-canvas .ss-inner > .inner{position:absolute;left:90px;width:820px;top:640px;height:900px;transform-origin:50% 40%}
+.ss-canvas{--bg:#0a0a0a;--or:#e77c20;--wine:#b9254e;--pink:#cf496b;--glass:rgba(30,30,32,.74);--gb:rgba(255,255,255,.11)}
+.ss-canvas .glass{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 42%),var(--glass);border:1.5px solid var(--gb);border-radius:32px;backdrop-filter:blur(24px);box-shadow:0 30px 60px -28px rgba(0,0,0,.9),0 8px 18px -10px rgba(0,0,0,.6)}
+.ss-canvas .glass.edge::before{content:none}
+.ss-canvas .glass.glow{border-color:rgba(231,124,32,.2)}
+.ss-canvas .glass.wglow{border-color:rgba(207,73,107,.2)}
+.ss-canvas .ib{display:inline-flex;align-items:center;justify-content:center;border-radius:20px;background:linear-gradient(145deg,#f08d35,#c95f12);flex:none}
+.ss-canvas .ib.w{background:linear-gradient(145deg,#d9567a,#9c1f43)}
+.ss-canvas .ib.g{background:linear-gradient(145deg,#3a3a3e,#232326);border:1.5px solid var(--gb)}
+.ss-canvas .ib svg{width:55%!important;height:55%!important;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ss-canvas svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ss-canvas .lbl{font-size:24px;font-weight:600;color:rgba(255,255,255,.55);letter-spacing:.08em;text-transform:uppercase}
+.ss-canvas .h{font-family:Unbounded;font-weight:600}
+.ss-canvas .row{display:flex;align-items:center;gap:22px}
+.ss-canvas .line{height:14px;border-radius:7px;background:rgba(255,255,255,.12)}
+.ss-canvas .bar{height:14px;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden}
+.ss-canvas .bar i{display:block;height:100%;width:calc(var(--p,0)*var(--w,100%));border-radius:7px;background:linear-gradient(90deg,#c95f12,#f08d35)}
+.ss-canvas .bar.w i{background:linear-gradient(90deg,#9c1f43,#d9567a)}
+.ss-canvas .pill{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;font-weight:700;font-size:26px;background:rgba(231,124,32,.14);color:#f6a05a;border:1.5px solid rgba(231,124,32,.35)}
+.ss-canvas .pill.w{background:rgba(207,73,107,.14);color:#ec7f9b;border-color:rgba(207,73,107,.35)}
+.ss-canvas .pill.g{background:rgba(255,255,255,.06);color:rgba(255,255,255,.6);border-color:var(--gb)}
+.ss-canvas .abs{position:absolute}
+.ss-canvas .src{position:absolute;left:90px;width:820px;top:1480px;font-size:26px;line-height:1.45;color:rgba(255,255,255,.62);text-align:left}
+.ss-canvas .src b{color:rgba(255,255,255,.85)}
+
+/* Remotion: fundo vem do Fundo vertical; sem backdrop-filter (some dentro de ancestral com filter e pesa no render) */
+.ss-canvas.ss-video{background:transparent}
+.ss-canvas.ss-video .glass{backdrop-filter:none}

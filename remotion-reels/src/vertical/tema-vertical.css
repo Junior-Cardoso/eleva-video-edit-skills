@@ -1,0 +1,15 @@
+/* Tokens de vídeo vertical, copiados de radar-eleva/src/styles.css (Shorts 9:16).
+   Se o Radar mudar, atualizar aqui. Não altera o Radar. */
+:root {
+  --secondary: oklch(0.18 0 0);
+  --primary-foreground: oklch(0.1 0 0);
+  --sidebar-accent: color-mix(in oklab, var(--primary) 12%, transparent);
+  --shadow-surface: 0 12px 28px -20px oklch(0 0 0 / 60%);
+  --gradient-video-vertical: linear-gradient(to top, color-mix(in oklab, var(--primary) 11%, var(--background)) 0%, color-mix(in oklab, var(--brand-wine) 4%, var(--background)) 42%, var(--background) 82%);
+  --video-glass: color-mix(in oklab, var(--card) 78%, transparent);
+  --video-glass-border: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --video-glass-shadow: 0 20px 60px -20px color-mix(in oklab, var(--background) 85%, transparent);
+  --video-edge-glow: 0 0 34px -14px color-mix(in oklab, var(--primary) 28%, transparent);
+  --video-cta-glow: 0 12px 46px -20px color-mix(in oklab, var(--primary) 42%, transparent);
+  --video-edge-light: linear-gradient(90deg, transparent, color-mix(in oklab, var(--primary) 40%, transparent), transparent);
+}

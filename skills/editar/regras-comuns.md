@@ -1,4 +1,4 @@
-# Regras comuns — edição YouTube 16:9, formato aula (eleva-youtube-aula)
+# Regras comuns — edição YouTube 16:9, formato aula (eleva-video-edit-skills)
 
 Lidas uma vez por sessão pelo `/editar` e por todas as etapas `/edit-*`. Mudou uma regra geral? Mude aqui, não em cada skill.
 
