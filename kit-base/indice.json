@@ -9,6 +9,8 @@
   {"id": "marca-eleva", "tipo": "marca", "base": true, "para": "Logos (claro para fundo escuro), cores, fontes, @ e site", "onde": "kit/marca/eleva/"},
   {"id": "marca-eleva-vinheta", "tipo": "marca", "base": true, "para": "Abertura 5 s (logo nascendo do desfoque, chip do site), com trilha e efeitos", "onde": "kit/marca/eleva/vinheta/Eleva_entrada_horizontal.mp4", "props": "código: @vinhetas/eleva-vinhetas (eleva-entrada-horizontal)"},
   {"id": "marca-eleva-fechamento", "tipo": "marca", "base": true, "para": "Encerramento 6,2 s (card de seguir @eleva_grupo, botão Seguir, site), com trilha e efeitos", "onde": "kit/marca/eleva/fechamento/Eleva_encerramento_horizontal.mp4", "props": "código: @vinhetas/eleva-vinhetas (eleva-encerramento-horizontal)"},
+  {"id": "marca-eleva-vertical", "tipo": "marca", "base": true, "para": "Abertura (5 s) e encerramento (6,2 s) verticais 1080×1920, para os cortes /editcuts (o encerramento entra no fim de cada corte)", "onde": "kit/marca/eleva/vertical/", "props": "código: @vinhetas/eleva-vinhetas (eleva-*-vertical)"},
+  {"id": "peca-legenda-vertical", "tipo": "peca", "base": true, "para": "Legenda palavra por palavra dos cortes verticais (composição legenda-vertical)", "onde": "@cuts/LegendaVertical", "props": "dur, frases[{f0, f1, palavras[{w, f0, f1, chave}]}], top, tamanho"},
   {"id": "lut-eleva-fraca", "tipo": "lut", "base": true, "para": "Look Eleva, intensidade fraca (a escolhida no 1º vídeo)", "onde": "kit/luts/eleva_fraca_v01.cube"},
   {"id": "lut-eleva-media", "tipo": "lut", "base": true, "para": "Look Eleva, intensidade média", "onde": "kit/luts/eleva_media_v01.cube"}
  ]

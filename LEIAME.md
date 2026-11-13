@@ -68,6 +68,20 @@ Os dois vêm prontos no kit, com trilha e efeitos: `kit-base/marca/eleva/vinheta
 depois do gancho e o encerramento no fim. O código Remotion deles está em `remotion-base/src/vinhetas/eleva-vinhetas/` (composições
 `eleva-entrada-horizontal` e `eleva-encerramento-horizontal`, e as verticais), para ajustar e renderizar de novo.
 
+## Cortes verticais para Reels/Shorts (`/editcuts`)
+Um segundo fluxo, no mesmo repositório, para cortes 9:16 (1080×1920) **só com a pessoa falando, legenda palavra por palavra e o
+encerramento vertical** (`kit-base/marca/eleva/vertical/`) — sem componentes de motion, logo ou rodapé, sem música.
+
+| Etapa | O que faz |
+|---|---|
+| `/editcuts-iniciar` | pergunta a origem: vídeo bruto, vídeo aula deste fluxo (em andamento ou pronto) ou MP4 já editado |
+| `/editcuts-preparar` | transcrição com WhisperX (pula se veio do vídeo aula) |
+| `/editcuts-selecao` | o Claude propõe 3–6 cortes de 30–60 s pela transcrição (começo forte, fim que fecha a ideia); você escolhe |
+| `/editcuts-montar` | recorte 9:16 seguindo o rosto, legenda, cor (a mesma LUT do vídeo), encerramento; prévia de cada corte |
+| `/editcuts-final` | MP4 de cada corte a −14 LUFS + `.srt` |
+
+Para retomar: `/clear` e `/editcuts`. No fim do vídeo aula, a `/edit-final` pergunta se você quer gerar cortes dele.
+
 ## Kit e referências
 - **Referências fixas** (`referencias/fixas/`): as 9 imagens de repertório e a cópia dos componentes 16:9 do Radar Eleva. São
   inspiração: o Claude cria cada componente do zero (importar o código do Radar direto quebra).
@@ -78,7 +92,7 @@ depois do gancho e o encerramento no fim. O código Remotion deles está em `rem
 ## O que tem aqui
 | Pasta | O que tem |
 |---|---|
-| `skills/` | `editar` (mestra, regras comuns, primeiro uso, ofício de motion) e as 10 etapas `edit-*` |
+| `skills/` | `editar` (mestra, regras comuns, primeiro uso, ofício de motion), as 10 etapas `edit-*` e os cortes `editcuts` + 5 etapas `editcuts-*` |
 | `scripts/` | as contas: estado, decupagem, transcrição, cortes, câmera, cor, som, montagem, prévia, render final, legenda, kit, limpeza |
 | `remotion-base/` | o projeto Remotion 16:9 (peças `@base/…`: palco, vidro, grifo, animação, logo e rodapé) |
 | `kit-base/` | o kit inicial (marca Eleva, LUTs, índice) |

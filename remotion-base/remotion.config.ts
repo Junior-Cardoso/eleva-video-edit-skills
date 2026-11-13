@@ -8,6 +8,7 @@ const cfg = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "caminhos.jso
 const BASE = path.join(cfg.sistema, "remotion-base", "src", "base"); // peças do formato (versionadas no GitHub)
 const KIT = path.join(cfg.kit, "componentes"); // componentes aprovados (crescem a cada vídeo)
 const VINHETAS = path.join(cfg.sistema, "remotion-base", "src", "vinhetas"); // abertura e encerramento da marca (código)
+const CUTS = path.join(cfg.sistema, "remotion-base", "src", "cuts"); // legenda dos cortes verticais (/editcuts)
 const NM = path.resolve(process.cwd(), "node_modules");
 
 Config.setVideoImageFormat("png");
@@ -24,6 +25,7 @@ Config.overrideWebpackConfig((config) => {
         "@base": BASE,
         "@kit": KIT,
         "@vinhetas": VINHETAS,
+        "@cuts": CUTS,
         // um React só (singleton)
         react: path.join(NM, "react"),
         "react-dom": path.join(NM, "react-dom"),

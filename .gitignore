@@ -18,4 +18,5 @@ __pycache__/
 # exceções: as vinhetas prontas da marca e os sons do código delas (pequenos, versionados de propósito)
 !/kit-base/marca/*/vinheta/*.mp4
 !/kit-base/marca/*/fechamento/*.mp4
+!/kit-base/marca/*/vertical/*.mp4
 !/remotion-base/src/vinhetas/**/*.wav

@@ -33,6 +33,9 @@ Se `sfx` não estiver `concluido` ou `nao_precisa`, pare e sugira terminá-la.
    refazer o vídeo). Apague só o que a pessoa disser (`limpeza.py apagar <ids|todos> <pasta> --confirmado`). Lembre que dá para pedir a
    limpeza depois, a qualquer momento.
 8. Caderno: quantos aprendizados ficaram anotados; sugira `/editar aprendizados`.
+9. **Cortes para Reels:** pergunte se o editor quer gerar cortes verticais deste vídeo (3–6 trechos de 30–60 s, só a pessoa com legenda e o
+   encerramento vertical, sem componentes). Com o "sim": `estado.py <pasta> --cuts-iniciar projeto` e
+   **"Pode dar `/clear` e digitar `/editcuts` para começar os cortes."** (a transcrição e a cor deste vídeo são reaproveitadas).
 
 ## Ajuste depois do final
 "Tira o mo07", "1:32 o som está alto", "corta a frase X": ache pelo id ou pela minutagem qual etapa resolve, volte só a ela (marque essa

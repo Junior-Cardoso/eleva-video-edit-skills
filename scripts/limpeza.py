@@ -116,6 +116,7 @@ def temporarios_video(pv):
             add(p, "prévia antiga")
     add(os.path.join(pv, "_CLAUDE", "previas", "quadros"), "quadros de prévia")
     add(os.path.join(pv, "_CLAUDE", "motion", "stills"), "stills de conferência")
+    add(os.path.join(pv, "_CLAUDE", "cuts", "legendas"), "legendas renderizadas dos cortes (refaz sozinho)")
     add(os.path.join(pv, "_CLAUDE", "_lixo"), "pasta de espera (_lixo)")
     for p in glob.glob(os.path.join(pv, "Renders", "final", "teste_final_*")):
         add(p, "teste de render final")

@@ -39,6 +39,11 @@ Antes de tudo, leia `regras-comuns.md` (nesta pasta), uma vez por sessão.
 5. **Uma etapa por vez.** Não encadear etapas sozinho e não dar `/clear` (isso é sempre da pessoa).
 6. **Modelo:** lembre, numa linha, o modelo sugerido para a etapa (regras comuns, seção 12).
 
+## Cortes verticais (Reels/Shorts)
+Outro fluxo, para cortes 9:16 só com a pessoa, legenda e o encerramento vertical: **`/editcuts`** (começo: `/editcuts-iniciar`). Pode vir de um
+vídeo bruto, de um vídeo aula deste fluxo (a etapa final oferece) ou de um MP4 já editado. Se o status mostrar o bloco "Cortes para Reels",
+o próximo passo dos cortes é com o `/editcuts`.
+
 ## /editar aprendizados
 Siga a seção 9 das regras comuns.
 

@@ -2,14 +2,16 @@
 """Estado do vídeo (_CLAUDE/projeto.json): lê e muda por partes.
 
 Uso:
-  py estado.py init <pasta> [--perfil eleva]
+  py estado.py init <pasta> [--perfil eleva] [--fluxo aula|cuts]
   py estado.py <pasta> status
   py estado.py <pasta> <bloco> [--json]
   py estado.py <pasta> --item <id>
   py estado.py <pasta> --set <caminho.com.pontos> <valor>     (valor em JSON, ou texto)
-  py estado.py <pasta> --etapa <etapa>=<status>
+  py estado.py <pasta> --etapa <etapa>=<status>          (cortes para Reels: --etapa cuts.<etapa>=<status>)
   py estado.py <pasta> --pendencia <etapa> "<texto>"
   py estado.py <pasta> --resolver <id>
+  py estado.py <pasta> --cuts-iniciar <bruto|projeto|mp4_editado>     (liga os cortes verticais num vídeo existente)
+  py estado.py <pasta> --cut-status c01=aprovado[,c02=fora]           (status de cada corte)
 """
 import json
 import os
@@ -19,6 +21,7 @@ from datetime import datetime
 
 ETAPAS = ["iniciar", "preparar", "cortes", "motion_mapa", "assets",
           "motion_render", "camera", "cor", "sfx", "final"]
+ETAPAS_CUTS = ["iniciar", "preparar", "selecao", "montar", "final"]
 STATUS = {"pendente", "em_andamento", "aguardando_aprovacao", "concluido", "nao_precisa"}
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -59,7 +62,17 @@ def agora():
     return datetime.now().isoformat(timespec="seconds")
 
 
-def init(pasta, perfil):
+def init_cuts(d, origem=None):
+    """Bloco `cuts` (fluxo /editcuts) dentro do mesmo estado."""
+    c = d.setdefault("cuts", {})
+    c.setdefault("etapas", {e: "pendente" for e in ETAPAS_CUTS})
+    if origem:
+        c["origem"] = origem
+    c.setdefault("itens", [])
+    return c
+
+
+def init(pasta, perfil, fluxo="aula"):
     if os.path.exists(caminho_estado(pasta)):
         sys.exit("Estado já existe; nada foi alterado.")
     nome = os.path.basename(os.path.normpath(os.path.abspath(pasta)))
@@ -71,8 +84,15 @@ def init(pasta, perfil):
         "historico": [],
         "pendencias": [],
     }
-    dados["etapas"]["iniciar"] = "em_andamento"
-    dados["historico"].append({"quando": agora(), "etapa": "iniciar", "status": "em_andamento"})
+    dados["fluxo"] = fluxo
+    if fluxo == "cuts":
+        init_cuts(dados)["etapas"]["iniciar"] = "em_andamento"
+        for e in ETAPAS:
+            dados["etapas"][e] = "nao_precisa"
+        dados["historico"].append({"quando": agora(), "etapa": "cuts.iniciar", "status": "em_andamento"})
+    else:
+        dados["etapas"]["iniciar"] = "em_andamento"
+        dados["historico"].append({"quando": agora(), "etapa": "iniciar", "status": "em_andamento"})
     gravar(pasta, dados)
     print(f"Estado criado: {caminho_estado(pasta)} (perfil {perfil})")
 
@@ -121,10 +141,18 @@ def contar_aprendizados(pasta):
 
 def status(pasta):
     d = ler(pasta)
-    print(f"Projeto: {d.get('projeto')}  ·  perfil: {d.get('perfil')}")
-    print("Etapas:")
-    for e in ETAPAS:
-        print(f"  {e:<14} {d['etapas'].get(e, 'pendente')}")
+    print(f"Projeto: {d.get('projeto')}  ·  perfil: {d.get('perfil')}  ·  fluxo: {d.get('fluxo', 'aula')}")
+    if d.get("fluxo", "aula") != "cuts":
+        print("Etapas (vídeo aula):")
+        for e in ETAPAS:
+            print(f"  {e:<14} {d['etapas'].get(e, 'pendente')}")
+    if d.get("cuts"):
+        c = d["cuts"]
+        print(f"Cortes para Reels (/editcuts) · origem: {c.get('origem', '?')}:")
+        for e in ETAPAS_CUTS:
+            print(f"  {e:<14} {c.get('etapas', {}).get(e, 'pendente')}")
+        for it in c.get("itens", []):
+            print(f"  - {it['id']} {it.get('dur_s', '?')}s · {it.get('status', 'proposto')} · {it.get('titulo', '')[:60]}")
     trechos = (d.get("motions") or {}).get("trechos") or {}
     for bloco in ("motions", "camera", "sfx"):
         t = (d.get(bloco) or {}).get("trechos")
@@ -174,6 +202,18 @@ def set_campo(pasta, caminho, valor):
 
 def set_etapa(pasta, arg):
     etapa, _, st = arg.partition("=")
+    if etapa.startswith("cuts."):
+        e2 = etapa[5:]
+        if e2 not in ETAPAS_CUTS:
+            sys.exit(f"Etapa desconhecida: {etapa}. Válidas: {', '.join('cuts.' + x for x in ETAPAS_CUTS)}")
+        if st not in STATUS:
+            sys.exit(f"Status inválido: {st}. Válidos: {', '.join(sorted(STATUS))}")
+        d = ler(pasta)
+        init_cuts(d)["etapas"][e2] = st
+        d.setdefault("historico", []).append({"quando": agora(), "etapa": etapa, "status": st})
+        gravar(pasta, d)
+        print(f"{etapa} = {st}")
+        return
     if etapa not in ETAPAS:
         sys.exit(f"Etapa desconhecida: {etapa}. Válidas: {', '.join(ETAPAS)}")
     if st not in STATUS and not st.startswith("aguardando_"):
@@ -211,7 +251,14 @@ def main(a):
         sys.exit(__doc__)
     if a[0] == "init":
         perfil = a[a.index("--perfil") + 1] if "--perfil" in a else "eleva"
-        return init(a[1], perfil)
+        fluxo = a[a.index("--fluxo") + 1] if "--fluxo" in a else "aula"
+        return init(a[1], perfil, fluxo)
+    if len(a) > 1 and a[1] == "--cuts-iniciar":  # liga o fluxo de cortes num vídeo que já existe
+        d = ler(a[0])
+        c = init_cuts(d, a[2] if len(a) > 2 else None)
+        c["etapas"]["iniciar"] = "em_andamento"
+        gravar(a[0], d)
+        return print("bloco cuts criado (cuts.iniciar = em_andamento)")
     pasta, resto = a[0], a[1:]
     if not resto or resto[0] == "status":
         return status(pasta)
@@ -229,6 +276,16 @@ def main(a):
         return pendencia(pasta, resto[1], resto[2])
     if cmd == "--resolver":
         return resolver(pasta, resto[1])
+    if cmd == "--cut-status":
+        d = ler(pasta)
+        its = {x["id"]: x for x in (d.get("cuts") or {}).get("itens", [])}
+        for par in resto[1].split(","):
+            cid, _, st = par.partition("=")
+            if cid not in its:
+                sys.exit(f"Corte {cid} não existe.")
+            its[cid]["status"] = st
+        gravar(pasta, d)
+        return print("ok: " + resto[1])
     d = ler(pasta)
     if cmd not in d:
         sys.exit(f"Bloco '{cmd}' ainda não existe. Blocos: {', '.join(d.keys())}")
