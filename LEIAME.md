@@ -123,7 +123,7 @@ Para retomar: `/clear` e `/editcuts`. No fim do vídeo aula, a `/edit-final` per
 | `referencias/fixas/` | imagens e componentes de referência |
 | `perfis/eleva/` | identidade e estilo (aula, cortes, câmera, cor, som) |
 | `modelos/` | detector de rosto (YuNet, OpenCV) |
-| `apresentacao/` | apresentação do projeto em PDF (`Eleva-YouTube-Aula.pdf`, 18 slides: tutorial, etapas, kit) e a fonte editável (`fonte/build.js` → HTML → PDF) |
+| `apresentacao/` | apresentação do projeto em PDF para leigos (`Eleva-Video-Edit-Skills.pdf`, 21 slides: instalação do zero e o que cada fluxo faz) e a fonte editável (`fonte/build.js` → HTML → PDF) |
 
 ## Licenças e créditos
 Ver `CREDITOS.md`. Remotion: licença gratuita para pessoa física e empresas pequenas; acima de 3 pessoas, licença de empresa.

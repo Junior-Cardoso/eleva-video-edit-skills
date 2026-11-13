@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Edição YouTube formato aula — Eleva</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>eleva-video-edit-skills — apresentação</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Unbounded:wght@500;600;700&display=block" rel="stylesheet">
 <style>@page { size: 1920px 1080px; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -179,213 +179,286 @@ p, li { font-size: 28px; }
 .stat .big.medio { font-size: 88px; }
 .slide.capa .capa-txt { width: 980px !important; }
 .slide.capa .mega { font-size: 96px; }
+/* ===== apresentação do projeto inteiro (leigos) ===== */
+.quatro { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; align-items: stretch; }
+.quatro .card { padding: 28px; display: flex; flex-direction: column; }
+.quatro .tv { width: 100%; margin-bottom: 20px; }
+.quatro .tel.mini { width: 150px; height: 266px; margin: 0 auto 20px; flex: none; }
+.quatro .cmd { font-size: 34px; }
+.quatro h3 { font-size: 26px; }
+.quatro p { font-size: 22px; }
+.dic .card { padding: 30px 34px; }
+.dic p { font-size: 23px; }
+.lista-inst { display: flex; flex-direction: column; gap: 16px; }
+.lista-inst div { display: flex; justify-content: space-between; align-items: center; background: var(--vidro); border: 1px solid var(--borda); border-radius: 18px; padding: 20px 28px; font-size: 26px; color: var(--txt2); }
+.lista-inst b { color: #fff; }
+.lista-inst span { color: var(--lar); font-family: "Consolas", monospace; }
+.t4 { grid-template-columns: repeat(4, 1fr); }
+.t4::before { top: 75px; }
+.tels3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.tels3 .tel.q { width: 100%; height: auto; aspect-ratio: 9 / 16; }
+.rede { display: grid; grid-template-columns: 420px 1fr; gap: 60px; align-items: center; }
+.nucleo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 380px; height: 380px; border-radius: 50%; background: linear-gradient(135deg, #e77c20, #b9254e); box-shadow: 0 30px 80px rgba(231, 124, 32, 0.35); text-align: center; }
+.nucleo b { font-family: "Unbounded", sans-serif; font-size: 32px; }
+.nucleo span { font-size: 24px; color: #ffe6d2; }
+.ramos { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.ramos div { display: flex; flex-direction: column; gap: 10px; background: var(--vidro); border: 1px solid var(--borda); border-radius: 26px; padding: 30px 34px; }
+.ramos b { font-family: "Consolas", monospace; font-size: 34px; color: #fff; }
+.ramos span { font-size: 26px; color: var(--txt2); }
+.passo p { font-size: 25px; margin-bottom: 10px; }
+.slide.capa .pilulas span { font-size: 28px; padding: 14px 26px; }
+.slide.capa .pilulas { flex-wrap: wrap; gap: 16px; }
+.lado.ajuste { grid-template-columns: 1fr 720px; }
+.lado.ajuste .tv { width: 720px; }
+.lado.ajuste .codigo { font-size: 25px; }
 </style></head><body><section class="slide capa">
     <img class="logo" src="img/logo.png" alt="Grupo Eleva">
-    <div class="capa-txt" style="width:900px">
+    <div class="capa-txt" style="width:940px">
       <div class="kicker">Skills do Claude Code · Grupo Eleva</div>
-      <h1 class="mega">Edição YouTube<br><span class="lar">formato aula</span></h1>
-      <p class="sub">Vídeos longos em 16:9, etapa por etapa, com <b>/editar</b>:<br>da decupagem ao vídeo final, tudo no Claude.</p>
+      <h1 class="mega">Edição de vídeo<br><span class="lar">com o Claude</span></h1>
+      <p class="sub">Um projeto só para fazer os vídeos da Eleva:<br><b>YouTube</b>, <b>cortes</b> e <b>Reels animados</b>, conversando no chat.</p>
     </div>
-    <div class="capa-tvs"><div class="tv v1"><img src="img/ref01.webp" alt=""></div><div class="tv v2"><img src="img/abertura.jpg" alt=""></div></div></section>
+    <div class="capa-tvs"><div class="tv v1"><img src="img/citacao.jpg" alt=""></div><div class="tv v2"><img src="img/abertura.jpg" alt=""></div></div></section>
 <section class="slide ">
-    <div class="kicker">Visão geral</div>
-    <h2>A pessoa no centro, os componentes ao redor</h2>
+    <div class="kicker">Em uma frase</div>
+    <h2>Você conversa, o Claude edita</h2>
+    <div class="g3">
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg> Você pede</h3><p>Coloca o vídeo gravado numa pasta e diz, em português, o que quer. Não precisa saber editar.</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wand-sparkles" aria-hidden="true"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"></path><path d="m14 7 3 3"></path><path d="M5 6v4"></path><path d="M19 14v4"></path><path d="M10 2v2"></path><path d="M7 8H3"></path><path d="M21 16h-4"></path><path d="M11 3H9"></path></svg> Ele faz</h3><p>Corta, anima, mexe na câmera, ajusta a cor e o som — uma etapa de cada vez, no estilo da Eleva.</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eye" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg> Você aprova</h3><p>A cada etapa ele mostra uma prévia no chat. Você aprova ou pede ajuste ("mais curto", "tira isso").</p></div>
+    </div>
+    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg><span>No fim sai o vídeo pronto, já no volume certo para o YouTube e as redes. Sem Premiere, sem programa de edição.</span></div><div class="rodape"><span>eleva-video-edit-skills</span><img src="img/logo.png" alt=""><span>02</span></div></section>
+<section class="slide ">
+    <div class="kicker">O que dá para fazer</div>
+    <h2>Quatro tipos de vídeo, quatro comandos</h2>
+    <div class="quatro">
+      <div class="card f4"><div class="tv "><img src="img/citacao.jpg" alt=""></div><div class="cmd">/editar</div><h3>Vídeo do YouTube</h3><p>O vídeo longo (9 a 15 min), deitado, com a pessoa no centro e informações aparecendo ao redor.</p></div>
+      <div class="card f4"><div class="tel mini"><img src="img/corte1.jpg" alt=""></div><div class="cmd">/editcuts</div><h3>Cortes</h3><p>Trechos curtos (30 a 60 s), em pé, só com a pessoa e a legenda. Para Reels, Shorts e TikTok.</p></div>
+      <div class="card f4"><div class="tel mini"><img src="img/ref_dividido.jpg" alt=""></div><div class="cmd">/videomotion</div><h3>Reels animado</h3><p>A pessoa embaixo e animações em cima, num Reels de 40 a 55 s.</p></div>
+      <div class="card f4"><div class="tel mini"><img src="img/motion_reels.jpg" alt=""></div><div class="cmd">/motion</div><h3>Reels só animação</h3><p>Sem filmar: um texto vira narração e animação, num Reels de 40 a 55 s.</p></div>
+    </div><div class="rodape"><span>eleva-video-edit-skills</span><img src="img/logo.png" alt=""><span>03</span></div></section>
+<section class="slide ">
+    <div class="kicker">Palavras que vão aparecer</div>
+    <h2>Um mini dicionário</h2>
+    <div class="g3 dic">
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bot" aria-hidden="true"><path d="M12 8V4H8"></path><rect width="16" height="12" x="4" y="8" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg> Claude Code</h3><p>O programa onde você conversa com o Claude. É lá que você digita os comandos.</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-slash" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><line x1="9" x2="15" y1="15" y2="9"></line></svg> Comando (skill)</h3><p>Uma palavra começando com barra, como <code>/editar</code>. Cada uma sabe fazer uma etapa.</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg> GitHub</h3><p>O site onde o projeto fica guardado. Você copia ele de lá para o seu computador.</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-film" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 3v18"></path><path d="M3 7.5h4"></path><path d="M3 12h18"></path><path d="M3 16.5h4"></path><path d="M17 3v18"></path><path d="M17 7.5h4"></path><path d="M17 16.5h4"></path></svg> Bruto</h3><p>O vídeo do jeito que foi gravado, com erros, pausas e repetições.</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg> Transcrição</h3><p>O texto de tudo o que foi falado, com o tempo de cada palavra. É por ela que o Claude decide os cortes.</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-refresh-cw" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg> /clear</h3><p>Limpa a conversa entre uma etapa e outra. Nada se perde: o vídeo fica salvo na pasta.</p></div>
+    </div><div class="rodape"><span>eleva-video-edit-skills</span><img src="img/logo.png" alt=""><span>04</span></div></section>
+<section class="slide ">
+    <div class="kicker">Antes de começar</div>
+    <h2>O que você precisa ter</h2>
+    <div class="g2">
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg> Um computador com Windows</h3><p>Windows 10 ou 11. Uma placa de vídeo NVIDIA deixa a transcrição bem mais rápida, mas não é obrigatória.</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-key-round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></svg> Claude Code com assinatura</h3><p>O Claude Code instalado e uma conta com assinatura (Pro ou superior).</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail-check" aria-hidden="true"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"></path><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path><path d="m16 19 2 2 4-4"></path></svg> Acesso ao projeto</h3><p>O projeto é privado: aceite o convite que chega no seu e-mail do GitHub.</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hard-drive" aria-hidden="true"><path d="M10 16h.01"></path><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M21.946 12.013H2.054"></path><path d="M6 16h.01"></path></svg> Espaço no disco</h3><p>Uns 10 GB para as ferramentas, mais o espaço dos vídeos. Vídeo gravado ocupa bastante.</p></div>
+    </div>
+    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span>Os outros programas (Python, FFmpeg, Node e Git) o próprio Claude ajuda a instalar no primeiro uso, um de cada vez, perguntando antes.</span></div><div class="rodape"><span>eleva-video-edit-skills</span><img src="img/logo.png" alt=""><span>05</span></div></section>
+<section class="slide ">
+    <div class="kicker">Instalação · passo 1 de 4</div>
+    <h2>Escolher onde tudo vai morar</h2>
+    <div class="lado inv">
+      <div class="arvore"><b>D:\EDICAO-ELEVA\</b>   ← a sua "pasta base"
+  <b>_sistema\</b>       o projeto (vem do GitHub)
+  <b>_ferramentas\</b>   programas de apoio
+  <b>kit\</b>            peças aprovadas da marca
+  <b>videos\</b>         um vídeo por pasta</div>
+      <div>
+        <ul>
+          <li>Crie <b>uma pasta</b> num disco com espaço, por exemplo <code>D:\EDICAO-ELEVA</code></li>
+          <li>Tudo da Eleva fica lá dentro: o projeto, as ferramentas e os vídeos</li>
+          <li>As subpastas são criadas sozinhas no passo 3</li>
+        </ul>
+        <p class="pequeno">Outra marca ou cliente no futuro? Outra pasta base, com as coisas dela.</p>
+      </div>
+    </div><div class="rodape"><span>eleva-video-edit-skills</span><img src="img/logo.png" alt=""><span>06</span></div></section>
+<section class="slide ">
+    <div class="kicker">Instalação · passo 2 de 4</div>
+    <h2>Baixar o projeto do GitHub</h2>
+    <div class="passos">
+      <div class="passo"><div class="num">a</div><div><h3>Instale o Git (uma vez só)</h3><p>No menu Iniciar, abra o <b>Terminal</b> e digite:</p><code class="blk">winget install Git.Git</code></div></div>
+      <div class="passo"><div class="num">b</div><div><h3>Copie o projeto para a pasta base</h3><p>Ainda no Terminal (troque o caminho se a sua pasta for outra):</p><code class="blk">git clone https://github.com/Junior-Cardoso/eleva-video-edit-skills "D:\EDICAO-ELEVA\_sistema"</code></div></div>
+    </div>
+    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lightbulb" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg><span>"Clonar" é só baixar uma cópia do projeto para o seu computador. Se pedir login, entre com a conta do GitHub que recebeu o convite.</span></div><div class="rodape"><span>eleva-video-edit-skills</span><img src="img/logo.png" alt=""><span>07</span></div></section>
+<section class="slide ">
+    <div class="kicker">Instalação · passo 3 de 4</div>
+    <h2>Ligar o projeto ao Claude Code</h2>
+    <div class="passos">
+      <div class="passo"><div class="num">a</div><div><h3>Abra a pasta _sistema no Terminal</h3><p>No Explorador de Arquivos, entre em <code>D:\EDICAO-ELEVA\_sistema</code>, clique com o botão direito num espaço vazio e escolha <b>Abrir no Terminal</b>.</p></div></div>
+      <div class="passo"><div class="num">b</div><div><h3>Rode o instalador</h3><code class="blk">powershell -ExecutionPolicy Bypass -File .\instalar.ps1</code><p class="pequeno" style="margin-top:12px">Quando ele perguntar a pasta base, aperte Enter (ou digite o caminho).</p></div></div>
+    </div>
+    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><span>O instalador não apaga nada. Ele só avisa o Claude Code que esses comandos existem e cria as pastas.</span></div><div class="rodape"><span>eleva-video-edit-skills</span><img src="img/logo.png" alt=""><span>08</span></div></section>
+<section class="slide ">
+    <div class="kicker">Instalação · passo 4 de 4</div>
+    <h2>Abrir o Claude Code e digitar <span class="lar">/editar</span></h2>
     <div class="lado">
       <div>
         <ul>
-          <li><b>Formato aula:</b> o Drebes falando para a câmera, centralizado</li>
-          <li>Componentes só nos momentos importantes: <b>2 a 3 por minuto</b></li>
-          <li>Vídeo final de <b>9 a 15 minutos</b>, em 1920×1080</li>
-          <li>Também <b>calls</b> (Meet/Zoom) e <b>podcasts</b></li>
-          <li>Revisão por <b>prévia e quadros no chat</b>; o final sai pronto do fluxo, <b>sem Premiere</b></li>
+          <li>Feche e abra o Claude Code de novo, na pasta base</li>
+          <li>Digite <code>/editar</code>: no primeiro uso ele confere o que falta no computador</li>
+          <li>Para cada coisa que falta, ele explica o que é, o tamanho, e <b>só instala com o seu "sim"</b></li>
+          <li>Depois disso, é só usar: ele não pergunta de novo</li>
         </ul>
       </div>
-      <div class="tv "><img src="img/ref01.webp" alt=""></div>
+      <div class="lista-inst">
+        <div><b>Ambiente Python</b><span>~300 MB</span></div>
+        <div><b>Transcrição (WhisperX)</b><span>2–5 GB</span></div>
+        <div><b>Animação deitada (Remotion)</b><span>~400 MB</span></div>
+        <div><b>Animação em pé (Remotion)</b><span>~400 MB</span></div>
+        <div><b>Efeitos sonoros</b><span>~15 MB</span></div>
+      </div>
+    </div><div class="rodape"><span>eleva-video-edit-skills</span><img src="img/logo.png" alt=""><span>09</span></div></section>
+<section class="slide ">
+    <div class="kicker">Usando no dia a dia</div>
+    <h2>Começar um vídeo novo</h2>
+    <div class="trilha t4">
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-terminal" aria-hidden="true"><path d="M12 19h8"></path><path d="m4 17 6-6-6-6"></path></svg></div><div class="enome">1. Comando</div><div class="etxt">Digite o comando do tipo de vídeo, por exemplo <code>/edit-iniciar</code></div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder-plus" aria-hidden="true"><path d="M12 10v6"></path><path d="M9 13h6"></path><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg></div><div class="enome">2. Pasta</div><div class="etxt">Ele cria a pasta do vídeo dentro de <code>videos</code></div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></div><div class="enome">3. Vídeo</div><div class="etxt">Você copia o vídeo gravado para a subpasta <code>Brutos</code></div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mic" aria-hidden="true"><path d="M12 19v3"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><rect x="9" y="2" width="6" height="13" rx="3"></rect></svg></div><div class="enome">4. Conversa</div><div class="etxt">Conta sobre o que é o vídeo, do jeito que vier</div></div>
     </div>
-    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg><span>Metodologia do <b>fluxo-de-edicao</b> (LeiteZ) + a base do <b>eleva-reels-motion</b> + a identidade do <b>Radar Eleva</b>. Repositório privado: <code>Junior-Cardoso/eleva-youtube-aula</code>.</span></div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>02</span></div></section>
+    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder-open" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg><span>Material extra tem lugar certo: roteiro e pesquisas em <code>Docs</code>, vídeos e imagens de apoio em <code>Apoio</code>, exemplos de estilo em <code>Referencias</code>.</span></div><div class="rodape"><span>eleva-video-edit-skills</span><img src="img/logo.png" alt=""><span>10</span></div></section>
 <section class="slide ">
     <div class="kicker">Como se trabalha</div>
     <h2>Uma etapa por vez, sem perder nada</h2>
     <div class="loop">
-      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-save" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg></div><div class="enome">Ponto salvo</div><div class="etxt">A etapa termina e grava tudo no estado do vídeo</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></div><div class="enome">Faz a etapa</div><div class="etxt">Ele trabalha e mostra a prévia no chat</div></div>
       <div class="seta"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div>
-      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-refresh-cw" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg></div><div class="enome">/clear</div><div class="etxt">Você limpa a conversa</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-up" aria-hidden="true"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path><path d="M7 10v12"></path></svg></div><div class="enome">Você aprova</div><div class="etxt">Ou pede ajuste, quantas vezes quiser</div></div>
       <div class="seta"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div>
-      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-terminal" aria-hidden="true"><path d="M12 19h8"></path><path d="m4 17 6-6-6-6"></path></svg></div><div class="enome">/editar</div><div class="etxt">Ele mostra onde o vídeo parou</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-refresh-cw" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg></div><div class="enome">/clear</div><div class="etxt">Limpa a conversa</div></div>
       <div class="seta"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div>
-      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></div><div class="enome">Próxima etapa</div><div class="etxt">Você diz "sim" e ele segue</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-terminal" aria-hidden="true"><path d="M12 19h8"></path><path d="m4 17 6-6-6-6"></path></svg></div><div class="enome">/editar</div><div class="etxt">Ele lembra onde parou e segue</div></div>
     </div>
-    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg><span><b>Por quê?</b> Cada etapa começa com a conversa limpa: gasta bem menos limite. A memória fica em <code>_CLAUDE\projeto.json</code>. Você aprova cada etapa e pede ajustes por id: <code>s012</code>, <code>mo04</code>, <code>cam07</code>, <code>sfx12</code>.</span></div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>03</span></div></section>
+    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg><span>Limpar a conversa a cada etapa deixa tudo mais rápido e economiza o limite do plano. O vídeo fica salvo na pasta: dá para parar e voltar outro dia.</span></div><div class="rodape"><span>eleva-video-edit-skills</span><img src="img/logo.png" alt=""><span>11</span></div></section>
 <section class="slide ">
-    <div class="kicker">Tutorial · 1</div>
-    <h2>Instalar em outro computador</h2>
-    <div class="passos">
-      <div class="passo"><div class="num">1</div><div><h3>Escolher a pasta base e clonar dentro dela</h3><code class="blk">git clone https://github.com/Junior-Cardoso/eleva-youtube-aula "D:\EDICAO-ELEVA\_sistema"</code></div></div>
-      <div class="passo"><div class="num">2</div><div><h3>Rodar o instalador (dentro de _sistema)</h3><code class="blk">powershell -ExecutionPolicy Bypass -File .\instalar.ps1</code></div></div>
-      <div class="passo"><div class="num">3</div><div><h3>Abrir o Claude Code e digitar</h3><code class="blk">/editar</code></div></div>
-    </div>
-    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Repositório privado: a pessoa aceita o convite no GitHub. Precisa de Windows, Claude Code, Python 3.12, FFmpeg, Node 20+ e Git (o <code>/editar</code> confere e explica o que falta).</span></div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>04</span></div></section>
-<section class="slide ">
-    <div class="kicker">Tutorial · 2</div>
-    <h2>O primeiro <span class="lar">/editar</span> prepara a máquina</h2>
-    <div class="g3">
-      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search-check" aria-hidden="true"><path d="m8 11 2 2 4-4"></path><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg> Confere</h3><p>Sistema, placa de vídeo, Python, FFmpeg, Node, Git e o espaço livre. Não instala nada sem perguntar.</p></div>
-      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder-tree" aria-hidden="true"><path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"></path><path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z"></path><path d="M3 5a2 2 0 0 0 2 2h3"></path><path d="M3 3v13a2 2 0 0 0 2 2h3"></path></svg> Pasta base</h3><p>Uma pasta por marca. Ferramentas e kit são reaproveitados; cada vídeo ganha a sua pasta.</p></div>
-      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg> Instala com o seu "sim"</h3><p>Ambiente Python, Remotion, WhisperX (placa NVIDIA ou só processador) e ~30 efeitos do Mixkit, um de cada vez.</p></div>
-    </div>
-    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span>Outra marca ou cliente no futuro? Outra pasta base, com o próprio kit. O sistema é o mesmo.</span></div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>05</span></div></section>
-<section class="slide ">
-    <div class="kicker">Tutorial · 3</div>
-    <h2>Tudo numa pasta só</h2>
-    <div class="lado inv">
-      <div class="arvore"><b>D:\EDICAO-ELEVA\</b>
-  <b>_sistema\</b>       o repositório
-  <b>_ferramentas\</b>   Python, Remotion, sons
-  <b>kit\</b>            assets aprovados, marca
-  <b>videos\</b>
-    <b>2026-11-11_Nome\</b>
-      Brutos\  Docs\  Apoio\
-      Referencias\  Renders\  _CLAUDE\</div>
-      <div>
-        <ul>
-          <li><b>Brutos:</b> o vídeo gravado (você copia para cá)</li>
-          <li><b>Docs:</b> roteiro, orientações, pesquisas</li>
-          <li><b>Apoio:</b> vídeos e imagens para inserir</li>
-          <li><b>Referencias:</b> estilo só deste vídeo</li>
-          <li><b>Renders e _CLAUDE:</b> o que o Claude gera</li>
-        </ul>
-        <p class="pequeno">Atualizar o sistema: <code>git pull</code> em _sistema. Vídeos, kit e sons não mudam.</p>
-      </div>
-    </div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>06</span></div></section>
-<section class="slide ">
-    <div class="kicker">O fluxo</div>
-    <h2>10 etapas, do bruto ao vídeo final</h2>
+    <div class="kicker">Fluxo 1 · /editar</div>
+    <h2>O vídeo do YouTube, em 10 etapas</h2>
     <div class="trilha t10">
-      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder-plus" aria-hidden="true"><path d="M12 10v6"></path><path d="M9 13h6"></path><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg></div><div class="enome">iniciar</div><div class="etxt">Pasta, estado e as perguntas do vídeo</div></div>
-      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-audio-lines" aria-hidden="true"><path d="M2 10v3"></path><path d="M6 6v11"></path><path d="M10 3v18"></path><path d="M14 8v7"></path><path d="M18 5v13"></path><path d="M22 10v3"></path></svg></div><div class="enome">preparar</div><div class="etxt">Decupagem e transcrição palavra por palavra</div></div>
-      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scissors" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><path d="M8.12 8.12 12 12"></path><path d="M20 4 8.12 15.88"></path><circle cx="6" cy="18" r="3"></circle><path d="M14.8 14.8 20 20"></path></svg></div><div class="enome">cortes</div><div class="etxt">Takes, erros, pausas; gancho e vinhetas</div></div>
-      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></div><div class="enome">motion-mapa</div><div class="etxt">Onde entra cada componente, com que dado</div></div>
-      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></div><div class="enome">assets</div><div class="etxt">Logos, notícias reais, apoio</div></div>
-      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clapperboard" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956"></path><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="m6.18 5.276 3.1 3.899"></path></svg></div><div class="enome">motion-render</div><div class="etxt">Componentes no Remotion, por trecho</div></div>
-      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-video" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg></div><div class="enome">câmera</div><div class="etxt">Troca de plano, punch, transição</div></div>
-      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle></svg></div><div class="enome">cor</div><div class="etxt">LUT leve, aplicada na hora</div></div>
-      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-audio-waveform" aria-hidden="true"><path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2"></path></svg></div><div class="enome">sfx</div><div class="etxt">Efeitos alinhados às animações</div></div>
-      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flag" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"></path></svg></div><div class="enome">final</div><div class="etxt">Render 16:9, legenda, kit, limpeza</div></div>
-    </div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>07</span></div></section>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder-plus" aria-hidden="true"><path d="M12 10v6"></path><path d="M9 13h6"></path><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg></div><div class="enome">iniciar</div><div class="etxt">Pasta, perguntas e o resumo do vídeo</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-audio-lines" aria-hidden="true"><path d="M2 10v3"></path><path d="M6 6v11"></path><path d="M10 3v18"></path><path d="M14 8v7"></path><path d="M18 5v13"></path><path d="M22 10v3"></path></svg></div><div class="enome">preparar</div><div class="etxt">Transcreve tudo o que foi falado</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scissors" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><path d="M8.12 8.12 12 12"></path><path d="M20 4 8.12 15.88"></path><circle cx="6" cy="18" r="3"></circle><path d="M14.8 14.8 20 20"></path></svg></div><div class="enome">cortes</div><div class="etxt">Tira erros, repetições e pausas</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></div><div class="enome">mapa</div><div class="etxt">Decide onde entram as informações</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></div><div class="enome">assets</div><div class="etxt">Busca logos e as notícias citadas</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clapperboard" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956"></path><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="m6.18 5.276 3.1 3.899"></path></svg></div><div class="enome">animação</div><div class="etxt">Cria as animações, trecho por trecho</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-video" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg></div><div class="enome">câmera</div><div class="etxt">Aproximações e trocas de plano</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle></svg></div><div class="enome">cor</div><div class="etxt">A imagem com a cor da Eleva</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-audio-waveform" aria-hidden="true"><path d="M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2"></path></svg></div><div class="enome">som</div><div class="etxt">Efeitos sonoros discretos</div></div>
+      <div class="etapa"><div class="bola"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flag" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"></path></svg></div><div class="enome">final</div><div class="etxt">O vídeo pronto e a legenda</div></div>
+    </div><div class="rodape"><span>eleva-video-edit-skills</span><img src="img/logo.png" alt=""><span>12</span></div></section>
 <section class="slide ">
-    <div class="kicker">Etapa 1 · iniciar</div>
-    <h2>Começa perguntando o que importa</h2>
-    <div class="g2">
-      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg> Formato e quem fala</h3><p>Aula, call ou podcast. Nome de cada pessoa. Rodapé com o nome só quando há uma pessoa falando.</p></div>
-      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks" aria-hidden="true"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path></svg> Decupagem e transcrição</h3><p>Já tem a lista do que fica e do que sai? Tem transcrição pronta? Economiza tempo e limite.</p></div>
-      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-images" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"></path><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"></path><circle cx="13" cy="7" r="1" fill="currentColor"></circle><rect x="8" y="2" width="14" height="14" rx="2"></rect></svg> Apoio e referências</h3><p>Vídeos e imagens para inserir (<code>Apoio</code>) e referências só deste vídeo.</p></div>
-      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg> Briefing</h3><p>O roteiro vem como orientação: ele organiza pontos-chave, pesquisas citadas e inserções, sem inventar.</p></div>
-    </div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>08</span></div></section>
-<section class="slide ">
-    <div class="kicker">Etapa 2 · preparar</div>
-    <h2>Decupagem antes da transcrição</h2>
-    <div class="lado">
-      <div class="codigo"><span class="k">MANTER</span> 00:02:10 - 00:14:35 <span class="c">| abertura e bloco 1</span>
-<span class="k">CORTAR</span> 00:05:02 - 00:05:40 <span class="c">| erro, regravou</span>
-<span class="k">MANTER</span> 00:16:00 - 00:31:20
-<span class="k">GANCHO</span> 00:41:12 - 00:41:38 <span class="c">| frase que resume</span></div>
-      <div>
-        <ul>
-          <li>Tudo fora de <b>MANTER/GANCHO</b> sai e <b>nem é transcrito</b></li>
-          <li><b>CORTAR</b> tira um pedaço de dentro de um MANTER</li>
-          <li>Pode escrever solto ("de 2:10 até 14:35 fica"): ele converte e mostra a tabela</li>
-          <li>Depois, o <b>WhisperX</b> dá o tempo de cada palavra; quem fala é opcional (podcasts)</li>
-        </ul>
-      </div>
-    </div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>09</span></div></section>
-<section class="slide ">
-    <div class="kicker">Etapa 3 · cortes</div>
-    <h2>Gancho → abertura → aula → encerramento</h2>
+    <div class="kicker">Fluxo 1 · o resultado</div>
+    <h2>A pessoa no centro, as informações ao redor</h2>
     <div class="estrutura">
-      <figure><div class="tv "><img src="img/ref03.webp" alt=""></div><figcaption>gancho</figcaption><p>15–40 s que resumem o vídeo: do bruto, da decupagem ou de 2–3 sugestões</p></figure>
-      <figure><div class="tv "><img src="img/abertura.jpg" alt=""></div><figcaption>abertura</figcaption><p>5 s, logo Eleva com trilha e efeitos</p></figure>
-      <figure><div class="tv "><img src="img/aula.jpg" alt=""></div><figcaption>aula</figcaption><p>Takes escolhidos, erros e pausas fora, troca de plano nos cortes</p></figure>
-      <figure><div class="tv "><img src="img/encerramento.jpg" alt=""></div><figcaption>encerramento</figcaption><p>6,2 s, card de seguir @eleva_grupo</p></figure>
+      <figure><div class="tv "><img src="img/ref03.webp" alt=""></div><figcaption>gancho</figcaption><p>Começa com a parte mais forte, para prender quem assiste</p></figure>
+      <figure><div class="tv "><img src="img/abertura.jpg" alt=""></div><figcaption>abertura</figcaption><p>A vinheta da Eleva, com música</p></figure>
+      <figure><div class="tv "><img src="img/citacao.jpg" alt=""></div><figcaption>aula</figcaption><p>Notícias, pesquisas e gráficos aparecem só quando importam</p></figure>
+      <figure><div class="tv "><img src="img/encerramento.jpg" alt=""></div><figcaption>encerramento</figcaption><p>O convite para seguir a Eleva</p></figure>
     </div>
-    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-music" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg><span>Sem trilha de música no resto do vídeo: só a da abertura e a do encerramento.</span></div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>10</span></div></section>
+    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-checks" aria-hidden="true"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path></svg><span>Já tem a lista do que fica e do que sai do vídeo (a "decupagem")? Cole no chat no começo: ele só transcreve o que fica, e tudo anda mais rápido.</span></div><div class="rodape"><span>eleva-video-edit-skills</span><img src="img/logo.png" alt=""><span>13</span></div></section>
 <section class="slide ">
-    <div class="kicker">Etapas 4 a 6 · componentes</div>
-    <h2>Só nos momentos importantes</h2>
-    <div class="refs">
-      <div class="tv "><img src="img/ref02.webp" alt=""></div><div class="tv "><img src="img/ref07.webp" alt=""></div><div class="tv "><img src="img/ref05.webp" alt=""></div>
-      <div class="tv "><img src="img/ref08.webp" alt=""></div><div class="tv "><img src="img/ref09.webp" alt=""></div><div class="tv "><img src="img/ref06.webp" alt=""></div>
-    </div>
-    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-ordered" aria-hidden="true"><path d="M11 5h10"></path><path d="M11 12h10"></path><path d="M11 19h10"></path><path d="M4 4h1v5"></path><path d="M4 9h2"></path><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"></path></svg><span>Prioridade: <b>citação de notícia/pesquisa</b> · <b>gráficos</b> · <b>citações</b> · <b>apoio</b> (card ou tela cheia) · <b>tema do bloco</b> e do vídeo (direto, sem "Neste bloco") · CTA. Fixos: só o <b>logo</b> e o <b>rodapé</b>.</span></div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>11</span></div></section>
-<section class="slide ">
-    <div class="kicker">O mais usado</div>
-    <h2>Citação com grifo e fonte</h2>
+    <div class="kicker">Fluxo 2 · /editcuts</div>
+    <h2>Cortes para Reels, Shorts e TikTok</h2>
     <div class="lado inv">
-      <div class="tv "><img src="img/citacao.jpg" alt=""></div>
+      <div class="tels3"><div class="tel q"><img src="img/corte1.jpg" alt=""></div><div class="tel q"><img src="img/corte2.jpg" alt=""></div><div class="tel q"><img src="img/corte_fim.jpg" alt=""></div></div>
       <div>
         <ul>
-          <li>O <b>texto importante transcrito</b> da notícia ou pesquisa</li>
-          <li>O grifo varre a palavra-chave <b>na hora em que ela é dita</b></li>
-          <li>Fonte embaixo, <b>só o domínio</b> (<code>sebrae.com.br</code>)</li>
-          <li>Sem fonte no roteiro? O Claude <b>pesquisa</b> a matéria real e mostra para você aprovar</li>
-          <li>Nunca dado, número ou citação inventados</li>
+          <li>Ele lê a transcrição e <b>sugere de 3 a 6 trechos</b> de 30 a 60 s, cada um com começo forte e final que fecha a ideia</li>
+          <li>Você escolhe quais viram vídeo</li>
+          <li>A imagem fica em pé, <b>acompanhando o rosto</b>, com legenda palavra por palavra</li>
+          <li>No fim de cada corte entra o card <b>"seguir @eleva_grupo"</b></li>
         </ul>
+        <p class="pequeno">5 etapas: iniciar, preparar, seleção, montar e final.</p>
       </div>
-    </div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>12</span></div></section>
+    </div><div class="rodape"><span>eleva-video-edit-skills</span><img src="img/logo.png" alt=""><span>14</span></div></section>
 <section class="slide ">
-    <div class="kicker">Assets</div>
-    <h2>Kit e referências: inspirar, criar, promover</h2>
-    <div class="tres">
-      <div class="card"><div class="num">01</div><h3>Procurar</h3><p>Primeiro no <b>kit</b> (aprovados), depois nas <b>referências fixas</b> (as 9 imagens + o Radar), depois nas do vídeo.</p></div>
-      <div class="card"><div class="num">02</div><h3>Criar do zero</h3><p>Referência é inspiração: o Claude reaproveita a ideia e cria o componente nativo no Remotion. Nada de colar o Radar.</p></div>
-      <div class="card"><div class="num">03</div><h3>Promover</h3><p>No fim, o que entrou no final aprovado vira asset, com amostra e ficha. Com o seu "sim".</p></div>
+    <div class="kicker">Fluxo 3 · /videomotion</div>
+    <h2>Reels com a pessoa e animações</h2>
+    <div class="lado inv">
+      <div class="tels3"><div class="tel q"><img src="img/ref_dividido.jpg" alt=""></div><div class="tel q"><img src="img/ref_cheia.jpg" alt=""></div><div class="tel q"><img src="img/mg-pesquisa.png" alt=""></div></div>
+      <div>
+        <ul>
+          <li>A tela se divide: <b>animação em cima</b>, a pessoa embaixo, legenda no meio</li>
+          <li>Nos momentos fortes, a pessoa ocupa a tela inteira</li>
+          <li>De um vídeo longo, ele <b>sugere o trecho</b> que vira o Reels</li>
+          <li>Trilha lo-fi própria, efeitos e o volume certo para as redes</li>
+        </ul>
+        <p class="pequeno">8 etapas: iniciar, preparar, cortes, imagem, mapa, animação, câmera e som.</p>
+      </div>
+    </div><div class="rodape"><span>eleva-video-edit-skills</span><img src="img/logo.png" alt=""><span>15</span></div></section>
+<section class="slide ">
+    <div class="kicker">Fluxo 4 · /motion</div>
+    <h2>Reels só de animação, sem filmar</h2>
+    <div class="lado inv">
+      <div class="tels3"><div class="tel q"><img src="img/motion_reels.jpg" alt=""></div><div class="tel q"><img src="img/mg-orbita.png" alt=""></div><div class="tel q"><img src="img/mg-cta.png" alt=""></div></div>
+      <div>
+        <ul>
+          <li>Parte de um <b>texto</b>: um documento, um PowerPoint, uma pesquisa</li>
+          <li>Ele escreve o roteiro em frases curtas e você aprova</li>
+          <li>A narração pode ser uma <b>voz gerada</b>, um áudio seu, ou um trecho de um vídeo gravado</li>
+          <li>Cada ideia vira uma cena animada, com legenda e o card de seguir no fim</li>
+        </ul>
+        <p class="pequeno">7 etapas: iniciar, roteiro, voz, mapa, animação, câmera e som.</p>
+      </div>
+    </div><div class="rodape"><span>eleva-video-edit-skills</span><img src="img/logo.png" alt=""><span>16</span></div></section>
+<section class="slide ">
+    <div class="kicker">O pulo do gato</div>
+    <h2>Uma gravação, quatro vídeos</h2>
+    <div class="rede">
+      <div class="nucleo"><svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-film" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 3v18"></path><path d="M3 7.5h4"></path><path d="M3 12h18"></path><path d="M3 16.5h4"></path><path d="M17 3v18"></path><path d="M17 7.5h4"></path><path d="M17 16.5h4"></path></svg><b>1 vídeo gravado</b><span>transcrito uma vez só</span></div>
+      <div class="ramos">
+        <div><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg><b>/editar</b><span>o vídeo do YouTube</span></div>
+        <div><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scissors" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><path d="M8.12 8.12 12 12"></path><path d="M20 4 8.12 15.88"></path><circle cx="6" cy="18" r="3"></circle><path d="M14.8 14.8 20 20"></path></svg><b>/editcuts</b><span>3 a 6 cortes</span></div>
+        <div><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><b>/videomotion</b><span>um Reels animado</span></div>
+        <div><svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg><b>/motion</b><span>um Reels só de animação</span></div>
+      </div>
     </div>
-    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><path d="m7.5 4.27 9 5.15"></path></svg><span>Peça a qualquer hora: "o que tem no kit?", "quanto pesa?", "tira o kit-xyz". A <b>base</b> (peças, marca, vinhetas, LUTs) nunca é apagada.</span></div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>13</span></div></section>
+    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-recycle" aria-hidden="true"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"></path><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"></path><path d="m14 16-3 3 3 3"></path><path d="M8.293 13.596 7.196 9.5 3.1 10.598"></path><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"></path><path d="m13.378 9.633 4.096 1.098 1.097-4.096"></path></svg><span>Terminou um? No fim de cada fluxo o Claude oferece os outros três, <b>reaproveitando</b> o vídeo, a transcrição, o roteiro e as referências. Nada é baixado nem copiado de novo.</span></div><div class="rodape"><span>eleva-video-edit-skills</span><img src="img/logo.png" alt=""><span>17</span></div></section>
 <section class="slide ">
-    <div class="kicker">Etapas 6 a 8 · render, câmera e cor</div>
-    <h2>Por trecho, com prévia no chat</h2>
-    <div class="estrutura" style="grid-template-columns: 1fr 1fr 1fr">
-      <figure><div class="tv "><img src="img/previa.jpg" alt=""></div><figcaption>prévia com ids</figcaption><p>Baixa qualidade, rápida; os ids no canto para pedir ajustes</p></figure>
-      <figure><div class="tv "><img src="img/vidro.jpg" alt=""></div><figcaption>vidro de verdade</figcaption><p>O fundo atrás do componente é desfocado na montagem</p></figure>
-      <figure><div class="tv "><img src="img/cor_antes_depois.jpg" alt=""></div><figcaption>cor na hora</figcaption><p>Uma LUT de kilobytes, sem cópia do bruto: 0 GB a mais</p></figure>
-    </div>
-    <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-video" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg><span>Câmera: troca de plano a cada corte, punch na frase forte, abre antes de um componente lateral, mais suave em calls e podcasts.</span></div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>14</span></div></section>
+    <div class="kicker">Ajustes</div>
+    <h2>Como pedir uma mudança</h2>
+    <div class="lado ajuste">
+      <div>
+        <p style="margin-bottom:24px">Cada pedaço tem um apelido que aparece no canto da prévia. É só usar:</p>
+        <div class="codigo"><span class="k">"tira o mo07"</span>              <span class="c">uma animação</span>
+<span class="k">"cam05 mais suave"</span>         <span class="c">um movimento de câmera</span>
+<span class="k">"sfx12 mais baixo"</span>         <span class="c">um efeito sonoro</span>
+<span class="k">"c02 começa em 'Se você'"</span>  <span class="c">um corte</span>
+<span class="k">"em 1:32 o som está alto"</span>  <span class="c">pela minutagem</span></div>
+      </div>
+      <div class="tv "><img src="img/previa.jpg" alt=""></div>
+    </div><div class="rodape"><span>eleva-video-edit-skills</span><img src="img/logo.png" alt=""><span>18</span></div></section>
 <section class="slide ">
-    <div class="kicker">Etapas 9 e 10 · som e final</div>
-    <h2>Pronto para o YouTube</h2>
-    <div class="stats">
-      <div class="stat"><div class="big">−14<small>LUFS</small></div><p>Volume final do vídeo (padrão do YouTube)</p></div>
-      <div class="stat"><div class="big medio">12–18<small>dB</small></div><p>Efeitos abaixo da voz, discretos</p></div>
-      <div class="stat"><div class="big">.srt</div><p>Legenda sempre gerada e guardada</p></div>
+    <div class="kicker">Pode ficar tranquilo</div>
+    <h2>O que ele nunca faz sozinho</h2>
+    <div class="g3">
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash2 lucide-trash-2" aria-hidden="true"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> Apagar</h3><p>Nunca apaga o seu vídeo nem os seus arquivos. Limpeza de temporários só com o seu "sim".</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg> Instalar</h3><p>Explica e pergunta antes de instalar qualquer programa.</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-send" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg> Publicar</h3><p>Não publica nada em rede social. O vídeo final fica na pasta, para você subir.</p></div>
     </div>
     <div class="duas finas">
-      <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clapperboard" aria-hidden="true"><path d="m12.296 3.464 3.02 3.956"></path><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"></path><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="m6.18 5.276 3.1 3.899"></path></svg><span>Render final só com <b>FFmpeg</b>: corte, cor, câmera, componentes, logo, vinhetas e som. Teste curto antes.</span></div>
-      <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></svg><span>Ajuste depois do final? Peça pelo id ou pela minutagem: ele volta só à etapa certa e gera o <code>_v02</code>.</span></div>
-    </div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>15</span></div></section>
+      <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hard-drive" aria-hidden="true"><path d="M10 16h.01"></path><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M21.946 12.013H2.054"></path><path d="M6 16h.01"></path></svg><span>Disco ficando cheio (menos de 20% livre)? Ele avisa uma vez e mostra o que dá para apagar.</span></div>
+      <div class="nota"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-notebook-pen" aria-hidden="true"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg><span>Ele anota suas preferências. <code>/editar aprendizados</code> leva isso para os próximos vídeos.</span></div>
+    </div><div class="rodape"><span>eleva-video-edit-skills</span><img src="img/logo.png" alt=""><span>19</span></div></section>
 <section class="slide ">
-    <div class="kicker">Espaço em disco</div>
-    <h2>Leve por padrão, limpo quando precisar</h2>
-    <div class="g3">
-      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hard-drive" aria-hidden="true"><path d="M10 16h.01"></path><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path><path d="M21.946 12.013H2.054"></path><path d="M6 16h.01"></path></svg> Avisa uma vez</h3><p>Com menos de 20% do disco livre, o <code>/editar</code> sugere a limpeza e mostra o tamanho de cada temporário.</p></div>
-      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash2 lucide-trash-2" aria-hidden="true"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> Só com o seu "sim"</h3><p>Prévias antigas, testes, renders substituídos. Nunca o bruto, o apoio, o final aprovado ou o kit.</p></div>
-      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg> A qualquer hora</h3><p>"Limpa os temporários" no chat. Depois do final, o áudio extraído e os renders viram opcionais.</p></div>
-    </div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>16</span></div></section>
-<section class="slide ">
-    <div class="kicker">Por dentro</div>
-    <h2>O que tem no repositório</h2>
-    <div class="pastas">
-      <div class="pasta"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cpu" aria-hidden="true"><path d="M12 20v2"></path><path d="M12 2v2"></path><path d="M17 20v2"></path><path d="M17 2v2"></path><path d="M2 12h2"></path><path d="M2 17h2"></path><path d="M2 7h2"></path><path d="M20 12h2"></path><path d="M20 17h2"></path><path d="M20 7h2"></path><path d="M7 20v2"></path><path d="M7 2v2"></path><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="8" y="8" width="8" height="8" rx="1"></rect></svg><div><h3>skills</h3><p>/editar, as regras comuns, o primeiro uso e as 10 etapas</p></div></div>
-      <div class="pasta"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code" aria-hidden="true"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg><div><h3>scripts</h3><p>Decupagem, transcrição, cortes, câmera, cor, som, montagem, final</p></div></div>
-      <div class="pasta"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-film" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 3v18"></path><path d="M3 7.5h4"></path><path d="M3 12h18"></path><path d="M3 16.5h4"></path><path d="M17 3v18"></path><path d="M17 7.5h4"></path><path d="M17 16.5h4"></path></svg><div><h3>remotion-base</h3><p>Peças do formato (palco, vidro, grifo, animação, fixos) e as vinhetas</p></div></div>
-      <div class="pasta"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><path d="m7.5 4.27 9 5.15"></path></svg><div><h3>kit-base</h3><p>Marca Eleva, abertura, encerramento e LUTs: o kit inicial</p></div></div>
-      <div class="pasta"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-images" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"></path><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"></path><circle cx="13" cy="7" r="1" fill="currentColor"></circle><rect x="8" y="2" width="14" height="14" rx="2"></rect></svg><div><h3>referencias/fixas</h3><p>As 9 imagens de repertório e os componentes 16:9 do Radar</p></div></div>
-      <div class="pasta"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-feather" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"></path><path d="M16 8 2 22"></path><path d="M17.5 15H9"></path></svg><div><h3>perfis/eleva</h3><p>Identidade, estilo da aula, cortes, câmera, cor e som</p></div></div>
-    </div><div class="rodape"><span>Edição YouTube · formato aula</span><img src="img/logo.png" alt=""><span>17</span></div></section>
+    <div class="kicker">Para depois</div>
+    <h2>Atualizar e dúvidas comuns</h2>
+    <div class="g2">
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg> Atualizar o projeto</h3><p>Quando houver novidade, no Terminal, dentro de <code>_sistema</code>: <code>git pull</code>. Seus vídeos não mudam.</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg> Esqueci o comando</h3><p>Digite <code>/</code> no Claude Code para ver a lista, ou pergunte "em que pé está o vídeo?".</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg> Demora muito?</h3><p>A transcrição e o vídeo final levam alguns minutos. Ele avisa e roda em segundo plano.</p></div>
+      <div class="card"><h3><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#e77c20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-question-mark" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg> Travou em algo?</h3><p>Descreva no chat o que aconteceu, com suas palavras. Ele explica e propõe o caminho.</p></div>
+    </div><div class="rodape"><span>eleva-video-edit-skills</span><img src="img/logo.png" alt=""><span>20</span></div></section>
 <section class="slide capa fim">
     <img class="logo" src="img/logo.png" alt="Grupo Eleva">
-    <div class="capa-txt" style="width:900px">
+    <div class="capa-txt" style="width:960px">
       <div class="kicker">Para começar</div>
       <h1 class="mega">Um vídeo novo,<br><span class="lar">um comando</span></h1>
-      <div class="pilulas"><span>/editar</span></div>
-      <p class="sub">Depois de cada etapa: <b>/clear</b> e <b>/editar</b> de novo.<br>No fim: <b>/editar aprendizados</b> leva o que você corrigiu para os próximos vídeos.</p>
+      <div class="pilulas"><span>/editar</span><span>/editcuts</span><span>/videomotion</span><span>/motion</span></div>
+      <p class="sub">Depois de cada etapa: <b>/clear</b> e o mesmo comando de novo.</p>
     </div>
     <div class="capa-tvs"><div class="tv v1"><img src="img/encerramento.jpg" alt=""></div><div class="tv v2"><img src="img/citacao.jpg" alt=""></div></div></section></body></html>

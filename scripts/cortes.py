@@ -132,6 +132,10 @@ def main(pasta, arq_dec):
             avisos.append(f"{nome}: {len(g)} palavra(s) fora da decupagem saíram ({g[0]}–{g[-1]}: '{W[g[0]]['w']} … {W[g[-1]]['w']}')")
         return out
 
+    # abertura e encerramento 16:9 só no vídeo aula; em motion/videomotion (Reels) e cortes ficam desligados por padrão
+    aula = d.get("fluxo", "aula") == "aula"
+    dec.setdefault("vinheta", aula)
+    dec.setdefault("fechamento", aula)
     dec["manter"] = limpar(dec["manter"], "manter")
     dec["gancho"] = limpar(dec.get("gancho") or [], "gancho")
     mantidas = set()

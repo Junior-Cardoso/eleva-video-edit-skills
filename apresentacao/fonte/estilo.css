@@ -177,3 +177,35 @@ p, li { font-size: 28px; }
 .stat .big.medio { font-size: 88px; }
 .slide.capa .capa-txt { width: 980px !important; }
 .slide.capa .mega { font-size: 96px; }
+/* ===== apresentação do projeto inteiro (leigos) ===== */
+.quatro { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; align-items: stretch; }
+.quatro .card { padding: 28px; display: flex; flex-direction: column; }
+.quatro .tv { width: 100%; margin-bottom: 20px; }
+.quatro .tel.mini { width: 150px; height: 266px; margin: 0 auto 20px; flex: none; }
+.quatro .cmd { font-size: 34px; }
+.quatro h3 { font-size: 26px; }
+.quatro p { font-size: 22px; }
+.dic .card { padding: 30px 34px; }
+.dic p { font-size: 23px; }
+.lista-inst { display: flex; flex-direction: column; gap: 16px; }
+.lista-inst div { display: flex; justify-content: space-between; align-items: center; background: var(--vidro); border: 1px solid var(--borda); border-radius: 18px; padding: 20px 28px; font-size: 26px; color: var(--txt2); }
+.lista-inst b { color: #fff; }
+.lista-inst span { color: var(--lar); font-family: "Consolas", monospace; }
+.t4 { grid-template-columns: repeat(4, 1fr); }
+.t4::before { top: 75px; }
+.tels3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.tels3 .tel.q { width: 100%; height: auto; aspect-ratio: 9 / 16; }
+.rede { display: grid; grid-template-columns: 420px 1fr; gap: 60px; align-items: center; }
+.nucleo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 380px; height: 380px; border-radius: 50%; background: linear-gradient(135deg, #e77c20, #b9254e); box-shadow: 0 30px 80px rgba(231, 124, 32, 0.35); text-align: center; }
+.nucleo b { font-family: "Unbounded", sans-serif; font-size: 32px; }
+.nucleo span { font-size: 24px; color: #ffe6d2; }
+.ramos { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.ramos div { display: flex; flex-direction: column; gap: 10px; background: var(--vidro); border: 1px solid var(--borda); border-radius: 26px; padding: 30px 34px; }
+.ramos b { font-family: "Consolas", monospace; font-size: 34px; color: #fff; }
+.ramos span { font-size: 26px; color: var(--txt2); }
+.passo p { font-size: 25px; margin-bottom: 10px; }
+.slide.capa .pilulas span { font-size: 28px; padding: 14px 26px; }
+.slide.capa .pilulas { flex-wrap: wrap; gap: 16px; }
+.lado.ajuste { grid-template-columns: 1fr 720px; }
+.lado.ajuste .tv { width: 720px; }
+.lado.ajuste .codigo { font-size: 25px; }
