@@ -20,17 +20,22 @@ description: "Começa os cortes verticais para Reels/Shorts: pergunta de onde v�
      `estado.py <pasta> --set cuts.origem bruto`.
    - **MP4 já editado por fora** (`mp4_editado`): igual ao bruto (pasta nova, `--fluxo cuts`), `cuts.origem = mp4_editado`. Avise que
      gráficos já gravados na imagem não saem: a seleção evita esses trechos.
-2. **Perguntas** (num bloco, cada uma com a sugestão):
+2. **Minutagem primeiro** (origem `bruto` ou `mp4_editado`; sozinha, antes das outras): "Já sabe de quais trechos quer tirar os cortes
+   (minutagem do que fica ou do que sai)? Com ela eu transcrevo só esses trechos, em vez do vídeo inteiro." Se tiver, converta para o
+   formato da decupagem (`MANTER`/`CORTAR`/`fim`, como na `edit-iniciar`) e grave `_CLAUDE/decupagem.txt`; se for ver depois, anote
+   `cuts.preferencias.decupagem = "depois"` (a `editcuts-preparar` pergunta de novo antes de transcrever).
+3. **Demais perguntas** (num bloco, cada uma com a sugestão):
    - Quem fala (nomes)? Uma pessoa no centro (o comum) ou mais? *Ajuda a decidir o enquadramento.*
    - Quantos cortes? *Sugestão: eu proponho 3–6, de 30–60 s, e você escolhe.*
-   - Já tem trechos em mente (minutagens ou assuntos)? Tem decupagem? (mesmo formato do fluxo: `MANTER`/`CORTAR`; só bruto e MP4).
+   - Já tem assuntos em mente (sem minutagem)? *A seleção procura por eles na transcrição.*
    - Algum assunto que não pode virar corte?
-3. Grave: `estado.py <pasta> --set cuts.preferencias '{"pessoas": [...], "quantos": "3-6", "trechos": [...], "evitar": [...]}'`.
-4. `cuts.iniciar = concluido` (`estado.py <pasta> --etapa cuts.iniciar=concluido`). Se a origem é `projeto` e a transcrição já existe,
+4. Grave: `estado.py <pasta> --set cuts.preferencias '{"pessoas": [...], "quantos": "3-6", "trechos": [...], "evitar": [...],
+   "decupagem": true}'` (`decupagem`: `true` · `"depois"` · `false`).
+5. `cuts.iniciar = concluido` (`estado.py <pasta> --etapa cuts.iniciar=concluido`). Se a origem é `projeto` e a transcrição já existe,
    marque também `cuts.preparar = nao_precisa`.
 
 ## Resumo no chat
-Origem, pasta, respostas, próximo passo. **"Pode dar `/clear` e digitar `/editcuts` para seguir."**
+Origem, pasta, minutagem (se veio), respostas, próximo passo. **"Pode dar `/clear` e digitar `/editcuts` para seguir."**
 
 ## Regras comuns
 `~/.claude/skills/editar/regras-comuns.md` e a seção Cortes de `~/.claude/skills/editcuts/SKILL.md` (uma vez por sessão).

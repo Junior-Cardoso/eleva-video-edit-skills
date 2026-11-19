@@ -11,8 +11,8 @@ Antes de tudo, leia `regras-comuns.md` (nesta pasta), uma vez por sessão.
 
 | Etapa | Skill | O que entrega | Revisão (no chat) |
 |---|---|---|---|
-| iniciar | `/edit-iniciar` | pasta do vídeo, estado, briefing, perguntas iniciais (formato, decupagem, apoio, legenda, rodapé) | briefing |
-| preparar | `/edit-preparar` | decupagem aplicada, transcrição com tempo por palavra, silêncios, notas faladas | tabela da decupagem, amostra das frases |
+| iniciar | `/edit-iniciar` | pasta do vídeo, estado, briefing; primeiro a minutagem dos cortes, depois as perguntas iniciais (formato, apoio, legenda, rodapé) | briefing |
+| preparar | `/edit-preparar` | minutagem conferida antes de transcrever, decupagem aplicada, transcrição só do que fica, silêncios, notas faladas | tabela da decupagem, amostra das frases |
 | cortes | `/edit-cortes` | corte limpo + estrutura gancho → vinheta → aula | prévia |
 | motion_mapa | `/edit-motion-mapa` | plano dos componentes (2–3/min), apoio no roteiro, intenção de câmera | tabela |
 | assets | `/edit-assets` | logos, ícones, apoio preparado, textos de notícia com fonte | folha de contato |

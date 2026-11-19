@@ -50,8 +50,8 @@ A cada etapa terminada: **`/clear` e `/editar`** de novo.
 
 | Etapa | O que faz |
 |---|---|
-| `/edit-iniciar` | cria a pasta do vídeo e o estado; pergunta formato (aula, call, podcast), quem fala, decupagem, transcrição pronta, apoio, legenda; organiza o briefing (roteiro em forma de orientações) |
-| `/edit-preparar` | aplica a decupagem (só o que fica é transcrito), transcreve com WhisperX (tempo por palavra), quem fala (opcional), silêncios, notas faladas |
+| `/edit-iniciar` | cria a pasta do vídeo e o estado; **pergunta primeiro a minutagem dos cortes**; depois formato (aula, call, podcast), quem fala, transcrição pronta, apoio, legenda; organiza o briefing (roteiro em forma de orientações) |
+| `/edit-preparar` | sem minutagem ainda, pergunta de novo **antes de transcrever**; aplica a decupagem (só o que fica é transcrito), transcreve com WhisperX (tempo por palavra), quem fala (opcional), silêncios, notas faladas |
 | `/edit-cortes` | escolhe takes, tira erros e pausas, monta **gancho → abertura → aula → encerramento** |
 | `/edit-motion-mapa` | planeja os componentes (2–3 por minuto), com os dados reais, o lado e a intenção de câmera |
 | `/edit-assets` | logos, ícones, o texto real das notícias citadas (com o domínio da fonte), o material de apoio |
@@ -63,13 +63,19 @@ A cada etapa terminada: **`/clear` e `/editar`** de novo.
 
 Ajustes depois do final: peça pelo id ou pela minutagem ("tira o mo07", "1:32 o som está alto"); o fluxo volta só à etapa necessária.
 
-### Decupagem (opcional, economiza tempo e limite)
+### Minutagem dos cortes antes de transcrever (decupagem)
+É a primeira pergunta do `/edit-iniciar` e o `/edit-preparar` confere de novo antes de transcrever. Com ela, só o que fica é
+transcrito: num bruto longo, a transcrição (a parte mais demorada) e o texto que as etapas leem encolhem na mesma proporção.
+O vídeo não é recortado: as etapas seguem lendo o bruto original pela minutagem.
 ```
 MANTER 00:02:10 - 00:14:35 | abertura e bloco 1
 CORTAR 00:05:02 - 00:05:40 | erro, regravou
+MANTER 00:16:00 - fim
 GANCHO 00:41:12 - 00:41:38 | frase que resume o vídeo
 ```
-Tudo o que não está em MANTER/GANCHO sai e nem é transcrito. Cole no chat ou mande um `.txt`.
+Tudo o que não está em MANTER/GANCHO sai e nem é transcrito. Também vale mandar **só o que sai** (só linhas CORTAR): fica o bruto
+inteiro menos esses trechos. `fim` = até o final do bruto; minutos podem passar de 59 (`75:30`). Pode escrever solto no chat
+("de 2:10 a 14:35 fica, tira 5:02–5:40"): o Claude converte e mostra a tabela, com quanto deixou de transcrever, para conferir.
 
 ## Reaproveitar o mesmo bruto entre os fluxos
 No fim de cada fluxo, o Claude oferece os outros três; no começo de cada um, pergunta se o material já tem um projeto. Por baixo:

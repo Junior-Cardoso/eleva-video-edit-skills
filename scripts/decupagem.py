@@ -11,9 +11,12 @@ Formato (uma linha por trecho; maiúsculas ou minúsculas; '|' separa a observa�
   GANCHO 00:41:12 - 00:41:38 | frase que resume o vídeo
 - Tudo o que não está em MANTER ou GANCHO sai do vídeo e nem é transcrito.
 - CORTAR tira um pedaço de dentro de um MANTER (ou de um GANCHO).
+- Só CORTAR, sem nenhum MANTER (a pessoa listou só o que sai): fica o bruto inteiro, menos os CORTAR.
 - GANCHO vai para o começo do vídeo, antes da vinheta (pode repetir um trecho que também está em MANTER).
-- Tempos: hh:mm:ss, mm:ss ou com fração (00:02:10.5). Separador: "-", "–", "a" ou "até".
+- Tempos: hh:mm:ss, mm:ss (minutos podem passar de 59: 75:30) ou com fração (00:02:10.5).
+  Fim do trecho pode ser "fim" (até o final do bruto). Separador: "-", "–", "a" ou "até".
 - Linhas que começam com # e linhas vazias são ignoradas.
+- "fim" e "só CORTAR" precisam da duração do bruto (rode inventario.py antes).
 O Claude converte o que a pessoa escrever solto ("de 2:10 até 14:35 fica") para este formato antes de rodar.
 
 Grava `decupagem` no estado: itens (d01…), `transcrever` (MANTER ∪ GANCHO − CORTAR, unidos), `gancho`,
@@ -32,8 +35,9 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 TIPOS = {"MANTER": "manter", "FICA": "manter", "CORTAR": "cortar", "SAI": "cortar", "GANCHO": "gancho", "HOOK": "gancho"}
-TC = r"\d{1,2}(?::\d{1,2}){1,2}(?:[.,]\d+)?"
-LINHA = re.compile(rf"^\s*(\w+)\s+({TC})\s*(?:-|–|—|a|até|ate)\s*({TC})\s*(?:\|\s*(.*))?$", re.I)
+TC = r"\d{1,3}(?::\d{1,2}){1,2}(?:[.,]\d+)?"
+FIM = r"fim|final|end"
+LINHA = re.compile(rf"^\s*(\w+)\s+({TC})\s*(?:-|–|—|a|até|ate)\s*({TC}|{FIM})\s*(?:\|\s*(.*))?$", re.I)
 
 
 def seg(tc):
@@ -107,6 +111,7 @@ def main(a):
     arq = a[1] if len(a) > 1 else os.path.join(pasta, "_CLAUDE", "decupagem.txt")
     if not os.path.exists(arq):
         sys.exit(f"Não achei {arq}.")
+    dur = duracao_bruto(pasta, d)
     itens, erros = [], []
     for n, l in enumerate(open(arq, encoding="utf-8-sig").read().splitlines(), 1):
         if not l.strip() or l.strip().startswith("#"):
@@ -115,7 +120,13 @@ def main(a):
         if not m or m.group(1).upper() not in TIPOS:
             erros.append(f"linha {n}: não entendi \"{l.strip()}\"")
             continue
-        ini, fim = seg(m.group(2)), seg(m.group(3))
+        if re.fullmatch(FIM, m.group(3), re.I):
+            if not dur:
+                erros.append(f"linha {n}: \"fim\" precisa da duração do bruto (rode inventario.py antes)")
+                continue
+            ini, fim = seg(m.group(2)), dur
+        else:
+            ini, fim = seg(m.group(2)), seg(m.group(3))
         if fim <= ini:
             erros.append(f"linha {n}: fim antes do início ({m.group(2)} - {m.group(3)})")
             continue
@@ -123,18 +134,26 @@ def main(a):
                       "fim": round(fim, 3), "nota": (m.group(4) or "").strip(), "linha": n})
     if erros:
         sys.exit("DECUPAGEM COM ERRO (nada foi gravado):\n  " + "\n  ".join(erros))
-    dur = duracao_bruto(pasta, d)
     avisos = []
     if dur:
         for x in itens:
+            if x["ini"] >= dur:
+                sys.exit(f"DECUPAGEM COM ERRO (nada foi gravado):\n  linha {x['linha']}: começa em {tc(x['ini'])}, "
+                         f"depois do fim do bruto ({tc(dur)})")
             if x["fim"] > dur + 0.5:
                 avisos.append(f"{x['id']} termina em {tc(x['fim'])}, depois do fim do bruto ({tc(dur)}): cortado no fim")
                 x["fim"] = round(dur, 3)
     manter = unir([[x["ini"], x["fim"]] for x in itens if x["tipo"] == "manter"])
     gancho = [[x["ini"], x["fim"]] for x in itens if x["tipo"] == "gancho"]
     cortar = unir([[x["ini"], x["fim"]] for x in itens if x["tipo"] == "cortar"])
+    so_cortar = False
     if not manter:
-        sys.exit("A decupagem não tem nenhum MANTER: nada ficaria no vídeo.")
+        if not cortar:
+            sys.exit("A decupagem não tem nenhum MANTER nem CORTAR: nada a aplicar.")
+        if not dur:
+            sys.exit("Só CORTAR (sem MANTER) precisa da duração do bruto: rode inventario.py antes.")
+        manter, so_cortar = [[0.0, round(dur, 3)]], True
+        avisos.append("sem MANTER: fica o bruto inteiro, menos os CORTAR")
     for x in itens:
         if x["tipo"] == "cortar" and not any(a0 <= x["ini"] and x["fim"] <= b0 for a0, b0 in manter + gancho):
             avisos.append(f"{x['id']} (CORTAR) não está dentro de um MANTER/GANCHO: não muda nada")
@@ -147,10 +166,12 @@ def main(a):
     d["decupagem"] = {"arquivo": os.path.relpath(arq, pasta).replace("\\", "/"), "itens": itens,
                       "manter": subtrair(manter, cortar), "gancho": subtrair(gancho, cortar), "cortar": cortar,
                       "transcrever": transcrever, "total_manter_s": round(total_m, 1), "total_gancho_s": round(total_g, 1),
-                      "bruto_s": dur, "avisos": avisos, "atualizado": estado.agora()}
+                      "bruto_s": dur, "so_cortar": so_cortar, "avisos": avisos, "atualizado": estado.agora()}
     estado.gravar(pasta, d)
+    total_t = sum(b - a for a, b in transcrever)
+    poupa = f" (deixa de transcrever {tc(dur - total_t)}, {100 * (1 - total_t / dur):.0f}% do bruto)" if dur and dur > total_t else ""
     md = ["# Decupagem", "", f"Bruto: {tc(dur) if dur else '?'} · fica: {tc(total_m)} · gancho: {tc(total_g)} · "
-          f"vai ser transcrito: {tc(sum(b - a for a, b in transcrever))}", "",
+          f"vai ser transcrito: {tc(total_t)}{poupa}", "",
           "| id | tipo | início | fim | duração | observação |", "|---|---|---|---|---|---|"]
     for x in itens:
         md.append(f"| {x['id']} | {x['tipo'].upper()} | {tc(x['ini'])} | {tc(x['fim'])} | {x['fim'] - x['ini']:.1f} s | {x['nota']} |")
