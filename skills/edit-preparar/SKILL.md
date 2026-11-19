@@ -1,6 +1,6 @@
 ---
 name: edit-preparar
-description: "Prepara o bruto para a edição: inventário da mídia, decupagem aplicada (só o que fica é transcrito), transcrição local com WhisperX (tempo por palavra; placa de vídeo ou processador; ou importação de transcrição pronta), identificação opcional de quem fala, silêncios, hesitações e notas faladas. Não corta nada. Use em /edit-preparar, após a edit-iniciar."
+description: "Prepara o bruto para a edição: inventário da mídia, pergunta da minutagem dos cortes antes de transcrever (se ainda não veio), decupagem aplicada (só o que fica é transcrito), transcrição local com WhisperX (tempo por palavra; placa de vídeo ou processador; ou importação de transcrição pronta), identificação opcional de quem fala, silêncios, hesitações e notas faladas. Não corta nada. Use em /edit-preparar, após a edit-iniciar."
 ---
 
 # edit-preparar
@@ -21,11 +21,20 @@ Se `iniciar` não estiver `concluido`, pare e sugira terminá-la.
 - **Inventário** (`inventario.py`): duração, fps, resolução, codec, áudio. Alertas: ilegível, sem áudio, fps diferente, **VFR**.
   Vídeo principal = o bruto; todos os tempos do corte ficam no tempo dele. Mais de um arquivo (call rara com duas gravações):
   pergunte qual é o principal e se o outro entra como apoio.
-- **Decupagem primeiro** (se houver `_CLAUDE/decupagem.txt`): `decupagem.py` → mostre a tabela (`decupagem.md`) e espere o "confere".
-  Erro de leitura ou aviso (trecho fora do bruto, CORTAR fora de MANTER): mostre e corrija com a pessoa. Só depois transcreva.
+- **Minutagem dos cortes antes de transcrever (sempre).** Nunca transcreva o bruto inteiro sem passar por aqui:
+  - **Tem `_CLAUDE/decupagem.txt`:** `decupagem.py` → mostre a tabela (`decupagem.md`, com quanto deixa de ser transcrito) e espere
+    o "confere". Erro de leitura ou aviso (trecho fora do bruto, CORTAR fora de MANTER): mostre e corrija com a pessoa.
+  - **Não tem** (`inicio.decupagem` = `"depois"` ou sem resposta): logo depois do inventário, antes de extrair o áudio, pergunte de novo
+    com a duração do bruto: *"O bruto tem 1h42. Antes de transcrever: já tem a minutagem dos cortes (o que fica ou o que sai)? Com ela
+    transcrevo só esses trechos; sem ela, transcrevo as 1h42 inteiras."* Se mandar: converta, grave `_CLAUDE/decupagem.txt`, rode
+    `decupagem.py` e mostre a tabela. Se não: siga com o bruto inteiro e grave `inicio.decupagem = false`.
+  - **`inicio.decupagem` = `false`** (já disse que não tem): bruto com menos de 20 min, siga sem perguntar; com 20 min ou mais,
+    confirme numa linha ("transcrevo as 1h42 inteiras ou prefere mandar a minutagem antes?").
+  - A pessoa pode mandar só o que sai (lista de CORTAR) e usar `fim`; minutos acima de 59 valem (`75:30`). Formato na `edit-iniciar`.
 - **Transcrição** (`transcrever.py`, WhisperX `large-v3`, idioma `pt`, termos do briefing como contexto):
-  - Áudio do bruto inteiro em WAV 16 kHz mono (`ffmpeg -i <bruto> -vn -ac 1 -ar 16000 _CLAUDE/preparar/audio.wav`); com decupagem, o
-    script cola só os trechos que ficam e devolve os tempos no tempo do bruto.
+  - Áudio do bruto inteiro em WAV 16 kHz mono (`ffmpeg -i <bruto> -vn -ac 1 -ar 16000 _CLAUDE/preparar/audio.wav`; só áudio, é rápido
+    mesmo em bruto longo); com decupagem, o script cola só os trechos que ficam, transcreve só eles e devolve os tempos no tempo do bruto.
+    O vídeo não é recortado nem reprocessado: todas as etapas seguem lendo o bruto original pela minutagem.
   - **Sem placa NVIDIA** (o script para com `SEM_GPU`): explique que no processador leva ~1–3× a duração do que vai ser transcrito e
     pergunte se segue (`--cpu`). Com decupagem, é bem menos.
   - **Transcrição pronta** (raro): `--importar <arquivo>`. Com tempos (SRT, VTT, Meet/Zoom com horário, JSON) o script só alinha as palavras.
@@ -57,7 +66,7 @@ Se `iniciar` não estiver `concluido`, pare e sugira terminá-la.
 | Script | Uso | Armadilhas |
 |---|---|---|
 | `inventario.py` | `<pasta> [--principal <arquivo>]` | VFR; acento/espaço no nome |
-| `decupagem.py` | `<pasta> [_CLAUDE/decupagem.txt]` · `--limpar` | grava só sem erro; mostra a tabela para confirmar |
+| `decupagem.py` | `<pasta> [_CLAUDE/decupagem.txt]` · `--limpar` | grava só sem erro; mostra a tabela para confirmar; `fim` e "só CORTAR" pedem o inventário antes |
 | `transcrever.py` | `<pasta> [--cpu] [--tudo] [--falantes [--min N --max N]] [--importar <arq>] [--termos "…"]` (token só pela variável `HF_TOKEN`) | GPU fraca: `int8_float16` + batch 4 (cai para int8 sozinho); `SEM_GPU` = perguntar antes do `--cpu` |
 | `recuperar.py` | `<pasta>` | não duplicar palavras; só dentro da decupagem |
 | `silencios.py`, `notas.py`, `frases.py` | `<pasta>` | timecodes no tempo do bruto |
@@ -68,12 +77,13 @@ Todos em `<S>`, com `<PY>`. Transcrição em segundo plano (avise quanto tempo d
 ## Passo a passo
 1. Status (`estado.py <pasta> status`). `preparar` = `em_andamento`.
 2. Inventário → alertas, se houver.
-3. Decupagem (se houver) → tabela → "confere?".
+3. **Minutagem dos cortes:** com `decupagem.txt` → `decupagem.py` → tabela → "confere?"; sem ela → perguntar antes de transcrever
+   (Ofício). Só siga quando houver decupagem conferida ou um "transcreve tudo" da pessoa.
 4. Extrair o áudio → (quem fala? perguntar) → transcrever → recuperar.
 5. Silêncios, notas, frases, apoio. Ler `frases.md` por amostragem (começo, meio, fim).
 
 ## Resumo no chat
-Curto: duração do bruto e do que vai ser usado (decupagem), alertas, palavras/frases, trechos recuperados, notas faladas (lista curta),
+Curto: duração do bruto e do que foi transcrito (com decupagem, quanto deixou de ser transcrito), alertas, palavras/frases, trechos recuperados, notas faladas (lista curta),
 falantes (se ligou), material de apoio, termos que pareceram errados. Etapa `aguardando_aprovacao`.
 
 ## Revisão

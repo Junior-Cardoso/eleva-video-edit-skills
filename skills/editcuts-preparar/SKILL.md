@@ -10,6 +10,9 @@ ofício e os scripts de lá (`inventario.py`, `decupagem.py`, `transcrever.py`, 
 diferenças:
 
 - **Origem `projeto` com `_CLAUDE/preparar/frases.md` pronto:** nada a fazer → `estado.py <pasta> --etapa cuts.preparar=nao_precisa`.
+- **Minutagem antes de transcrever:** a mesma trava da `edit-preparar` (lendo `cuts.preferencias.decupagem` no lugar de
+  `inicio.decupagem`). A pergunta aqui é "já sabe de quais trechos quer tirar os cortes?": com a minutagem, só esses trechos são
+  transcritos e a seleção procura só neles.
 - **Notas faladas e material de apoio:** não precisam (os cortes não têm componentes). Quem fala (`--falantes`): só se houver mais de
   uma pessoa e a pessoa quiser (token só pela variável `HF_TOKEN`, como lá).
 - **MP4 já editado:** a transcrição é do MP4 inteiro (ele é o "bruto" deste estado). Tire alguns quadros espalhados
