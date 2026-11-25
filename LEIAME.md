@@ -44,6 +44,24 @@ Requisitos: Windows 10/11, Claude Code, Python 3.12, FFmpeg, Node 20+, Git. Espa
 Outra marca ou cliente = outra pasta base (com o próprio kit). Atualizar o sistema: `git pull` em `_sistema` (os vídeos, o kit e os sons
 ficam fora do repositório).
 
+## Jeito rápido: `/eleva` (3 toques, 2 paradas)
+
+Para editar sem passar etapa por etapa: escolha o formato, mande o bruto e aprove os cortes; o resto sai no **Padrão Eleva**
+(`skills/eleva/padrao.json`): componentes de modelos fixos (tema, dado, frase, citação, lista, CTA), logo e rodapé, cor
+`eleva_fraca`, câmera automática com punches, efeitos sonoros por regra, −14 LUFS e `.srt`.
+
+```
+/eleva aula D:\BRUTOS\gravacao.mp4
+```
+
+1. O Claude transcreve e propõe os cortes (ou usa a sua minutagem) → **parada 1**: você diz "ok" ou ajusta.
+2. Monta tudo sozinho e manda a prévia → **parada 2**: "ok" gera o MP4 final; ajustes por id ("tira o mo03").
+
+Formatos: `aula` (YouTube 16:9) e `cortes` (9:16). Cortes do mesmo vídeo aula: o Claude oferece no fim.
+Por trás, o `scripts/eleva.py` chama os mesmos scripts do `/editar`; os modelos ficam em `remotion-base/src/base/modelos.tsx`.
+Gasta bem menos tokens: o Claude lê a transcrição uma vez e não abre imagens. Para controle fino, use o `/editar`
+(nada dele mudou). `/videomotion` e `/motion` continuam pelos fluxos completos.
+
 ## Como usar
 Abra o Claude Code na pasta base (ou na pasta do vídeo) e digite `/editar`. Ele mostra onde o vídeo está e abre a etapa certa.
 A cada etapa terminada: **`/clear` e `/editar`** de novo.
@@ -121,7 +139,7 @@ Para retomar: `/clear` e `/editcuts`. No fim do vídeo aula, a `/edit-final` per
 ## O que tem aqui
 | Pasta | O que tem |
 |---|---|
-| `skills/` | `editar` (mestra, regras comuns, primeiro uso, reaproveitar, ofício de motion) + 10 etapas `edit-*`; `editcuts` + 5 etapas; `motion` + 7 etapas; `videomotion` + 8 etapas; `reels-comum` (regras dos Reels) |
+| `skills/` | `eleva` (fluxo rápido, `padrao.json`); `editar` (mestra, regras comuns, primeiro uso, reaproveitar, ofício de motion) + 10 etapas `edit-*`; `editcuts` + 5 etapas; `motion` + 7 etapas; `videomotion` + 8 etapas; `reels-comum` (regras dos Reels) |
 | `scripts/` | as contas: estado, decupagem, transcrição, cortes, câmera, cor, som, montagem, prévia, render final, legenda, kit, limpeza |
 | `remotion-base/` | o projeto Remotion 16:9 (peças `@base/…`: palco, vidro, grifo, animação, logo e rodapé; vinhetas; legenda vertical dos cortes) |
 | `remotion-reels/` | o projeto Remotion vertical do motion/videomotion (`src/vertical/`, componentes `mg-*`, vídeos de exemplo) |

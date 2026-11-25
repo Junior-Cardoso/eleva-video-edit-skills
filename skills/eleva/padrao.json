@@ -1,0 +1,31 @@
+{
+  "_leia": "Padrão Eleva do fluxo /eleva. Tudo o que antes era decidido e aprovado a cada vídeo fica aqui. Mudar = mudar todos os vídeos novos (só com o 'sim').",
+  "perfil": "eleva",
+  "aula": {
+    "estrutura": {"vinheta": true, "fechamento": true},
+    "componentes_por_min": [2, 3],
+    "duracao_s": {"tema": 5.0, "citacao": 7.0, "frase": 5.5, "dado": 5.5, "lista_apos_ultimo": 3.0, "cta": 6.0},
+    "antecipa_s": 0.25,
+    "lados": "alternar",
+    "cor": {"lut": "luts/eleva_fraca_v01.cube", "intensidade": "fraca", "vinheta_angulo": "PI/7"},
+    "camera": {"planos": {"aberto": 100, "medio": 106, "fechado": 112}, "punch": 8, "punch_dur_s": 0.4, "punch_curva": "power3.out"},
+    "rodape_s": 6.0,
+    "sfx": {
+      "entrada": {"categoria": "whoosh", "alinhar": "pico", "camada": "principal"},
+      "destaque": {"categoria": "pop", "alinhar": "inicio", "camada": "doce", "db": -3},
+      "chegada rapida": {"categoria": "whoosh", "alinhar": "pico", "camada": "principal"},
+      "punch": null,
+      "saida": null,
+      "corte": null,
+      "intervalo_min_s": 1.2
+    },
+    "final": {"lufs": -14, "crf": 16, "legenda_srt": true}
+  },
+  "cortes": {
+    "quantos": [3, 6],
+    "duracao_s": [30, 60],
+    "lut": "luts/eleva_fraca_v01.cube",
+    "encerramento": true,
+    "lufs": -14
+  }
+}
